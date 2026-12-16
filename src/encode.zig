@@ -213,9 +213,9 @@ pub fn metadataFile(arena: Allocator, m: Meta) ![]const u8 {
 pub fn mux(arena: Allocator, io: Io, ffmpeg: []const u8, video: []const u8, audio: []const u8, meta_path: []const u8, out: []const u8) !void {
     const tmp = try std.fmt.allocPrint(arena, "{s}.part.mp4", .{out});
     const r = sys.run(arena, io, &.{
-        ffmpeg,      "-nostdin", "-loglevel", "error", "-y",         "-i",    video, "-i", audio,              "-f", "ffmetadata", "-i", meta_path,
-        "-map",      "0:v:0",    "-map",      "1:a:0", "-map_metadata", "2", "-map_chapters", "2", "-c", "copy", "-shortest", "-movflags", "+faststart",
-        "-metadata:s:a:0", "language=chi", "-f", "mp4", tmp,
+        ffmpeg,            "-nostdin",     "-loglevel", "error", "-y",            "-i", video,           "-i", audio, "-f",   "ffmetadata", "-i",        meta_path,
+        "-map",            "0:v:0",        "-map",      "1:a:0", "-map_metadata", "2",  "-map_chapters", "2",  "-c",  "copy", "-shortest",  "-movflags", "+faststart",
+        "-metadata:s:a:0", "language=chi", "-f",        "mp4",   tmp,
     }, .{ .timeout_s = 3600 });
     if (!r.ok) {
         sys.warn("合成", "封装失败：{s}", .{r.describe(arena)});
