@@ -1,0 +1,9253 @@
+[
+ {
+  "id": "va-vatican-city",
+  "name": "梵蒂冈",
+  "country": "梵蒂冈",
+  "lon": 12.4534,
+  "lat": 41.9033,
+  "aliases": [
+   "Vatican City",
+   "梵蒂岡"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "sm-san-marino",
+  "name": "圣马力诺",
+  "country": "圣马力诺",
+  "lon": 12.4418,
+  "lat": 43.9361,
+  "aliases": [
+   "San Marino",
+   "聖馬力諾"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "li-vaduz",
+  "name": "瓦杜兹",
+  "country": "列支敦士登",
+  "lon": 9.5167,
+  "lat": 47.1337,
+  "aliases": [
+   "Vaduz",
+   "華杜茲"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "sz-lobamba",
+  "name": "洛班巴",
+  "country": "斯威士兰",
+  "lon": 31.2,
+  "lat": -26.4667,
+  "aliases": [
+   "Lobamba"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "lu-luxembourg",
+  "name": "卢森堡",
+  "country": "卢森堡",
+  "lon": 6.13,
+  "lat": 49.6117,
+  "aliases": [
+   "Luxembourg",
+   "盧森堡市"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "fm-palikir",
+  "name": "帕利基尔",
+  "country": "密克罗尼西亚联邦",
+  "lon": 158.15,
+  "lat": 6.9166,
+  "aliases": [
+   "Palikir"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "mh-majuro",
+  "name": "马朱罗",
+  "country": "马绍尔群岛",
+  "lon": 171.38,
+  "lat": 7.103,
+  "aliases": [
+   "Majuro",
+   "馬久羅"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "tv-funafuti",
+  "name": "富纳富提",
+  "country": "图瓦卢",
+  "lon": 179.2166,
+  "lat": -8.5167,
+  "aliases": [
+   "Funafuti"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "pw-melekeok",
+  "name": "梅莱凯奥克",
+  "country": "帕劳",
+  "lon": 134.6265,
+  "lat": 7.4874,
+  "aliases": [
+   "Melekeok",
+   "梅萊凱奧克"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "mc-monaco",
+  "name": "摩纳哥",
+  "country": "摩纳哥",
+  "lon": 7.4069,
+  "lat": 43.7396,
+  "aliases": [
+   "Monaco",
+   "摩納哥"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ki-south-tarawa",
+  "name": "塔拉瓦",
+  "country": "基里巴斯",
+  "lon": 173.0176,
+  "lat": 1.3382,
+  "aliases": [
+   "South Tarawa",
+   "Tarawa",
+   "南塔拉瓦"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "km-moroni",
+  "name": "莫罗尼",
+  "country": "科摩罗",
+  "lon": 43.2402,
+  "lat": -11.7042,
+  "aliases": [
+   "Moroni",
+   "莫洛尼"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ad-andorra-la-vella",
+  "name": "安道尔城",
+  "country": "安道尔",
+  "lon": 1.5165,
+  "lat": 42.5,
+  "aliases": [
+   "Andorra la Vella",
+   "Andorra",
+   "老安道爾"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "tt-port-of-spain",
+  "name": "西班牙港",
+  "country": "特立尼达和多巴哥",
+  "lon": -61.517,
+  "lat": 10.652,
+  "aliases": [
+   "Port of Spain",
+   "Port-of-Spain"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "rw-kigali",
+  "name": "基加利",
+  "country": "卢旺达",
+  "lon": 30.0586,
+  "lat": -1.9516,
+  "aliases": [
+   "Kigali",
+   "吉佳利"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "sz-mbabane",
+  "name": "姆巴巴内",
+  "country": "斯威士兰",
+  "lon": 31.1333,
+  "lat": -26.3167,
+  "aliases": [
+   "Mbabane",
+   "墨巴本"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ssd-juba",
+  "name": "朱巴",
+  "country": "SSD",
+  "lon": 31.58,
+  "lat": 4.83,
+  "aliases": [
+   "Juba"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "nl-the-hague",
+  "name": "海牙",
+  "country": "荷兰",
+  "lon": 4.27,
+  "lat": 52.08,
+  "aliases": [
+   "The Hague"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "si-ljubljana",
+  "name": "卢布尔雅那",
+  "country": "斯洛文尼亚",
+  "lon": 14.515,
+  "lat": 46.0553,
+  "aliases": [
+   "Ljubljana",
+   "盧比安納"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "sk-bratislava",
+  "name": "布拉迪斯拉发",
+  "country": "斯洛伐克",
+  "lon": 17.117,
+  "lat": 48.15,
+  "aliases": [
+   "Bratislava",
+   "布拉提斯拉瓦"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "qa-doha",
+  "name": "多哈",
+  "country": "卡塔尔",
+  "lon": 51.533,
+  "lat": 25.2866,
+  "aliases": [
+   "Doha",
+   "杜哈"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "me-podgorica",
+  "name": "波德戈里察",
+  "country": "黑山",
+  "lon": 19.2663,
+  "lat": 42.466,
+  "aliases": [
+   "Podgorica",
+   "波德里查"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "lk-sri-jayawardenepura-kotte",
+  "name": "科特",
+  "country": "斯里兰卡",
+  "lon": 79.95,
+  "lat": 6.9,
+  "aliases": [
+   "Sri Jayawardenepura Kotte",
+   "Sri Jawewardenepura Kotte",
+   "斯里賈亞瓦德納普拉科特"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ph-baguio",
+  "name": "碧瑶",
+  "country": "菲律宾",
+  "lon": 120.5699,
+  "lat": 16.43,
+  "aliases": [
+   "Baguio",
+   "Baguio City",
+   "碧瑤市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tz-dodoma",
+  "name": "多多马",
+  "country": "坦桑尼亚",
+  "lon": 35.75,
+  "lat": -6.1833,
+  "aliases": [
+   "Dodoma"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ch-bern",
+  "name": "伯尔尼",
+  "country": "瑞士",
+  "lon": 7.467,
+  "lat": 46.9167,
+  "aliases": [
+   "Bern",
+   "伯恩"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "dm-roseau",
+  "name": "罗索",
+  "country": "多米尼克",
+  "lon": -61.387,
+  "lat": 15.301,
+  "aliases": [
+   "Roseau",
+   "羅梭"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "dj-djibouti",
+  "name": "吉布提",
+  "country": "吉布提",
+  "lon": 43.148,
+  "lat": 11.595,
+  "aliases": [
+   "Djibouti",
+   "吉布地市"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "my-putrajaya",
+  "name": "布城",
+  "country": "马来西亚",
+  "lon": 101.7019,
+  "lat": 2.914,
+  "aliases": [
+   "Putrajaya"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-kyoto",
+  "name": "京都",
+  "country": "日本",
+  "lon": 135.7481,
+  "lat": 35.0319,
+  "aliases": [
+   "Kyoto",
+   "京都市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "gm-banjul",
+  "name": "班珠尔",
+  "country": "冈比亚",
+  "lon": -16.5917,
+  "lat": 13.4539,
+  "aliases": [
+   "Banjul",
+   "班竹"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "mk-skopje",
+  "name": "斯科普里",
+  "country": "北马其顿",
+  "lon": 21.4335,
+  "lat": 42.0,
+  "aliases": [
+   "Skopje",
+   "史高比耶"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "bb-bridgetown",
+  "name": "布里奇敦",
+  "country": "巴巴多斯",
+  "lon": -59.6165,
+  "lat": 13.102,
+  "aliases": [
+   "Bridgetown",
+   "布里奇顿"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "bj-porto-novo",
+  "name": "波多诺伏",
+  "country": "贝宁",
+  "lon": 2.6166,
+  "lat": 6.4833,
+  "aliases": [
+   "Porto-Novo"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "bi-bujumbura",
+  "name": "布琼布拉",
+  "country": "布隆迪",
+  "lon": 29.36,
+  "lat": -3.3761,
+  "aliases": [
+   "Bujumbura"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "vc-kingstown",
+  "name": "金斯敦",
+  "country": "圣文森特和格林纳丁斯",
+  "lon": -61.2121,
+  "lat": 13.1483,
+  "aliases": [
+   "Kingstown"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "lc-castries",
+  "name": "卡斯特里",
+  "country": "圣卢西亚",
+  "lon": -61.0,
+  "lat": 14.002,
+  "aliases": [
+   "Castries"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "kn-basseterre",
+  "name": "巴斯特尔",
+  "country": "圣基茨和尼维斯",
+  "lon": -62.717,
+  "lat": 17.302,
+  "aliases": [
+   "Basseterre"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "mu-port-louis",
+  "name": "路易港",
+  "country": "毛里求斯",
+  "lon": 57.5,
+  "lat": -20.1666,
+  "aliases": [
+   "Port Louis"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "gd-st-george-s",
+  "name": "圣乔治",
+  "country": "格林纳达",
+  "lon": -61.7416,
+  "lat": 12.0526,
+  "aliases": [
+   "St. George's",
+   "Saint George's"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "bh-manama",
+  "name": "麦纳麦",
+  "country": "巴林",
+  "lon": 50.5831,
+  "lat": 26.2361,
+  "aliases": [
+   "Manama"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ag-saint-john-s",
+  "name": "圣约翰",
+  "country": "安提瓜和巴布达",
+  "lon": -61.85,
+  "lat": 17.118,
+  "aliases": [
+   "Saint John's",
+   "聖約翰"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "uy-montevideo",
+  "name": "蒙得维的亚",
+  "country": "乌拉圭",
+  "lon": -56.173,
+  "lat": -34.8561,
+  "aliases": [
+   "Montevideo",
+   "蒙特維多"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "tg-lome",
+  "name": "洛美",
+  "country": "多哥",
+  "lon": 1.2208,
+  "lat": 6.1339,
+  "aliases": [
+   "Lomé",
+   "Lome"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "tn-tunis",
+  "name": "突尼斯",
+  "country": "突尼斯",
+  "lon": 10.1797,
+  "lat": 36.8028,
+  "aliases": [
+   "Tunis",
+   "突尼斯市"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ae-abu-dhabi",
+  "name": "阿布扎比",
+  "country": "阿联酋",
+  "lon": 54.3666,
+  "lat": 24.4667,
+  "aliases": [
+   "Abu Dhabi",
+   "阿布達比"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "tm-ashgabat",
+  "name": "阿什哈巴德",
+  "country": "土库曼斯坦",
+  "lon": 58.3833,
+  "lat": 37.95,
+  "aliases": [
+   "Ashgabat",
+   "阿什哈巴特"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "zm-lusaka",
+  "name": "卢萨卡",
+  "country": "赞比亚",
+  "lon": 28.2814,
+  "lat": -15.4147,
+  "aliases": [
+   "Lusaka",
+   "路沙卡"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "zw-harare",
+  "name": "哈拉雷",
+  "country": "津巴布韦",
+  "lon": 31.0428,
+  "lat": -17.8158,
+  "aliases": [
+   "Harare"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "tl-dili",
+  "name": "帝力",
+  "country": "东帝汶",
+  "lon": 125.5795,
+  "lat": -8.5594,
+  "aliases": [
+   "Dili"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "vu-port-vila",
+  "name": "维拉港",
+  "country": "瓦努阿图",
+  "lon": 168.3166,
+  "lat": -17.7334,
+  "aliases": [
+   "Port Vila",
+   "維拉港"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "hn-tegucigalpa",
+  "name": "特古西加尔巴",
+  "country": "洪都拉斯",
+  "lon": -87.2195,
+  "lat": 14.104,
+  "aliases": [
+   "Tegucigalpa",
+   "德古西加巴"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "gy-georgetown",
+  "name": "乔治敦",
+  "country": "圭亚那",
+  "lon": -58.167,
+  "lat": 6.802,
+  "aliases": [
+   "Georgetown"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "is-reykjavik",
+  "name": "雷克雅未克",
+  "country": "冰岛",
+  "lon": -21.95,
+  "lat": 64.15,
+  "aliases": [
+   "Reykjavík",
+   "Reykjavik"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ht-port-au-prince",
+  "name": "太子港",
+  "country": "海地",
+  "lon": -72.338,
+  "lat": 18.543,
+  "aliases": [
+   "Port-au-Prince"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ug-kampala",
+  "name": "坎帕拉",
+  "country": "乌干达",
+  "lon": 32.5814,
+  "lat": 0.3186,
+  "aliases": [
+   "Kampala",
+   "康培拉"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "sr-paramaribo",
+  "name": "帕拉马里博",
+  "country": "苏里南",
+  "lon": -55.167,
+  "lat": 5.835,
+  "aliases": [
+   "Paramaribo",
+   "巴拉馬利波"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ne-niamey",
+  "name": "尼亚美",
+  "country": "尼日尔",
+  "lon": 2.1147,
+  "lat": 13.5187,
+  "aliases": [
+   "Niamey",
+   "尼阿美"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "tj-dushanbe",
+  "name": "杜尚别",
+  "country": "塔吉克斯坦",
+  "lon": 68.7739,
+  "lat": 38.56,
+  "aliases": [
+   "Dushanbe",
+   "杜尚貝"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "py-asuncion",
+  "name": "亚松森",
+  "country": "巴拉圭",
+  "lon": -57.6435,
+  "lat": -25.2945,
+  "aliases": [
+   "Asunción",
+   "Asuncion",
+   "亞松森"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ni-managua",
+  "name": "马那瓜",
+  "country": "尼加拉瓜",
+  "lon": -86.2704,
+  "lat": 12.155,
+  "aliases": [
+   "Managua",
+   "馬拿瓜"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "sl-freetown",
+  "name": "弗里敦",
+  "country": "塞拉利昂",
+  "lon": -13.2362,
+  "lat": 8.472,
+  "aliases": [
+   "Freetown",
+   "自由城"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "pk-islamabad",
+  "name": "伊斯兰堡",
+  "country": "巴基斯坦",
+  "lon": 73.1647,
+  "lat": 33.7019,
+  "aliases": [
+   "Islamabad",
+   "伊斯蘭瑪巴德"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "np-kathmandu",
+  "name": "加德满都",
+  "country": "尼泊尔",
+  "lon": 85.3147,
+  "lat": 27.7186,
+  "aliases": [
+   "Kathmandu",
+   "加德滿都"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "za-bloemfontein",
+  "name": "布隆方丹",
+  "country": "南非",
+  "lon": 26.2299,
+  "lat": -29.12,
+  "aliases": [
+   "Bloemfontein"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "za-pretoria",
+  "name": "比勒陀利亚",
+  "country": "南非",
+  "lon": 28.2275,
+  "lat": -25.705,
+  "aliases": [
+   "Pretoria",
+   "普利托利亞"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "pg-port-moresby",
+  "name": "莫尔兹比港",
+  "country": "巴布亚新几内亚",
+  "lon": 147.1925,
+  "lat": -9.4647,
+  "aliases": [
+   "Port Moresby",
+   "莫士比港"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "sb-honiara",
+  "name": "霍尼亚拉",
+  "country": "所罗门群岛",
+  "lon": 159.9498,
+  "lat": -9.438,
+  "aliases": [
+   "Honiara",
+   "荷尼阿拉"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "pa-panama-city",
+  "name": "巴拿马城",
+  "country": "巴拿马",
+  "lon": -79.535,
+  "lat": 8.97,
+  "aliases": [
+   "Panama City",
+   "Ciudad de Panam",
+   "Panama",
+   "巴拿馬城"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ma-rabat",
+  "name": "拉巴特",
+  "country": "摩洛哥",
+  "lon": -6.8364,
+  "lat": 34.0253,
+  "aliases": [
+   "Rabat"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "md-chisinau",
+  "name": "基希讷乌",
+  "country": "摩尔多瓦",
+  "lon": 28.8577,
+  "lat": 47.005,
+  "aliases": [
+   "Chișinău",
+   "Chisinau",
+   "基希涅夫"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "mz-maputo",
+  "name": "马普托",
+  "country": "莫桑比克",
+  "lon": 32.5872,
+  "lat": -25.9533,
+  "aliases": [
+   "Maputo",
+   "馬普托"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "so-mogadishu",
+  "name": "摩加迪沙",
+  "country": "索马里",
+  "lon": 45.3647,
+  "lat": 2.0686,
+  "aliases": [
+   "Mogadishu",
+   "Muqdisho",
+   "摩加迪休"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "om-muscat",
+  "name": "马斯喀特",
+  "country": "阿曼",
+  "lon": 58.5933,
+  "lat": 23.6133,
+  "aliases": [
+   "Muscat",
+   "馬斯喀特"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "lk-colombo",
+  "name": "科伦坡",
+  "country": "斯里兰卡",
+  "lon": 79.8578,
+  "lat": 6.932,
+  "aliases": [
+   "Colombo",
+   "可倫坡"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "mn-ulaanbaatar",
+  "name": "乌兰巴托",
+  "country": "蒙古国",
+  "lon": 106.9147,
+  "lat": 47.9186,
+  "aliases": [
+   "Ulaanbaatar",
+   "烏蘭巴托"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "na-windhoek",
+  "name": "温得和克",
+  "country": "纳米比亚",
+  "lon": 17.0835,
+  "lat": -22.57,
+  "aliases": [
+   "Windhoek",
+   "溫得和克"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ng-abuja",
+  "name": "阿布贾",
+  "country": "尼日利亚",
+  "lon": 7.5314,
+  "lat": 9.0853,
+  "aliases": [
+   "Abuja",
+   "阿布加"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "gw-bissau",
+  "name": "比绍",
+  "country": "几内亚比绍",
+  "lon": -15.5984,
+  "lat": 11.865,
+  "aliases": [
+   "Bissau",
+   "比索"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "jo-amman",
+  "name": "安曼",
+  "country": "约旦",
+  "lon": 35.9314,
+  "lat": 31.952,
+  "aliases": [
+   "Amman"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "lt-vilnius",
+  "name": "维尔纽斯",
+  "country": "立陶宛",
+  "lon": 25.3166,
+  "lat": 54.6834,
+  "aliases": [
+   "Vilnius",
+   "維爾紐斯"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "lv-riga",
+  "name": "里加",
+  "country": "拉脱维亚",
+  "lon": 24.1,
+  "lat": 56.95,
+  "aliases": [
+   "Riga",
+   "裏加"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "kg-bishkek",
+  "name": "比什凯克",
+  "country": "吉尔吉斯斯坦",
+  "lon": 74.5833,
+  "lat": 42.875,
+  "aliases": [
+   "Bishkek",
+   "比斯凱克"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ls-maseru",
+  "name": "马塞卢",
+  "country": "莱索托",
+  "lon": 27.4833,
+  "lat": -29.3167,
+  "aliases": [
+   "Maseru"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "mg-antananarivo",
+  "name": "塔那那利佛",
+  "country": "马达加斯加",
+  "lon": 47.5147,
+  "lat": -18.9147,
+  "aliases": [
+   "Antananarivo",
+   "安塔那那利佛"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ec-quito",
+  "name": "基多",
+  "country": "厄瓜多尔",
+  "lon": -78.502,
+  "lat": -0.213,
+  "aliases": [
+   "Quito"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "cr-san-jose",
+  "name": "圣何塞",
+  "country": "哥斯达黎加",
+  "lon": -84.086,
+  "lat": 9.937,
+  "aliases": [
+   "San José",
+   "San Jose",
+   "聖荷西"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "sv-san-salvador",
+  "name": "圣萨尔瓦多",
+  "country": "萨尔瓦多",
+  "lon": -89.205,
+  "lat": 13.7119,
+  "aliases": [
+   "San Salvador",
+   "聖薩爾瓦多"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "jm-kingston",
+  "name": "金斯敦",
+  "country": "牙买加",
+  "lon": -76.7674,
+  "lat": 17.9771,
+  "aliases": [
+   "Kingston",
+   "京斯敦"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "td-n-djamena",
+  "name": "恩贾梅纳",
+  "country": "乍得",
+  "lon": 15.0472,
+  "lat": 12.115,
+  "aliases": [
+   "N'Djamena",
+   "Ndjamena",
+   "N'Djamnna",
+   "恩賈梅納"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "gq-malabo",
+  "name": "马拉博",
+  "country": "赤道几内亚",
+  "lon": 8.7833,
+  "lat": 3.75,
+  "aliases": [
+   "Malabo",
+   "馬拉博"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "er-asmara",
+  "name": "阿斯马拉",
+  "country": "厄立特里亚",
+  "lon": 38.9333,
+  "lat": 15.3333,
+  "aliases": [
+   "Asmara",
+   "阿斯馬拉"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "hr-zagreb",
+  "name": "萨格勒布",
+  "country": "克罗地亚",
+  "lon": 16.0,
+  "lat": 45.8,
+  "aliases": [
+   "Zagreb",
+   "札格雷布"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ee-tallinn",
+  "name": "塔林",
+  "country": "爱沙尼亚",
+  "lon": 24.728,
+  "lat": 59.4339,
+  "aliases": [
+   "Tallinn"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "mw-lilongwe",
+  "name": "利隆圭",
+  "country": "马拉维",
+  "lon": 33.7833,
+  "lat": -13.9833,
+  "aliases": [
+   "Lilongwe"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "gt-guatemala-city",
+  "name": "危地马拉城",
+  "country": "危地马拉",
+  "lon": -90.5289,
+  "lat": 14.6231,
+  "aliases": [
+   "Guatemala City",
+   "Guatemala",
+   "Ciudad de Guatemala (Guatemala City)",
+   "瓜地馬拉市"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ga-libreville",
+  "name": "利伯维尔",
+  "country": "加蓬",
+  "lon": 9.458,
+  "lat": 0.3854,
+  "aliases": [
+   "Libreville",
+   "自由市"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "fj-suva",
+  "name": "苏瓦",
+  "country": "斐济",
+  "lon": 178.4417,
+  "lat": -18.133,
+  "aliases": [
+   "Suva",
+   "蘇瓦"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "cl-valparaiso",
+  "name": "瓦尔帕莱索",
+  "country": "智利",
+  "lon": -71.623,
+  "lat": -33.0458,
+  "aliases": [
+   "Valparaíso",
+   "Valparaiso",
+   "瓦爾帕萊索"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "mr-nouakchott",
+  "name": "努瓦克肖特",
+  "country": "毛里塔尼亚",
+  "lon": -15.9753,
+  "lat": 18.0864,
+  "aliases": [
+   "Nouakchott"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ml-bamako",
+  "name": "巴马科",
+  "country": "马里",
+  "lon": -8.002,
+  "lat": 12.652,
+  "aliases": [
+   "Bamako",
+   "巴馬科"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "lb-beirut",
+  "name": "贝鲁特",
+  "country": "黎巴嫩",
+  "lon": 35.5078,
+  "lat": 33.8739,
+  "aliases": [
+   "Beirut",
+   "Bayrut",
+   "貝魯特"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ge-tbilisi",
+  "name": "第比利斯",
+  "country": "格鲁吉亚",
+  "lon": 44.7888,
+  "lat": 41.727,
+  "aliases": [
+   "Tbilisi",
+   "T'Bilisi",
+   "提比里斯"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "kz-nur-sultan",
+  "name": "阿斯塔纳",
+  "country": "哈萨克斯坦",
+  "lon": 71.4278,
+  "lat": 51.1811,
+  "aliases": [
+   "Nur-Sultan",
+   "Astana",
+   "努爾蘇丹"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "la-vientiane",
+  "name": "万象",
+  "country": "老挝",
+  "lon": 102.6,
+  "lat": 17.9667,
+  "aliases": [
+   "Vientiane",
+   "永珍"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "cg-brazzaville",
+  "name": "布拉柴维尔",
+  "country": "刚果（布）",
+  "lon": 15.2827,
+  "lat": -4.2572,
+  "aliases": [
+   "Brazzaville",
+   "布拉柴維爾"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "gn-conakry",
+  "name": "科纳克里",
+  "country": "几内亚",
+  "lon": -13.6822,
+  "lat": 9.5335,
+  "aliases": [
+   "Conakry",
+   "柯那克里"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ci-yamoussoukro",
+  "name": "亚穆苏克罗",
+  "country": "科特迪瓦",
+  "lon": -5.2755,
+  "lat": 6.8184,
+  "aliases": [
+   "Yamoussoukro"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ca-ottawa",
+  "name": "渥太华",
+  "country": "加拿大",
+  "lon": -75.702,
+  "lat": 45.4186,
+  "aliases": [
+   "Ottawa",
+   "Ottawa-Gatineau",
+   "渥太華"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "rs-belgrade",
+  "name": "贝尔格莱德",
+  "country": "塞尔维亚",
+  "lon": 20.466,
+  "lat": 44.8206,
+  "aliases": [
+   "Belgrade",
+   "貝爾格勒"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "bn-bandar-seri-begawan",
+  "name": "斯里巴加湾市",
+  "country": "文莱",
+  "lon": 114.9333,
+  "lat": 4.8833,
+  "aliases": [
+   "Bandar Seri Begawan"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "bo-sucre",
+  "name": "苏克雷",
+  "country": "玻利维亚",
+  "lon": -65.2595,
+  "lat": -19.041,
+  "aliases": [
+   "Sucre",
+   "蘇克雷"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "bz-belmopan",
+  "name": "贝尔莫潘",
+  "country": "伯利兹",
+  "lon": -88.7671,
+  "lat": 17.252,
+  "aliases": [
+   "Belmopan",
+   "貝爾墨邦"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "cf-bangui",
+  "name": "班吉",
+  "country": "中非",
+  "lon": 18.5583,
+  "lat": 4.3666,
+  "aliases": [
+   "Bangui",
+   "班基"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "cm-yaounde",
+  "name": "雅温得",
+  "country": "喀麦隆",
+  "lon": 11.5147,
+  "lat": 3.8686,
+  "aliases": [
+   "Yaoundé",
+   "Yaounde"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "al-tirana",
+  "name": "地拉那",
+  "country": "阿尔巴尼亚",
+  "lon": 19.8189,
+  "lat": 41.3275,
+  "aliases": [
+   "Tirana"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "am-yerevan",
+  "name": "埃里温",
+  "country": "亚美尼亚",
+  "lon": 44.5116,
+  "lat": 40.1831,
+  "aliases": [
+   "Yerevan",
+   "葉里溫"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "az-baku",
+  "name": "巴库",
+  "country": "阿塞拜疆",
+  "lon": 49.8603,
+  "lat": 40.3972,
+  "aliases": [
+   "Baku",
+   "巴庫"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "kh-phnom-penh",
+  "name": "金边",
+  "country": "柬埔寨",
+  "lon": 104.9147,
+  "lat": 11.552,
+  "aliases": [
+   "Phnom Penh",
+   "Phnum Penh",
+   "金邊"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "bo-la-paz",
+  "name": "拉巴斯",
+  "country": "玻利维亚",
+  "lon": -68.1519,
+  "lat": -16.496,
+  "aliases": [
+   "La Paz"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "bj-cotonou",
+  "name": "科托努",
+  "country": "贝宁",
+  "lon": 2.518,
+  "lat": 6.402,
+  "aliases": [
+   "Cotonou"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "bg-sofia",
+  "name": "索非亚",
+  "country": "保加利亚",
+  "lon": 23.3147,
+  "lat": 42.6853,
+  "aliases": [
+   "Sofia",
+   "索菲亞"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "by-minsk",
+  "name": "明斯克",
+  "country": "白俄罗斯",
+  "lon": 27.5647,
+  "lat": 53.9019,
+  "aliases": [
+   "Minsk"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "bt-thimphu",
+  "name": "廷布",
+  "country": "不丹",
+  "lon": 89.639,
+  "lat": 27.473,
+  "aliases": [
+   "Thimphu",
+   "辛布"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "bw-gaborone",
+  "name": "哈博罗内",
+  "country": "博茨瓦纳",
+  "lon": 25.9119,
+  "lat": -24.6463,
+  "aliases": [
+   "Gaborone",
+   "嘉柏隆里"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "au-canberra",
+  "name": "堪培拉",
+  "country": "澳大利亚",
+  "lon": 149.129,
+  "lat": -35.283,
+  "aliases": [
+   "Canberra",
+   "坎培拉"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "bf-ouagadougou",
+  "name": "瓦加杜古",
+  "country": "布基纳法索",
+  "lon": -1.5267,
+  "lat": 12.3723,
+  "aliases": [
+   "Ouagadougou"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ba-sarajevo",
+  "name": "萨拉热窝",
+  "country": "波黑",
+  "lon": 18.383,
+  "lat": 43.85,
+  "aliases": [
+   "Sarajevo",
+   "塞拉耶佛"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "mm-naypyidaw",
+  "name": "内比都",
+  "country": "缅甸",
+  "lon": 96.1167,
+  "lat": 19.7685,
+  "aliases": [
+   "Naypyidaw",
+   "Nay Pyi Taw",
+   "奈比多"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "to-nuku-alofa",
+  "name": "努库阿洛法",
+  "country": "汤加",
+  "lon": -175.2206,
+  "lat": -21.1385,
+  "aliases": [
+   "Nuku'alofa",
+   "Nukualofa"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "sc-victoria",
+  "name": "维多利亚",
+  "country": "塞舌尔",
+  "lon": 55.45,
+  "lat": -4.6166,
+  "aliases": [
+   "Victoria",
+   "維多利亞"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "st-sao-tome",
+  "name": "圣多美",
+  "country": "圣多美和普林西比",
+  "lon": 6.7333,
+  "lat": 0.3334,
+  "aliases": [
+   "São Tomé",
+   "Sao Tome"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ws-apia",
+  "name": "阿皮亚",
+  "country": "萨摩亚",
+  "lon": -171.7386,
+  "lat": -13.8415,
+  "aliases": [
+   "Apia",
+   "阿皮亞"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "mt-valletta",
+  "name": "瓦莱塔",
+  "country": "马耳他",
+  "lon": 14.5147,
+  "lat": 35.8997,
+  "aliases": [
+   "Valletta",
+   "瓦萊塔"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "mv-male",
+  "name": "马累",
+  "country": "马尔代夫",
+  "lon": 73.4999,
+  "lat": 4.1667,
+  "aliases": [
+   "Malé",
+   "Male",
+   "馬累"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "il-jerusalem",
+  "name": "耶路撒冷",
+  "country": "以色列",
+  "lon": 35.2066,
+  "lat": 31.7784,
+  "aliases": [
+   "Jerusalem"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cv-praia",
+  "name": "普拉亚",
+  "country": "佛得角",
+  "lon": -23.5167,
+  "lat": 14.9167,
+  "aliases": [
+   "Praia",
+   "培亞"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "bs-nassau",
+  "name": "拿骚",
+  "country": "巴哈马",
+  "lon": -77.35,
+  "lat": 25.0834,
+  "aliases": [
+   "Nassau",
+   "拿騷"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "cy-nicosia",
+  "name": "尼科西亚",
+  "country": "塞浦路斯",
+  "lon": 33.3666,
+  "lat": 35.1667,
+  "aliases": [
+   "Nicosia",
+   "尼古西亞"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "vn-hanoi",
+  "name": "河内",
+  "country": "越南",
+  "lon": 105.8481,
+  "lat": 21.0353,
+  "aliases": [
+   "Hanoi",
+   "H",
+   "河內市",
+   "Hà Nội"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "tr-ankara",
+  "name": "安卡拉",
+  "country": "土耳其",
+  "lon": 32.8624,
+  "lat": 39.9292,
+  "aliases": [
+   "Ankara"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "hu-budapest",
+  "name": "布达佩斯",
+  "country": "匈牙利",
+  "lon": 19.0814,
+  "lat": 47.502,
+  "aliases": [
+   "Budapest",
+   "布達佩斯"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ye-sanaa",
+  "name": "萨那",
+  "country": "也门",
+  "lon": 44.2046,
+  "lat": 15.3567,
+  "aliases": [
+   "Sanaa",
+   "Sana'a'"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ro-bucharest",
+  "name": "布加勒斯特",
+  "country": "罗马尼亚",
+  "lon": 26.098,
+  "lat": 44.4353,
+  "aliases": [
+   "Bucharest"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "sy-damascus",
+  "name": "大马士革",
+  "country": "叙利亚",
+  "lon": 36.2981,
+  "lat": 33.502,
+  "aliases": [
+   "Damascus",
+   "Dimashq",
+   "大馬士革"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "pt-lisbon",
+  "name": "里斯本",
+  "country": "葡萄牙",
+  "lon": -9.1468,
+  "lat": 38.7247,
+  "aliases": [
+   "Lisbon"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "sd-khartoum",
+  "name": "喀土穆",
+  "country": "苏丹",
+  "lon": 32.5322,
+  "lat": 15.59,
+  "aliases": [
+   "Khartoum",
+   "Al-Khartum",
+   "卡土穆"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "no-oslo",
+  "name": "奥斯陆",
+  "country": "挪威",
+  "lon": 10.748,
+  "lat": 59.9186,
+  "aliases": [
+   "Oslo",
+   "奧斯陸"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "pl-warsaw",
+  "name": "华沙",
+  "country": "波兰",
+  "lon": 20.9981,
+  "lat": 52.2519,
+  "aliases": [
+   "Warsaw",
+   "華沙"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "kp-pyongyang",
+  "name": "平壤",
+  "country": "朝鲜",
+  "lon": 125.7527,
+  "lat": 39.0214,
+  "aliases": [
+   "Pyongyang",
+   "P'yongyang",
+   "평양직할시"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "tz-dar-es-salaam",
+  "name": "达累斯萨拉姆",
+  "country": "坦桑尼亚",
+  "lon": 39.2664,
+  "lat": -6.7981,
+  "aliases": [
+   "Dar es Salaam",
+   "三蘭港"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ie-dublin",
+  "name": "都柏林",
+  "country": "爱尔兰",
+  "lon": -6.2509,
+  "lat": 53.335,
+  "aliases": [
+   "Dublin"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "lr-monrovia",
+  "name": "蒙罗维亚",
+  "country": "利比里亚",
+  "lon": -10.7997,
+  "lat": 6.3146,
+  "aliases": [
+   "Monrovia",
+   "蒙羅維亞"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "my-kuala-lumpur",
+  "name": "吉隆坡",
+  "country": "马来西亚",
+  "lon": 101.698,
+  "lat": 3.1686,
+  "aliases": [
+   "Kuala Lumpur"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "cu-havana",
+  "name": "哈瓦那",
+  "country": "古巴",
+  "lon": -82.3661,
+  "lat": 23.1339,
+  "aliases": [
+   "Havana",
+   "La Habana"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "cz-prague",
+  "name": "布拉格",
+  "country": "捷克",
+  "lon": 14.464,
+  "lat": 50.0853,
+  "aliases": [
+   "Prague"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "kw-kuwait-city",
+  "name": "科威特城",
+  "country": "科威特",
+  "lon": 47.9764,
+  "lat": 29.3717,
+  "aliases": [
+   "Kuwait City",
+   "Al Kuwayt",
+   "Kuwait"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "do-santo-domingo",
+  "name": "圣多明各",
+  "country": "多米尼加",
+  "lon": -69.902,
+  "lat": 18.472,
+  "aliases": [
+   "Santo Domingo",
+   "聖多明哥"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "gh-accra",
+  "name": "阿克拉",
+  "country": "加纳",
+  "lon": -0.2187,
+  "lat": 5.552,
+  "aliases": [
+   "Accra"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ly-tripoli",
+  "name": "的黎波里",
+  "country": "利比亚",
+  "lon": 13.18,
+  "lat": 32.8925,
+  "aliases": [
+   "Tripoli"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "il-tel-aviv",
+  "name": "特拉维夫",
+  "country": "以色列",
+  "lon": 34.7681,
+  "lat": 32.0819,
+  "aliases": [
+   "Tel Aviv",
+   "Tel Aviv-Yafo",
+   "Tel Aviv-Jaffa",
+   "特拉維夫"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "fi-helsinki",
+  "name": "赫尔辛基",
+  "country": "芬兰",
+  "lon": 24.9322,
+  "lat": 60.1775,
+  "aliases": [
+   "Helsinki",
+   "赫爾辛基"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "dk-copenhagen",
+  "name": "哥本哈根",
+  "country": "丹麦",
+  "lon": 12.5615,
+  "lat": 55.6805,
+  "aliases": [
+   "Copenhagen",
+   "København",
+   "Kobenhavn"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ci-abidjan",
+  "name": "阿比让",
+  "country": "科特迪瓦",
+  "lon": -4.042,
+  "lat": 5.3219,
+  "aliases": [
+   "Abidjan",
+   "阿必尚"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "br-brasilia",
+  "name": "巴西利亚",
+  "country": "巴西",
+  "lon": -47.918,
+  "lat": -15.7814,
+  "aliases": [
+   "Brasília",
+   "Brasilia",
+   "巴西利亞"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "be-brussels",
+  "name": "布鲁塞尔",
+  "country": "比利时",
+  "lon": 4.3314,
+  "lat": 50.8353,
+  "aliases": [
+   "Brussels",
+   "Bruxelles-Brussel",
+   "布魯塞爾市"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "bd-dhaka",
+  "name": "达卡",
+  "country": "孟加拉国",
+  "lon": 90.4066,
+  "lat": 23.725,
+  "aliases": [
+   "Dhaka",
+   "達卡"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ao-luanda",
+  "name": "罗安达",
+  "country": "安哥拉",
+  "lon": 13.2325,
+  "lat": -8.8363,
+  "aliases": [
+   "Luanda",
+   "羅安達"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "dz-algiers",
+  "name": "阿尔及尔",
+  "country": "阿尔及利亚",
+  "lon": 3.0486,
+  "lat": 36.765,
+  "aliases": [
+   "Algiers",
+   "El Djazacr",
+   "阿爾及爾"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "mm-yangon",
+  "name": "仰光",
+  "country": "缅甸",
+  "lon": 96.1647,
+  "lat": 16.7853,
+  "aliases": [
+   "Yangon",
+   "Rangoon"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ve-caracas",
+  "name": "加拉加斯",
+  "country": "委内瑞拉",
+  "lon": -66.919,
+  "lat": 10.5029,
+  "aliases": [
+   "Caracas",
+   "卡拉卡斯"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ua-kyiv",
+  "name": "基辅",
+  "country": "乌克兰",
+  "lon": 30.5147,
+  "lat": 50.4353,
+  "aliases": [
+   "Kyiv",
+   "Kiev",
+   "基輔"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "uz-tashkent",
+  "name": "塔什干",
+  "country": "乌兹别克斯坦",
+  "lon": 69.293,
+  "lat": 41.3136,
+  "aliases": [
+   "Tashkent"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "es-madrid",
+  "name": "马德里",
+  "country": "西班牙",
+  "lon": -3.6853,
+  "lat": 40.402,
+  "aliases": [
+   "Madrid",
+   "馬德里"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "se-stockholm",
+  "name": "斯德哥尔摩",
+  "country": "瑞典",
+  "lon": 18.0954,
+  "lat": 59.3527,
+  "aliases": [
+   "Stockholm",
+   "斯德哥爾摩"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "th-bangkok",
+  "name": "曼谷",
+  "country": "泰国",
+  "lon": 100.5147,
+  "lat": 13.7519,
+  "aliases": [
+   "Bangkok",
+   "Krung Thep"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "pe-lima",
+  "name": "利马",
+  "country": "秘鲁",
+  "lon": -77.052,
+  "lat": -12.0461,
+  "aliases": [
+   "Lima",
+   "利馬"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "sn-dakar",
+  "name": "达喀尔",
+  "country": "塞内加尔",
+  "lon": -17.4751,
+  "lat": 14.7178,
+  "aliases": [
+   "Dakar",
+   "達卡"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "za-johannesburg",
+  "name": "约翰内斯堡",
+  "country": "南非",
+  "lon": 28.0281,
+  "lat": -26.1681,
+  "aliases": [
+   "Johannesburg",
+   "約翰尼斯堡"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "nl-amsterdam",
+  "name": "阿姆斯特丹",
+  "country": "荷兰",
+  "lon": 4.9147,
+  "lat": 52.3519,
+  "aliases": [
+   "Amsterdam"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "kr-seoul",
+  "name": "首尔",
+  "country": "韩国",
+  "lon": 126.9978,
+  "lat": 37.5683,
+  "aliases": [
+   "Seoul",
+   "首爾",
+   "서울특별시"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ph-manila",
+  "name": "马尼拉",
+  "country": "菲律宾",
+  "lon": 120.9803,
+  "lat": 14.6061,
+  "aliases": [
+   "Manila",
+   "馬尼拉"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "de-berlin",
+  "name": "柏林",
+  "country": "德国",
+  "lon": 13.3996,
+  "lat": 52.5238,
+  "aliases": [
+   "Berlin"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "cd-kinshasa",
+  "name": "金沙萨",
+  "country": "刚果（金）",
+  "lon": 15.313,
+  "lat": -4.3278,
+  "aliases": [
+   "Kinshasa",
+   "金夏沙"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "in-new-delhi",
+  "name": "新德里",
+  "country": "印度",
+  "lon": 77.2,
+  "lat": 28.6,
+  "aliases": [
+   "New Delhi"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "gr-athens",
+  "name": "雅典",
+  "country": "希腊",
+  "lon": 23.7314,
+  "lat": 37.9853,
+  "aliases": [
+   "Athens",
+   "Athinai"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "iq-baghdad",
+  "name": "巴格达",
+  "country": "伊拉克",
+  "lon": 44.3919,
+  "lat": 33.3406,
+  "aliases": [
+   "Baghdad",
+   "巴格達"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "et-addis-ababa",
+  "name": "亚的斯亚贝巴",
+  "country": "埃塞俄比亚",
+  "lon": 38.6981,
+  "lat": 9.0353,
+  "aliases": [
+   "Addis Ababa",
+   "阿迪斯阿貝巴"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ir-tehran",
+  "name": "德黑兰",
+  "country": "伊朗",
+  "lon": 51.4224,
+  "lat": 35.6739,
+  "aliases": [
+   "Tehran",
+   "德黑蘭"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ar-buenos-aires",
+  "name": "布宜诺斯艾利斯",
+  "country": "阿根廷",
+  "lon": -58.3995,
+  "lat": -34.6006,
+  "aliases": [
+   "Buenos Aires",
+   "布宜諾斯艾利斯"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "af-kabul",
+  "name": "喀布尔",
+  "country": "阿富汗",
+  "lon": 69.1813,
+  "lat": 34.5186,
+  "aliases": [
+   "Kabul",
+   "喀布爾"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "at-vienna",
+  "name": "维也纳",
+  "country": "奥地利",
+  "lon": 16.3647,
+  "lat": 48.202,
+  "aliases": [
+   "Vienna",
+   "維也納"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "tw-taipei",
+  "name": "台北",
+  "country": "中国台湾",
+  "lon": 121.5683,
+  "lat": 25.0358,
+  "aliases": [
+   "Taipei",
+   "臺北市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-washington",
+  "name": "华盛顿",
+  "country": "美国",
+  "lon": -77.0114,
+  "lat": 38.9015,
+  "aliases": [
+   "Washington",
+   "Washington,  D.C.",
+   "Washington, D.C.",
+   "Washington D.C.",
+   "華盛頓哥倫比亞特區"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "gb-london",
+  "name": "伦敦",
+  "country": "英国",
+  "lon": -0.1187,
+  "lat": 51.5019,
+  "aliases": [
+   "London",
+   "倫敦"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "sa-riyadh",
+  "name": "利雅得",
+  "country": "沙特阿拉伯",
+  "lon": 46.7708,
+  "lat": 24.6428,
+  "aliases": [
+   "Riyadh",
+   "Ar-Riyadh",
+   "利雅德"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "za-cape-town",
+  "name": "开普敦",
+  "country": "南非",
+  "lon": 18.433,
+  "lat": -33.9181,
+  "aliases": [
+   "Cape Town",
+   "開普敦"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-moscow",
+  "name": "莫斯科",
+  "country": "俄罗斯",
+  "lon": 37.6136,
+  "lat": 55.7541,
+  "aliases": [
+   "Moscow",
+   "Москва"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "mx-mexico-city",
+  "name": "墨西哥城",
+  "country": "墨西哥",
+  "lon": -99.1329,
+  "lat": 19.4444,
+  "aliases": [
+   "Mexico City",
+   "Ciudad de M"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ng-lagos",
+  "name": "拉各斯",
+  "country": "尼日利亚",
+  "lon": 3.3896,
+  "lat": 6.4452,
+  "aliases": [
+   "Lagos",
+   "拉哥斯"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "it-rome",
+  "name": "罗马",
+  "country": "意大利",
+  "lon": 12.4813,
+  "lat": 41.8979,
+  "aliases": [
+   "Rome",
+   "羅馬"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "cn-beijing",
+  "name": "北京",
+  "country": "中国",
+  "lon": 116.3863,
+  "lat": 39.9308,
+  "aliases": [
+   "Beijing",
+   "北京市"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "ke-nairobi",
+  "name": "内罗毕",
+  "country": "肯尼亚",
+  "lon": 36.8147,
+  "lat": -1.2814,
+  "aliases": [
+   "Nairobi",
+   "奈洛比"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "id-jakarta",
+  "name": "雅加达",
+  "country": "印度尼西亚",
+  "lon": 106.8275,
+  "lat": -6.1725,
+  "aliases": [
+   "Jakarta",
+   "雅加達"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "co-bogota",
+  "name": "波哥大",
+  "country": "哥伦比亚",
+  "lon": -74.0853,
+  "lat": 4.5984,
+  "aliases": [
+   "Bogotá",
+   "Bogota"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "eg-cairo",
+  "name": "开罗",
+  "country": "埃及",
+  "lon": 31.248,
+  "lat": 30.0519,
+  "aliases": [
+   "Cairo",
+   "Al-Qahirah",
+   "開羅"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "jp-tokyo",
+  "name": "东京",
+  "country": "日本",
+  "lon": 139.7495,
+  "lat": 35.687,
+  "aliases": [
+   "Tokyo",
+   "東京",
+   "東京都"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "fr-paris",
+  "name": "巴黎",
+  "country": "法国",
+  "lon": 2.3314,
+  "lat": 48.8686,
+  "aliases": [
+   "Paris"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "cl-santiago",
+  "name": "圣地亚哥",
+  "country": "智利",
+  "lon": -70.669,
+  "lat": -33.4481,
+  "aliases": [
+   "Santiago",
+   "聖地亞哥"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "sg-singapore",
+  "name": "新加坡",
+  "country": "新加坡",
+  "lon": 103.8539,
+  "lat": 1.295,
+  "aliases": [
+   "Singapore"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "nz-wellington",
+  "name": "惠灵顿",
+  "country": "新西兰",
+  "lon": 174.7833,
+  "lat": -41.3,
+  "aliases": [
+   "Wellington",
+   "威靈頓"
+  ],
+  "kind": "首都"
+ },
+ {
+  "id": "cn-shanghai",
+  "name": "上海",
+  "country": "中国",
+  "lon": 121.4346,
+  "lat": 31.2184,
+  "aliases": [
+   "Shanghai",
+   "上海市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-guangzhou",
+  "name": "广州",
+  "country": "中国",
+  "lon": 113.3231,
+  "lat": 23.1469,
+  "aliases": [
+   "Guangzhou",
+   "Dongguan, Guangdong",
+   "廣州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-shenzhen",
+  "name": "深圳",
+  "country": "中国",
+  "lon": 114.1202,
+  "lat": 22.5543,
+  "aliases": [
+   "Shenzhen",
+   "深圳市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-wuhan",
+  "name": "武汉",
+  "country": "中国",
+  "lon": 114.2681,
+  "lat": 30.582,
+  "aliases": [
+   "Wuhan",
+   "武漢市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-tianjin",
+  "name": "天津",
+  "country": "中国",
+  "lon": 117.1981,
+  "lat": 39.132,
+  "aliases": [
+   "Tianjin",
+   "天津市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-chongqing",
+  "name": "重庆",
+  "country": "中国",
+  "lon": 106.593,
+  "lat": 29.5669,
+  "aliases": [
+   "Chongqing",
+   "重慶市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-shenyang",
+  "name": "沈阳",
+  "country": "中国",
+  "lon": 123.448,
+  "lat": 41.8069,
+  "aliases": [
+   "Shenyang",
+   "Shenyeng",
+   "瀋陽市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-dongguan",
+  "name": "东莞",
+  "country": "中国",
+  "lon": 113.7428,
+  "lat": 23.0508,
+  "aliases": [
+   "Dongguan",
+   "東莞市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-chengdu",
+  "name": "成都",
+  "country": "中国",
+  "lon": 104.0681,
+  "lat": 30.6719,
+  "aliases": [
+   "Chengdu",
+   "成都市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-xi-an",
+  "name": "西安",
+  "country": "中国",
+  "lon": 108.8931,
+  "lat": 34.277,
+  "aliases": [
+   "Xi'an",
+   "Xian",
+   "Xi'an, Shaanxi",
+   "西安市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-nanjing",
+  "name": "南京",
+  "country": "中国",
+  "lon": 118.778,
+  "lat": 32.052,
+  "aliases": [
+   "Nanjing",
+   "Nanjing, Jiangsu",
+   "南京市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-guiyang",
+  "name": "贵阳",
+  "country": "中国",
+  "lon": 106.7181,
+  "lat": 26.582,
+  "aliases": [
+   "Guiyang",
+   "貴陽市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-harbin",
+  "name": "哈尔滨",
+  "country": "中国",
+  "lon": 126.648,
+  "lat": 45.7519,
+  "aliases": [
+   "Harbin",
+   "Haerbin",
+   "哈爾濱市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-urumqi",
+  "name": "乌鲁木齐",
+  "country": "中国",
+  "lon": 87.5731,
+  "lat": 43.807,
+  "aliases": [
+   "Ürümqi",
+   "Urumqi",
+   "rumqi",
+   "Wulumqi",
+   "烏魯木齊"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-changchun",
+  "name": "长春",
+  "country": "中国",
+  "lon": 125.338,
+  "lat": 43.867,
+  "aliases": [
+   "Changchun",
+   "長春市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-dalian",
+  "name": "大连",
+  "country": "中国",
+  "lon": 121.6279,
+  "lat": 38.9248,
+  "aliases": [
+   "Dalian",
+   "大連市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-hangzhou",
+  "name": "杭州",
+  "country": "中国",
+  "lon": 120.1681,
+  "lat": 30.2519,
+  "aliases": [
+   "Hangzhou",
+   "杭州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-kunming",
+  "name": "昆明",
+  "country": "中国",
+  "lon": 102.678,
+  "lat": 25.0719,
+  "aliases": [
+   "Kunming",
+   "昆明市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-taiyuan",
+  "name": "太原",
+  "country": "中国",
+  "lon": 112.5431,
+  "lat": 37.877,
+  "aliases": [
+   "Taiyuan",
+   "Taiyuan, Shanxi",
+   "太原市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-qingdao",
+  "name": "青岛",
+  "country": "中国",
+  "lon": 120.3281,
+  "lat": 36.0919,
+  "aliases": [
+   "Qingdao",
+   "青島市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jinan",
+  "name": "济南",
+  "country": "中国",
+  "lon": 116.9931,
+  "lat": 36.6769,
+  "aliases": [
+   "Jinan",
+   "Jinan, Shandong",
+   "濟南市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zhengzhou",
+  "name": "郑州",
+  "country": "中国",
+  "lon": 113.6631,
+  "lat": 34.7569,
+  "aliases": [
+   "Zhengzhou",
+   "鄭州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-fuzhou",
+  "name": "福州",
+  "country": "中国",
+  "lon": 119.2981,
+  "lat": 26.0819,
+  "aliases": [
+   "Fuzhou",
+   "Fuzhou, Fujian",
+   "福州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-changsha",
+  "name": "长沙",
+  "country": "中国",
+  "lon": 112.968,
+  "lat": 28.2019,
+  "aliases": [
+   "Changsha",
+   "Changsha, Hunan",
+   "長沙市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-lanzhou",
+  "name": "兰州",
+  "country": "中国",
+  "lon": 103.7901,
+  "lat": 36.058,
+  "aliases": [
+   "Lanzhou",
+   "蘭州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-xiamen",
+  "name": "厦门",
+  "country": "中国",
+  "lon": 118.0781,
+  "lat": 24.4519,
+  "aliases": [
+   "Xiamen",
+   "廈門市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-shijiazhuang",
+  "name": "石家庄",
+  "country": "中国",
+  "lon": 114.478,
+  "lat": 38.052,
+  "aliases": [
+   "Shijiazhuang",
+   "Shijianzhuang",
+   "石家莊市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-wenzhou",
+  "name": "温州",
+  "country": "中国",
+  "lon": 120.6481,
+  "lat": 28.0219,
+  "aliases": [
+   "Wenzhou",
+   "溫州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-nanchang",
+  "name": "南昌",
+  "country": "中国",
+  "lon": 115.8781,
+  "lat": 28.6819,
+  "aliases": [
+   "Nanchang",
+   "南昌市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-nanning",
+  "name": "南宁",
+  "country": "中国",
+  "lon": 108.3181,
+  "lat": 22.8219,
+  "aliases": [
+   "Nanning",
+   "南寧市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yantai",
+  "name": "烟台",
+  "country": "中国",
+  "lon": 121.3981,
+  "lat": 37.5324,
+  "aliases": [
+   "Yantai",
+   "煙台市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-xuzhou",
+  "name": "徐州",
+  "country": "中国",
+  "lon": 117.1781,
+  "lat": 34.282,
+  "aliases": [
+   "Xuzhou",
+   "徐州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-haikou",
+  "name": "海口",
+  "country": "中国",
+  "lon": 110.32,
+  "lat": 20.05,
+  "aliases": [
+   "Haikou",
+   "海口市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-baotou",
+  "name": "包头",
+  "country": "中国",
+  "lon": 109.8201,
+  "lat": 40.6542,
+  "aliases": [
+   "Baotou",
+   "包頭市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-hefei",
+  "name": "合肥",
+  "country": "中国",
+  "lon": 117.2781,
+  "lat": 31.852,
+  "aliases": [
+   "Hefei",
+   "合肥市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-suzhou",
+  "name": "宿州",
+  "country": "中国",
+  "lon": 116.9769,
+  "lat": 33.6381,
+  "aliases": [
+   "Suzhou",
+   "Suzhou, Anhui",
+   "宿州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-ningbo",
+  "name": "宁波",
+  "country": "中国",
+  "lon": 121.5481,
+  "lat": 29.8819,
+  "aliases": [
+   "Ningbo",
+   "寧波市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-tangshan",
+  "name": "唐山",
+  "country": "中国",
+  "lon": 118.1924,
+  "lat": 39.6263,
+  "aliases": [
+   "Tangshan",
+   "Tangshan, Hebei",
+   "唐山市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-datong",
+  "name": "大同",
+  "country": "中国",
+  "lon": 113.2981,
+  "lat": 40.082,
+  "aliases": [
+   "Datong",
+   "Datong, Shanxi",
+   "大同市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-wuxi",
+  "name": "无锡",
+  "country": "中国",
+  "lon": 120.298,
+  "lat": 31.5819,
+  "aliases": [
+   "Wuxi",
+   "Wuxi, Jiangsu",
+   "無錫市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-hohhot",
+  "name": "呼和浩特",
+  "country": "中国",
+  "lon": 111.6581,
+  "lat": 40.8219,
+  "aliases": [
+   "Hohhot",
+   "Huhot",
+   "呼和浩特市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-luoyang",
+  "name": "洛阳",
+  "country": "中国",
+  "lon": 112.4681,
+  "lat": 34.6819,
+  "aliases": [
+   "Luoyang",
+   "洛陽市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-daqing",
+  "name": "大庆",
+  "country": "中国",
+  "lon": 124.9981,
+  "lat": 46.5819,
+  "aliases": [
+   "Daqing",
+   "大慶市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-suzhou-2",
+  "name": "苏州",
+  "country": "中国",
+  "lon": 120.6181,
+  "lat": 31.3024,
+  "aliases": [
+   "Suzhou",
+   "Suzhou, Jiangsu",
+   "蘇州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-qiqihar",
+  "name": "齐齐哈尔",
+  "country": "中国",
+  "lon": 123.988,
+  "lat": 47.3469,
+  "aliases": [
+   "Qiqihar",
+   "Qiqihaer",
+   "齊齊哈爾市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-anshan",
+  "name": "鞍山",
+  "country": "中国",
+  "lon": 122.9381,
+  "lat": 41.117,
+  "aliases": [
+   "Anshan",
+   "Anshan, Liaoning",
+   "鞍山市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-handan",
+  "name": "邯郸",
+  "country": "中国",
+  "lon": 114.478,
+  "lat": 36.5819,
+  "aliases": [
+   "Handan",
+   "邯鄲市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-shantou",
+  "name": "汕头",
+  "country": "中国",
+  "lon": 116.6681,
+  "lat": 23.372,
+  "aliases": [
+   "Shantou",
+   "汕頭市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zhanjiang",
+  "name": "湛江",
+  "country": "中国",
+  "lon": 110.3781,
+  "lat": 21.2019,
+  "aliases": [
+   "Zhanjiang",
+   "湛江市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-weifang",
+  "name": "潍坊",
+  "country": "中国",
+  "lon": 119.0982,
+  "lat": 36.7224,
+  "aliases": [
+   "Weifang",
+   "濰坊市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-ganzhou",
+  "name": "赣州",
+  "country": "中国",
+  "lon": 114.95,
+  "lat": 25.92,
+  "aliases": [
+   "Ganzhou",
+   "贛州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-liuzhou",
+  "name": "柳州",
+  "country": "中国",
+  "lon": 109.2481,
+  "lat": 24.2819,
+  "aliases": [
+   "Liuzhou",
+   "柳州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-quanzhou",
+  "name": "泉州",
+  "country": "中国",
+  "lon": 118.578,
+  "lat": 24.902,
+  "aliases": [
+   "Quanzhou",
+   "泉州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-mianyang",
+  "name": "绵阳",
+  "country": "中国",
+  "lon": 104.768,
+  "lat": 31.4719,
+  "aliases": [
+   "Mianyang",
+   "Mianyang, Sichuan",
+   "綿陽市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-changzhou",
+  "name": "常州",
+  "country": "中国",
+  "lon": 119.968,
+  "lat": 31.7819,
+  "aliases": [
+   "Changzhou",
+   "Changzhou, Jiangsu",
+   "常州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-chifeng",
+  "name": "赤峰",
+  "country": "中国",
+  "lon": 118.948,
+  "lat": 42.272,
+  "aliases": [
+   "Chifeng",
+   "赤峰市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-mudanjiang",
+  "name": "牡丹江",
+  "country": "中国",
+  "lon": 129.5881,
+  "lat": 44.577,
+  "aliases": [
+   "Mudanjiang",
+   "Mudangiang",
+   "牡丹江市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-xining",
+  "name": "西宁",
+  "country": "中国",
+  "lon": 101.7681,
+  "lat": 36.6219,
+  "aliases": [
+   "Xining",
+   "西寧市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zhangjiakou",
+  "name": "张家口",
+  "country": "中国",
+  "lon": 114.928,
+  "lat": 40.8319,
+  "aliases": [
+   "Zhangjiakou",
+   "張家口市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zhuhai",
+  "name": "珠海",
+  "country": "中国",
+  "lon": 113.5658,
+  "lat": 22.2789,
+  "aliases": [
+   "Zhuhai",
+   "珠海市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jiamusi",
+  "name": "佳木斯",
+  "country": "中国",
+  "lon": 130.3481,
+  "lat": 46.832,
+  "aliases": [
+   "Jiamusi",
+   "佳木斯市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-hengyang",
+  "name": "衡阳",
+  "country": "中国",
+  "lon": 112.5881,
+  "lat": 26.882,
+  "aliases": [
+   "Hengyang",
+   "衡陽市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-qinhuangdao",
+  "name": "秦皇岛",
+  "country": "中国",
+  "lon": 119.6181,
+  "lat": 39.9323,
+  "aliases": [
+   "Qinhuangdao",
+   "秦皇島市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yinchuan",
+  "name": "银川",
+  "country": "中国",
+  "lon": 106.2711,
+  "lat": 38.4699,
+  "aliases": [
+   "Yinchuan",
+   "銀川市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-guilin",
+  "name": "桂林",
+  "country": "中国",
+  "lon": 110.2781,
+  "lat": 25.2819,
+  "aliases": [
+   "Guilin",
+   "桂林市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jinzhou",
+  "name": "锦州",
+  "country": "中国",
+  "lon": 121.0981,
+  "lat": 41.1223,
+  "aliases": [
+   "Jinzhou",
+   "錦州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-nantong",
+  "name": "南通",
+  "country": "中国",
+  "lon": 120.8231,
+  "lat": 32.0323,
+  "aliases": [
+   "Nantong",
+   "南通市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-foshan",
+  "name": "佛山",
+  "country": "中国",
+  "lon": 113.1181,
+  "lat": 23.032,
+  "aliases": [
+   "Foshan",
+   "佛山市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yichang",
+  "name": "宜昌",
+  "country": "中国",
+  "lon": 111.2781,
+  "lat": 30.7019,
+  "aliases": [
+   "Yichang",
+   "宜昌市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-dandong",
+  "name": "丹东",
+  "country": "中国",
+  "lon": 124.3916,
+  "lat": 40.1456,
+  "aliases": [
+   "Dandong",
+   "丹東市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-rizhao",
+  "name": "日照",
+  "country": "中国",
+  "lon": 119.45,
+  "lat": 35.4304,
+  "aliases": [
+   "Rizhao",
+   "日照市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zhenjiang",
+  "name": "镇江",
+  "country": "中国",
+  "lon": 119.4281,
+  "lat": 32.2219,
+  "aliases": [
+   "Zhenjiang",
+   "Zhenjiang, Jiangsu",
+   "鎮江市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zunyi",
+  "name": "遵义",
+  "country": "中国",
+  "lon": 106.9181,
+  "lat": 27.702,
+  "aliases": [
+   "Zunyi",
+   "遵義市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yancheng",
+  "name": "盐城",
+  "country": "中国",
+  "lon": 120.1233,
+  "lat": 33.3875,
+  "aliases": [
+   "Yancheng",
+   "Yancheng, Jiangsu",
+   "鹽城市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yueyang",
+  "name": "岳阳",
+  "country": "中国",
+  "lon": 113.0981,
+  "lat": 29.382,
+  "aliases": [
+   "Yueyang",
+   "岳陽市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-wuhu",
+  "name": "芜湖",
+  "country": "中国",
+  "lon": 118.368,
+  "lat": 31.3524,
+  "aliases": [
+   "Wuhu",
+   "Wuhu, Anhui",
+   "蕪湖市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-shaoxing",
+  "name": "绍兴",
+  "country": "中国",
+  "lon": 120.5681,
+  "lat": 30.0023,
+  "aliases": [
+   "Shaoxing",
+   "紹興市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-beihai",
+  "name": "北海",
+  "country": "中国",
+  "lon": 109.1,
+  "lat": 21.4804,
+  "aliases": [
+   "Beihai",
+   "北海市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-lianyungang",
+  "name": "连云港",
+  "country": "中国",
+  "lon": 119.17,
+  "lat": 34.6004,
+  "aliases": [
+   "Lianyungang",
+   "連雲港市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-turpan",
+  "name": "吐鲁番",
+  "country": "中国",
+  "lon": 89.165,
+  "lat": 42.9354,
+  "aliases": [
+   "Turpan",
+   "吐魯番市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-shihezi",
+  "name": "石河子",
+  "country": "中国",
+  "lon": 86.0299,
+  "lat": 44.3,
+  "aliases": [
+   "Shihezi",
+   "石河子市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-korla",
+  "name": "库尔勒",
+  "country": "中国",
+  "lon": 86.15,
+  "lat": 41.73,
+  "aliases": [
+   "Korla",
+   "庫爾勒市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-weihai",
+  "name": "威海",
+  "country": "中国",
+  "lon": 122.1,
+  "lat": 37.5,
+  "aliases": [
+   "Weihai",
+   "威海市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jiujiang",
+  "name": "九江",
+  "country": "中国",
+  "lon": 115.98,
+  "lat": 29.73,
+  "aliases": [
+   "Jiujiang",
+   "九江市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yining-city",
+  "name": "伊宁",
+  "country": "中国",
+  "lon": 81.35,
+  "lat": 43.9,
+  "aliases": [
+   "Yining City",
+   "Yining",
+   "伊寧市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yangzhou",
+  "name": "扬州",
+  "country": "中国",
+  "lon": 119.43,
+  "lat": 32.4,
+  "aliases": [
+   "Yangzhou",
+   "揚州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jiangmen",
+  "name": "江门",
+  "country": "中国",
+  "lon": 113.08,
+  "lat": 22.5804,
+  "aliases": [
+   "Jiangmen",
+   "江門市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-kashgar-city",
+  "name": "喀什",
+  "country": "中国",
+  "lon": 75.9699,
+  "lat": 39.4763,
+  "aliases": [
+   "Kashgar City",
+   "Kashgar",
+   "喀什市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yanji",
+  "name": "延吉",
+  "country": "中国",
+  "lon": 129.5128,
+  "lat": 42.8823,
+  "aliases": [
+   "Yanji",
+   "延吉市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-panzhihua",
+  "name": "攀枝花",
+  "country": "中国",
+  "lon": 101.73,
+  "lat": 26.55,
+  "aliases": [
+   "Panzhihua",
+   "攀枝花市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jingdezhen",
+  "name": "景德镇",
+  "country": "中国",
+  "lon": 117.18,
+  "lat": 29.2704,
+  "aliases": [
+   "Jingdezhen",
+   "景德鎮市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-chengde",
+  "name": "承德",
+  "country": "中国",
+  "lon": 117.93,
+  "lat": 40.9604,
+  "aliases": [
+   "Chengde",
+   "承德市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-chaozhou",
+  "name": "潮州",
+  "country": "中国",
+  "lon": 116.63,
+  "lat": 23.68,
+  "aliases": [
+   "Chaozhou",
+   "潮州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-hotan",
+  "name": "和田",
+  "country": "中国",
+  "lon": 79.9269,
+  "lat": 37.0997,
+  "aliases": [
+   "Hotan",
+   "和田市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-sanya",
+  "name": "三亚",
+  "country": "中国",
+  "lon": 109.504,
+  "lat": 18.2591,
+  "aliases": [
+   "Sanya",
+   "三亞市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-karamay",
+  "name": "克拉玛依",
+  "country": "中国",
+  "lon": 84.8599,
+  "lat": 45.5899,
+  "aliases": [
+   "Karamay",
+   "克拉瑪依市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-huizhou",
+  "name": "惠州",
+  "country": "中国",
+  "lon": 114.4,
+  "lat": 23.08,
+  "aliases": [
+   "Huizhou",
+   "惠州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jiayuguan-city",
+  "name": "嘉峪关",
+  "country": "中国",
+  "lon": 98.3,
+  "lat": 39.82,
+  "aliases": [
+   "Jiayuguan City",
+   "Jiayuguan",
+   "嘉峪關市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-dunhuang",
+  "name": "敦煌",
+  "country": "中国",
+  "lon": 94.662,
+  "lat": 40.1427,
+  "aliases": [
+   "Dunhuang",
+   "敦煌市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-golmud",
+  "name": "格尔木",
+  "country": "中国",
+  "lon": 94.8833,
+  "lat": 36.4166,
+  "aliases": [
+   "Golmud",
+   "格爾木市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-xigaze",
+  "name": "日喀则",
+  "country": "中国",
+  "lon": 88.8833,
+  "lat": 29.25,
+  "aliases": [
+   "Xigazê",
+   "Xigaze",
+   "日喀則市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-lhasa",
+  "name": "拉萨",
+  "country": "中国",
+  "lon": 91.1,
+  "lat": 29.645,
+  "aliases": [
+   "Lhasa",
+   "拉薩市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-altay-city",
+  "name": "阿勒泰",
+  "country": "中国",
+  "lon": 88.1166,
+  "lat": 47.8666,
+  "aliases": [
+   "Altay City",
+   "Altay",
+   "阿勒泰市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-aksu",
+  "name": "阿克苏",
+  "country": "中国",
+  "lon": 80.25,
+  "lat": 41.15,
+  "aliases": [
+   "Aksu",
+   "阿克苏市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-baoji",
+  "name": "宝鸡",
+  "country": "中国",
+  "lon": 107.15,
+  "lat": 34.38,
+  "aliases": [
+   "Baoji",
+   "寶雞市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-xiangyang",
+  "name": "襄阳",
+  "country": "中国",
+  "lon": 112.1281,
+  "lat": 32.0219,
+  "aliases": [
+   "Xiangyang",
+   "Xiangfan",
+   "襄陽市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zhangzhou",
+  "name": "漳州",
+  "country": "中国",
+  "lon": 117.67,
+  "lat": 24.5204,
+  "aliases": [
+   "Zhangzhou",
+   "漳州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-putian",
+  "name": "莆田",
+  "country": "中国",
+  "lon": 119.02,
+  "lat": 25.4303,
+  "aliases": [
+   "Putian",
+   "莆田市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jinhua",
+  "name": "金华",
+  "country": "中国",
+  "lon": 119.65,
+  "lat": 29.12,
+  "aliases": [
+   "Jinhua",
+   "金華市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jiaxing",
+  "name": "嘉兴",
+  "country": "中国",
+  "lon": 120.748,
+  "lat": 30.7724,
+  "aliases": [
+   "Jiaxing",
+   "嘉興市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-huzhou",
+  "name": "湖州",
+  "country": "中国",
+  "lon": 120.0981,
+  "lat": 30.8723,
+  "aliases": [
+   "Huzhou",
+   "湖州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jiaojiang",
+  "name": "台州",
+  "country": "中国",
+  "lon": 121.45,
+  "lat": 28.6804,
+  "aliases": [
+   "Jiaojiang",
+   "Jiaojing",
+   "椒江區"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-xichang",
+  "name": "西昌",
+  "country": "中国",
+  "lon": 102.3,
+  "lat": 27.88,
+  "aliases": [
+   "Xichang",
+   "西昌市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-hailar",
+  "name": "海拉尔",
+  "country": "中国",
+  "lon": 119.7,
+  "lat": 49.2,
+  "aliases": [
+   "Hailar",
+   "海拉爾區"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yizhou",
+  "name": "哈密",
+  "country": "中国",
+  "lon": 93.515,
+  "lat": 42.827,
+  "aliases": [
+   "Yizhou",
+   "Hami",
+   "伊州區"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-kuqa-county",
+  "name": "库车",
+  "country": "中国",
+  "lon": 82.9364,
+  "lat": 41.7277,
+  "aliases": [
+   "Kuqa County",
+   "Kuqa",
+   "庫車縣"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yarkant-county",
+  "name": "莎车",
+  "country": "中国",
+  "lon": 77.25,
+  "lat": 38.4261,
+  "aliases": [
+   "Yarkant County",
+   "Shache",
+   "莎車縣"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-baicheng",
+  "name": "百色",
+  "country": "中国",
+  "lon": 106.6133,
+  "lat": 23.8997,
+  "aliases": [
+   "Baicheng",
+   "Bose",
+   "白城市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yulin",
+  "name": "榆林",
+  "country": "中国",
+  "lon": 109.7333,
+  "lat": 38.2833,
+  "aliases": [
+   "Yulin",
+   "榆林市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yulin-2",
+  "name": "玉林",
+  "country": "中国",
+  "lon": 110.1481,
+  "lat": 22.6319,
+  "aliases": [
+   "Yulin",
+   "Yulin, Guangxi",
+   "玉林市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zhaoqing",
+  "name": "肇庆",
+  "country": "中国",
+  "lon": 112.45,
+  "lat": 23.0504,
+  "aliases": [
+   "Zhaoqing",
+   "肇慶市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-meizhou",
+  "name": "梅州",
+  "country": "中国",
+  "lon": 116.12,
+  "lat": 24.3005,
+  "aliases": [
+   "Meizhou",
+   "梅州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-shaoguan",
+  "name": "韶关",
+  "country": "中国",
+  "lon": 113.58,
+  "lat": 24.8,
+  "aliases": [
+   "Shaoguan",
+   "韶關市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-maoming",
+  "name": "茂名",
+  "country": "中国",
+  "lon": 110.87,
+  "lat": 21.9204,
+  "aliases": [
+   "Maoming",
+   "茂名市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zigong",
+  "name": "自贡",
+  "country": "中国",
+  "lon": 104.7781,
+  "lat": 29.4019,
+  "aliases": [
+   "Zigong",
+   "自貢市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-leshan",
+  "name": "乐山",
+  "country": "中国",
+  "lon": 103.7314,
+  "lat": 29.569,
+  "aliases": [
+   "Leshan",
+   "樂山市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yibin",
+  "name": "宜宾",
+  "country": "中国",
+  "lon": 104.5681,
+  "lat": 28.7719,
+  "aliases": [
+   "Yibin",
+   "宜賓市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-luzhou",
+  "name": "泸州",
+  "country": "中国",
+  "lon": 105.3781,
+  "lat": 28.8819,
+  "aliases": [
+   "Luzhou",
+   "瀘州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-nanchong",
+  "name": "南充",
+  "country": "中国",
+  "lon": 106.1281,
+  "lat": 30.7824,
+  "aliases": [
+   "Nanchong",
+   "南充市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-xianyang",
+  "name": "咸阳",
+  "country": "中国",
+  "lon": 108.7128,
+  "lat": 34.3475,
+  "aliases": [
+   "Xianyang",
+   "咸陽市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-kaifeng",
+  "name": "开封",
+  "country": "中国",
+  "lon": 114.3481,
+  "lat": 34.8519,
+  "aliases": [
+   "Kaifeng",
+   "開封市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-anyang",
+  "name": "安阳",
+  "country": "中国",
+  "lon": 114.3481,
+  "lat": 36.0819,
+  "aliases": [
+   "Anyang",
+   "安陽市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-xinxiang",
+  "name": "新乡",
+  "country": "中国",
+  "lon": 113.868,
+  "lat": 35.3224,
+  "aliases": [
+   "Xinxiang",
+   "新鄉市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-baoding",
+  "name": "保定",
+  "country": "中国",
+  "lon": 115.4781,
+  "lat": 38.8724,
+  "aliases": [
+   "Baoding",
+   "保定市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-langfang",
+  "name": "廊坊",
+  "country": "中国",
+  "lon": 116.6781,
+  "lat": 39.5223,
+  "aliases": [
+   "Langfang",
+   "廊坊市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-cangzhou",
+  "name": "沧州",
+  "country": "中国",
+  "lon": 116.87,
+  "lat": 38.3204,
+  "aliases": [
+   "Cangzhou",
+   "滄州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-hengshui",
+  "name": "衡水",
+  "country": "中国",
+  "lon": 115.7,
+  "lat": 37.72,
+  "aliases": [
+   "Hengshui",
+   "衡水市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jining",
+  "name": "济宁",
+  "country": "中国",
+  "lon": 116.5481,
+  "lat": 35.4024,
+  "aliases": [
+   "Jining",
+   "Jining, Shandong",
+   "濟寧市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-linyi",
+  "name": "临沂",
+  "country": "中国",
+  "lon": 118.328,
+  "lat": 35.0819,
+  "aliases": [
+   "Linyi",
+   "Linyi, Shandong",
+   "臨沂市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-heze",
+  "name": "菏泽",
+  "country": "中国",
+  "lon": 115.4481,
+  "lat": 35.2319,
+  "aliases": [
+   "Heze",
+   "菏澤市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-dezhou",
+  "name": "德州",
+  "country": "中国",
+  "lon": 116.3,
+  "lat": 37.4504,
+  "aliases": [
+   "Dezhou",
+   "德州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zibo",
+  "name": "淄博",
+  "country": "中国",
+  "lon": 118.048,
+  "lat": 36.8019,
+  "aliases": [
+   "Zibo",
+   "淄博市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-tai-an",
+  "name": "泰安",
+  "country": "中国",
+  "lon": 117.1181,
+  "lat": 36.2019,
+  "aliases": [
+   "Tai'an",
+   "Taian",
+   "Taian, Shandong",
+   "泰安市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-bengbu",
+  "name": "蚌埠",
+  "country": "中国",
+  "lon": 117.3281,
+  "lat": 32.9519,
+  "aliases": [
+   "Bengbu",
+   "蚌埠市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-anqing",
+  "name": "安庆",
+  "country": "中国",
+  "lon": 117.05,
+  "lat": 30.5,
+  "aliases": [
+   "Anqing",
+   "安慶市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-huangshi",
+  "name": "黄石",
+  "country": "中国",
+  "lon": 115.1,
+  "lat": 30.22,
+  "aliases": [
+   "Huangshi",
+   "黃石市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jingzhou",
+  "name": "荆州",
+  "country": "中国",
+  "lon": 112.23,
+  "lat": 30.32,
+  "aliases": [
+   "Jingzhou",
+   "Shashi",
+   "荊州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-shiyan",
+  "name": "十堰",
+  "country": "中国",
+  "lon": 110.78,
+  "lat": 32.57,
+  "aliases": [
+   "Shiyan",
+   "十堰市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-changde",
+  "name": "常德",
+  "country": "中国",
+  "lon": 111.6781,
+  "lat": 29.0319,
+  "aliases": [
+   "Changde",
+   "常德市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zhuzhou",
+  "name": "株洲",
+  "country": "中国",
+  "lon": 113.1481,
+  "lat": 27.8319,
+  "aliases": [
+   "Zhuzhou",
+   "株洲市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-chenzhou",
+  "name": "郴州",
+  "country": "中国",
+  "lon": 113.0301,
+  "lat": 25.8004,
+  "aliases": [
+   "Chenzhou",
+   "郴州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-ulan-hot",
+  "name": "乌兰浩特",
+  "country": "中国",
+  "lon": 122.08,
+  "lat": 46.08,
+  "aliases": [
+   "Ulan Hot",
+   "Ulanhot",
+   "烏蘭浩特市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-tongliao",
+  "name": "通辽",
+  "country": "中国",
+  "lon": 122.268,
+  "lat": 43.6219,
+  "aliases": [
+   "Tongliao",
+   "通遼市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-siping",
+  "name": "四平",
+  "country": "中国",
+  "lon": 124.33,
+  "lat": 43.17,
+  "aliases": [
+   "Siping",
+   "四平市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-songyuan",
+  "name": "松原",
+  "country": "中国",
+  "lon": 124.82,
+  "lat": 45.1804,
+  "aliases": [
+   "Songyuan",
+   "Fuyu",
+   "松原市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-liaoyang",
+  "name": "辽阳",
+  "country": "中国",
+  "lon": 123.1781,
+  "lat": 41.2819,
+  "aliases": [
+   "Liaoyang",
+   "遼陽市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-fushun",
+  "name": "抚顺",
+  "country": "中国",
+  "lon": 123.8681,
+  "lat": 41.8673,
+  "aliases": [
+   "Fushun",
+   "Fushun, Liaoning",
+   "撫順市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-benxi",
+  "name": "本溪",
+  "country": "中国",
+  "lon": 123.7481,
+  "lat": 41.3323,
+  "aliases": [
+   "Benxi",
+   "本溪市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-tieling",
+  "name": "铁岭",
+  "country": "中国",
+  "lon": 123.82,
+  "lat": 42.3004,
+  "aliases": [
+   "Tieling",
+   "鐵嶺市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yingkou",
+  "name": "营口",
+  "country": "中国",
+  "lon": 122.2781,
+  "lat": 40.6723,
+  "aliases": [
+   "Yingkou",
+   "Yingkow",
+   "營口市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jilin-city",
+  "name": "吉林",
+  "country": "中国",
+  "lon": 126.5481,
+  "lat": 43.8519,
+  "aliases": [
+   "Jilin City",
+   "Jilin",
+   "吉林市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zhangye",
+  "name": "张掖",
+  "country": "中国",
+  "lon": 100.45,
+  "lat": 38.93,
+  "aliases": [
+   "Zhangye",
+   "張掖市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-wuwei",
+  "name": "武威",
+  "country": "中国",
+  "lon": 102.641,
+  "lat": 37.928,
+  "aliases": [
+   "Wuwei",
+   "武威市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-tianshui",
+  "name": "天水",
+  "country": "中国",
+  "lon": 105.918,
+  "lat": 34.602,
+  "aliases": [
+   "Tianshui",
+   "天水市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yuxi",
+  "name": "玉溪",
+  "country": "中国",
+  "lon": 102.57,
+  "lat": 24.38,
+  "aliases": [
+   "Yuxi",
+   "玉溪市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-mengzi-city",
+  "name": "蒙自",
+  "country": "中国",
+  "lon": 103.4061,
+  "lat": 23.3619,
+  "aliases": [
+   "Mengzi City",
+   "Mengzi",
+   "蒙自市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-baoshan",
+  "name": "保山",
+  "country": "中国",
+  "lon": 99.15,
+  "lat": 25.12,
+  "aliases": [
+   "Baoshan",
+   "保山市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-chuxiong-city",
+  "name": "楚雄",
+  "country": "中国",
+  "lon": 101.5456,
+  "lat": 25.0364,
+  "aliases": [
+   "Chuxiong City",
+   "Chuxiong",
+   "楚雄市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-wuzhou",
+  "name": "梧州",
+  "country": "中国",
+  "lon": 111.32,
+  "lat": 23.48,
+  "aliases": [
+   "Wuzhou",
+   "梧州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-new-taipei",
+  "name": "新北",
+  "country": "中国台湾",
+  "lon": 121.465,
+  "lat": 25.0128,
+  "aliases": [
+   "New Taipei",
+   "新北市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-kaohsiung",
+  "name": "高雄",
+  "country": "中国台湾",
+  "lon": 120.2666,
+  "lat": 22.6333,
+  "aliases": [
+   "Kaohsiung",
+   "高雄市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-taichung",
+  "name": "台中",
+  "country": "中国台湾",
+  "lon": 120.6817,
+  "lat": 24.1521,
+  "aliases": [
+   "Taichung",
+   "T'aichung",
+   "臺中市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-tainan",
+  "name": "台南",
+  "country": "中国台湾",
+  "lon": 120.2,
+  "lat": 23.0,
+  "aliases": [
+   "Tainan",
+   "T'ainan",
+   "臺南市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-taoyuan",
+  "name": "桃园",
+  "country": "中国台湾",
+  "lon": 121.3111,
+  "lat": 24.9889,
+  "aliases": [
+   "Taoyuan",
+   "桃園區"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-changhua",
+  "name": "彰化",
+  "country": "中国台湾",
+  "lon": 120.5134,
+  "lat": 24.0734,
+  "aliases": [
+   "Changhua",
+   "彰化市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-hsinchu",
+  "name": "新竹",
+  "country": "中国台湾",
+  "lon": 120.9767,
+  "lat": 24.8168,
+  "aliases": [
+   "Hsinchu",
+   "新竹市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-pingtung-city",
+  "name": "屏东",
+  "country": "中国台湾",
+  "lon": 120.4817,
+  "lat": 22.6817,
+  "aliases": [
+   "Pingtung City",
+   "Pingtung",
+   "屏東市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-keelung",
+  "name": "基隆",
+  "country": "中国台湾",
+  "lon": 121.7333,
+  "lat": 25.1333,
+  "aliases": [
+   "Keelung",
+   "基隆市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-chiayi-city",
+  "name": "嘉义",
+  "country": "中国台湾",
+  "lon": 120.4351,
+  "lat": 23.4755,
+  "aliases": [
+   "Chiayi City",
+   "Chiayi",
+   "Chiai",
+   "嘉義市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-hualien-city",
+  "name": "花莲",
+  "country": "中国台湾",
+  "lon": 121.6,
+  "lat": 23.9837,
+  "aliases": [
+   "Hualien City",
+   "Hualien",
+   "花蓮市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-taitung-city",
+  "name": "台东",
+  "country": "中国台湾",
+  "lon": 121.14,
+  "lat": 22.7554,
+  "aliases": [
+   "Taitung City",
+   "Taitung",
+   "臺東市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-nantou-city",
+  "name": "南投",
+  "country": "中国台湾",
+  "lon": 120.6833,
+  "lat": 23.9167,
+  "aliases": [
+   "Nantou City",
+   "Nantou",
+   "南投市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-yilan-city",
+  "name": "宜兰",
+  "country": "中国台湾",
+  "lon": 121.75,
+  "lat": 24.75,
+  "aliases": [
+   "Yilan City",
+   "Yilan",
+   "宜蘭市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-miaoli-city",
+  "name": "苗栗",
+  "country": "中国台湾",
+  "lon": 120.82,
+  "lat": 24.57,
+  "aliases": [
+   "Miaoli City",
+   "Miaoli",
+   "苗栗市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-magong",
+  "name": "马公",
+  "country": "中国台湾",
+  "lon": 119.5833,
+  "lat": 23.5667,
+  "aliases": [
+   "Magong",
+   "Makung",
+   "馬公市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tw-douliu",
+  "name": "斗六",
+  "country": "中国台湾",
+  "lon": 120.5439,
+  "lat": 23.7075,
+  "aliases": [
+   "Douliu",
+   "Douliou",
+   "斗六市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "hk-hong-kong",
+  "name": "香港",
+  "country": "中国香港",
+  "lon": 114.1831,
+  "lat": 22.3069,
+  "aliases": [
+   "Hong Kong"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "mo-macau",
+  "name": "澳门",
+  "country": "中国澳门",
+  "lon": 113.545,
+  "lat": 22.203,
+  "aliases": [
+   "Macau",
+   "澳門"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-osaka",
+  "name": "大阪",
+  "country": "日本",
+  "lon": 135.4582,
+  "lat": 34.752,
+  "aliases": [
+   "Osaka",
+   "Ōsaka",
+   "Osaka-Kobe",
+   "大阪市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-yokohama",
+  "name": "横滨",
+  "country": "日本",
+  "lon": 139.602,
+  "lat": 35.4307,
+  "aliases": [
+   "Yokohama",
+   "橫濱市",
+   "横浜市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-nagoya",
+  "name": "名古屋",
+  "country": "日本",
+  "lon": 136.913,
+  "lat": 35.1569,
+  "aliases": [
+   "Nagoya",
+   "名古屋市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-fukuoka",
+  "name": "福冈",
+  "country": "日本",
+  "lon": 130.4081,
+  "lat": 33.597,
+  "aliases": [
+   "Fukuoka",
+   "Fukuoka-Kitakyushu",
+   "福岡市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-sapporo",
+  "name": "札幌",
+  "country": "日本",
+  "lon": 141.3381,
+  "lat": 43.0769,
+  "aliases": [
+   "Sapporo",
+   "札幌市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-sendai",
+  "name": "仙台",
+  "country": "日本",
+  "lon": 141.0198,
+  "lat": 38.2891,
+  "aliases": [
+   "Sendai",
+   "仙臺市",
+   "仙台市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-hiroshima",
+  "name": "广岛",
+  "country": "日本",
+  "lon": 132.441,
+  "lat": 34.3898,
+  "aliases": [
+   "Hiroshima",
+   "廣島市",
+   "広島市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-kobe",
+  "name": "神户",
+  "country": "日本",
+  "lon": 135.17,
+  "lat": 34.68,
+  "aliases": [
+   "Kōbe",
+   "Kobe",
+   "神戶市",
+   "神戸市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-kawasaki",
+  "name": "川崎",
+  "country": "日本",
+  "lon": 139.705,
+  "lat": 35.53,
+  "aliases": [
+   "Kawasaki",
+   "川崎市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-kitakyushu",
+  "name": "北九州",
+  "country": "日本",
+  "lon": 130.82,
+  "lat": 33.8704,
+  "aliases": [
+   "Kitakyūshū",
+   "Kitakyushu",
+   "北九州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-hamamatsu",
+  "name": "滨松",
+  "country": "日本",
+  "lon": 137.7327,
+  "lat": 34.7181,
+  "aliases": [
+   "Hamamatsu",
+   "濱松市",
+   "浜松市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-naha",
+  "name": "那霸",
+  "country": "日本",
+  "lon": 127.673,
+  "lat": 26.2072,
+  "aliases": [
+   "Naha",
+   "那霸市",
+   "那覇市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-okayama",
+  "name": "冈山",
+  "country": "日本",
+  "lon": 133.9171,
+  "lat": 34.672,
+  "aliases": [
+   "Okayama",
+   "岡山市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-kumamoto",
+  "name": "熊本",
+  "country": "日本",
+  "lon": 130.7006,
+  "lat": 32.8009,
+  "aliases": [
+   "Kumamoto",
+   "熊本市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-shizuoka",
+  "name": "静冈",
+  "country": "日本",
+  "lon": 138.3854,
+  "lat": 34.9858,
+  "aliases": [
+   "Shizuoka",
+   "靜岡市",
+   "静岡市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-utsunomiya",
+  "name": "宇都宫",
+  "country": "日本",
+  "lon": 139.87,
+  "lat": 36.55,
+  "aliases": [
+   "Utsunomiya",
+   "宇都宮市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-nagano",
+  "name": "长野",
+  "country": "日本",
+  "lon": 138.17,
+  "lat": 36.65,
+  "aliases": [
+   "Nagano",
+   "長野市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-niigata",
+  "name": "新潟",
+  "country": "日本",
+  "lon": 139.04,
+  "lat": 37.92,
+  "aliases": [
+   "Niigata",
+   "新潟市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-kagoshima",
+  "name": "鹿儿岛",
+  "country": "日本",
+  "lon": 130.5611,
+  "lat": 31.586,
+  "aliases": [
+   "Kagoshima",
+   "鹿兒島市",
+   "鹿児島市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-kanazawa",
+  "name": "金泽",
+  "country": "日本",
+  "lon": 136.64,
+  "lat": 36.56,
+  "aliases": [
+   "Kanazawa",
+   "金澤市",
+   "金沢市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-matsuyama",
+  "name": "松山",
+  "country": "日本",
+  "lon": 132.7658,
+  "lat": 33.8455,
+  "aliases": [
+   "Matsuyama",
+   "松山市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-oita",
+  "name": "大分",
+  "country": "日本",
+  "lon": 131.5979,
+  "lat": 33.2432,
+  "aliases": [
+   "Ōita",
+   "Oita",
+   "大分市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-tokushima",
+  "name": "德岛",
+  "country": "日本",
+  "lon": 134.5525,
+  "lat": 34.0674,
+  "aliases": [
+   "Tokushima",
+   "德島市",
+   "徳島市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-wakayama",
+  "name": "和歌山",
+  "country": "日本",
+  "lon": 135.1677,
+  "lat": 34.2231,
+  "aliases": [
+   "Wakayama",
+   "和歌山市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-nagasaki",
+  "name": "长崎",
+  "country": "日本",
+  "lon": 129.885,
+  "lat": 32.765,
+  "aliases": [
+   "Nagasaki",
+   "長崎市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-gifu",
+  "name": "岐阜",
+  "country": "日本",
+  "lon": 136.7628,
+  "lat": 35.4231,
+  "aliases": [
+   "Gifu",
+   "岐阜市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-asahikawa",
+  "name": "旭川",
+  "country": "日本",
+  "lon": 142.38,
+  "lat": 43.755,
+  "aliases": [
+   "Asahikawa",
+   "旭川市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-mito",
+  "name": "水户",
+  "country": "日本",
+  "lon": 140.48,
+  "lat": 36.3704,
+  "aliases": [
+   "Mito",
+   "水戶市",
+   "水戸市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-maebashi",
+  "name": "前桥",
+  "country": "日本",
+  "lon": 139.0727,
+  "lat": 36.3927,
+  "aliases": [
+   "Maebashi",
+   "前橋市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-kochi",
+  "name": "高知",
+  "country": "日本",
+  "lon": 133.5375,
+  "lat": 33.5624,
+  "aliases": [
+   "Kōchi",
+   "Kochi",
+   "高知市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-takamatsu",
+  "name": "高松",
+  "country": "日本",
+  "lon": 134.0448,
+  "lat": 34.3447,
+  "aliases": [
+   "Takamatsu",
+   "高松市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-toyama",
+  "name": "富山",
+  "country": "日本",
+  "lon": 137.23,
+  "lat": 36.7,
+  "aliases": [
+   "Toyama",
+   "富山市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-miyazaki",
+  "name": "宫崎",
+  "country": "日本",
+  "lon": 131.4184,
+  "lat": 31.9182,
+  "aliases": [
+   "Miyazaki",
+   "宮崎市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-akita",
+  "name": "秋田",
+  "country": "日本",
+  "lon": 140.09,
+  "lat": 39.71,
+  "aliases": [
+   "Akita",
+   "秋田市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-hakodate",
+  "name": "函馆",
+  "country": "日本",
+  "lon": 140.74,
+  "lat": 41.795,
+  "aliases": [
+   "Hakodate",
+   "函館市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-aomori",
+  "name": "青森",
+  "country": "日本",
+  "lon": 140.71,
+  "lat": 40.825,
+  "aliases": [
+   "Aomori",
+   "青森市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-morioka",
+  "name": "盛冈",
+  "country": "日本",
+  "lon": 141.13,
+  "lat": 39.72,
+  "aliases": [
+   "Morioka",
+   "盛岡市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-fukushima",
+  "name": "福岛",
+  "country": "日本",
+  "lon": 140.47,
+  "lat": 37.74,
+  "aliases": [
+   "Fukushima",
+   "福島市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-yamagata",
+  "name": "山形",
+  "country": "日本",
+  "lon": 140.32,
+  "lat": 38.2705,
+  "aliases": [
+   "Yamagata",
+   "山形市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-fukui",
+  "name": "福井",
+  "country": "日本",
+  "lon": 136.22,
+  "lat": 36.0704,
+  "aliases": [
+   "Fukui",
+   "福井市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-shimonoseki",
+  "name": "下关",
+  "country": "日本",
+  "lon": 130.9454,
+  "lat": 33.9654,
+  "aliases": [
+   "Shimonoseki",
+   "下關市",
+   "下関市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-sasebo",
+  "name": "佐世保",
+  "country": "日本",
+  "lon": 129.7177,
+  "lat": 33.1631,
+  "aliases": [
+   "Sasebo",
+   "佐世保市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-kushiro",
+  "name": "钏路",
+  "country": "日本",
+  "lon": 144.3747,
+  "lat": 42.975,
+  "aliases": [
+   "Kushiro",
+   "釧路市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-kofu",
+  "name": "甲府",
+  "country": "日本",
+  "lon": 138.5833,
+  "lat": 35.6504,
+  "aliases": [
+   "Kōfu",
+   "Kofu",
+   "甲府市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-matsue",
+  "name": "松江",
+  "country": "日本",
+  "lon": 133.0666,
+  "lat": 35.467,
+  "aliases": [
+   "Matsue",
+   "松江市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-tottori",
+  "name": "鸟取",
+  "country": "日本",
+  "lon": 134.2333,
+  "lat": 35.5004,
+  "aliases": [
+   "Tottori",
+   "鳥取市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-tsu",
+  "name": "津",
+  "country": "日本",
+  "lon": 136.5167,
+  "lat": 34.7171,
+  "aliases": [
+   "Tsu",
+   "津市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-otsu",
+  "name": "大津",
+  "country": "日本",
+  "lon": 135.8674,
+  "lat": 35.0064,
+  "aliases": [
+   "Ōtsu",
+   "Otsu",
+   "大津市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-koriyama",
+  "name": "郡山",
+  "country": "日本",
+  "lon": 140.38,
+  "lat": 37.41,
+  "aliases": [
+   "Kōriyama",
+   "Koriyama",
+   "郡山市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-obihiro",
+  "name": "带广",
+  "country": "日本",
+  "lon": 143.17,
+  "lat": 42.9304,
+  "aliases": [
+   "Obihiro",
+   "帶廣市",
+   "帯広市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-hachinohe",
+  "name": "八户",
+  "country": "日本",
+  "lon": 141.54,
+  "lat": 40.51,
+  "aliases": [
+   "Hachinohe",
+   "八戶市",
+   "八戸市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-iwaki",
+  "name": "磐城",
+  "country": "日本",
+  "lon": 140.89,
+  "lat": 37.0553,
+  "aliases": [
+   "Iwaki",
+   "磐城市",
+   "いわき市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-matsumoto",
+  "name": "松本",
+  "country": "日本",
+  "lon": 137.97,
+  "lat": 36.2404,
+  "aliases": [
+   "Matsumoto",
+   "松本市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-busan",
+  "name": "釜山",
+  "country": "韩国",
+  "lon": 129.0081,
+  "lat": 35.097,
+  "aliases": [
+   "Busan",
+   "Pusan",
+   "釜山廣域市",
+   "부산광역시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-incheon",
+  "name": "仁川",
+  "country": "韩国",
+  "lon": 126.6403,
+  "lat": 37.4781,
+  "aliases": [
+   "Incheon",
+   "Inch`on",
+   "仁川廣域市",
+   "인천광역시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-daegu",
+  "name": "大邱",
+  "country": "韩国",
+  "lon": 128.605,
+  "lat": 35.8687,
+  "aliases": [
+   "Daegu",
+   "Taegu",
+   "大邱廣域市",
+   "대구광역시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-daejeon",
+  "name": "大田",
+  "country": "韩国",
+  "lon": 127.4231,
+  "lat": 36.3375,
+  "aliases": [
+   "Daejeon",
+   "Taejon",
+   "Daejon",
+   "大田廣域市",
+   "대전광역시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-gwangju",
+  "name": "光州",
+  "country": "韩国",
+  "lon": 126.9085,
+  "lat": 35.1729,
+  "aliases": [
+   "Gwangju",
+   "Kwangju",
+   "光州廣域市",
+   "광주광역시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-changwon",
+  "name": "昌原",
+  "country": "韩国",
+  "lon": 128.5836,
+  "lat": 35.2191,
+  "aliases": [
+   "Changwon",
+   "Masan",
+   "昌原市",
+   "창원시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-suwon",
+  "name": "水原",
+  "country": "韩国",
+  "lon": 127.0089,
+  "lat": 37.2597,
+  "aliases": [
+   "Suwon",
+   "Suweon",
+   "水原市",
+   "수원시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-ulsan",
+  "name": "蔚山",
+  "country": "韩国",
+  "lon": 129.315,
+  "lat": 35.5487,
+  "aliases": [
+   "Ulsan",
+   "蔚山廣域市",
+   "울산광역시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-seongnam",
+  "name": "城南",
+  "country": "韩国",
+  "lon": 127.1358,
+  "lat": 37.4406,
+  "aliases": [
+   "Seongnam",
+   "Songnam",
+   "城南市",
+   "성남시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-goyang",
+  "name": "高阳",
+  "country": "韩国",
+  "lon": 126.8353,
+  "lat": 37.6547,
+  "aliases": [
+   "Goyang",
+   "Koyang",
+   "高陽市",
+   "고양시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-bucheon",
+  "name": "富川",
+  "country": "韩国",
+  "lon": 126.7811,
+  "lat": 37.5008,
+  "aliases": [
+   "Bucheon",
+   "Puch'on",
+   "富川市",
+   "부천시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-cheongju",
+  "name": "清州",
+  "country": "韩国",
+  "lon": 127.5012,
+  "lat": 36.6439,
+  "aliases": [
+   "Cheongju",
+   "Ch'ungju",
+   "清州市",
+   "청주시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-ansan",
+  "name": "安山",
+  "country": "韩国",
+  "lon": 126.8595,
+  "lat": 37.3481,
+  "aliases": [
+   "Ansan",
+   "安山市",
+   "안산시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-jeonju",
+  "name": "全州",
+  "country": "韩国",
+  "lon": 127.1404,
+  "lat": 35.8314,
+  "aliases": [
+   "Jeonju",
+   "Chonju",
+   "全州市",
+   "전주시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-pohang",
+  "name": "浦项",
+  "country": "韩国",
+  "lon": 129.3715,
+  "lat": 36.0209,
+  "aliases": [
+   "Pohang",
+   "浦項市",
+   "포항시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-jeju",
+  "name": "济州",
+  "country": "韩国",
+  "lon": 126.5219,
+  "lat": 33.5101,
+  "aliases": [
+   "Jeju",
+   "Cheju",
+   "제주시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-yeosu",
+  "name": "丽水",
+  "country": "韩国",
+  "lon": 127.7458,
+  "lat": 34.7368,
+  "aliases": [
+   "Yeosu",
+   "麗水市",
+   "여수시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-mokpo",
+  "name": "木浦",
+  "country": "韩国",
+  "lon": 126.3958,
+  "lat": 34.8068,
+  "aliases": [
+   "Mokpo",
+   "木浦市",
+   "목포시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-gunsan",
+  "name": "群山",
+  "country": "韩国",
+  "lon": 126.716,
+  "lat": 35.9818,
+  "aliases": [
+   "Gunsan",
+   "群山市",
+   "군산시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-wonju",
+  "name": "原州",
+  "country": "韩国",
+  "lon": 127.9396,
+  "lat": 37.3551,
+  "aliases": [
+   "Wonju",
+   "原州市",
+   "원주시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-chuncheon",
+  "name": "春川",
+  "country": "韩国",
+  "lon": 127.7342,
+  "lat": 37.8747,
+  "aliases": [
+   "Chuncheon",
+   "Ch'unch'on",
+   "春川市",
+   "춘천시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-gangneung",
+  "name": "江陵",
+  "country": "韩国",
+  "lon": 128.8962,
+  "lat": 37.7559,
+  "aliases": [
+   "Gangneung",
+   "江陵市",
+   "강릉시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-gyeongju",
+  "name": "庆州",
+  "country": "韩国",
+  "lon": 129.2117,
+  "lat": 35.8428,
+  "aliases": [
+   "Gyeongju",
+   "慶州市",
+   "경주시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kp-nampho",
+  "name": "南浦",
+  "country": "朝鲜",
+  "lon": 125.4505,
+  "lat": 38.7689,
+  "aliases": [
+   "Nampho",
+   "Nampo",
+   "N'ampo",
+   "南浦特別市",
+   "남포특별시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kp-hamhung",
+  "name": "咸兴",
+  "country": "朝鲜",
+  "lon": 127.5435,
+  "lat": 39.912,
+  "aliases": [
+   "Hamhung",
+   "咸興市",
+   "함흥시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kp-chongjin",
+  "name": "清津",
+  "country": "朝鲜",
+  "lon": 129.79,
+  "lat": 41.7846,
+  "aliases": [
+   "Chongjin",
+   "Ch'ongjin",
+   "清津市",
+   "청진시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kp-sunchon",
+  "name": "顺川",
+  "country": "朝鲜",
+  "lon": 125.939,
+  "lat": 39.4236,
+  "aliases": [
+   "Sunchon",
+   "順川市",
+   "순천시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kp-kaesong",
+  "name": "开城",
+  "country": "朝鲜",
+  "lon": 126.5644,
+  "lat": 37.964,
+  "aliases": [
+   "Kaesong",
+   "開城特級市",
+   "개성특별시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kp-wonsan",
+  "name": "元山",
+  "country": "朝鲜",
+  "lon": 127.4308,
+  "lat": 39.1605,
+  "aliases": [
+   "Wonsan",
+   "元山市",
+   "원산시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kp-kanggye",
+  "name": "江界",
+  "country": "朝鲜",
+  "lon": 126.6032,
+  "lat": 40.9732,
+  "aliases": [
+   "Kanggye",
+   "江界市",
+   "강계시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kp-sinuiju",
+  "name": "新义州",
+  "country": "朝鲜",
+  "lon": 124.4213,
+  "lat": 40.0859,
+  "aliases": [
+   "Sinuiju",
+   "新義州市",
+   "신의주시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kp-hyesan",
+  "name": "惠山",
+  "country": "朝鲜",
+  "lon": 128.1927,
+  "lat": 41.3927,
+  "aliases": [
+   "Hyesan",
+   "Hyeson",
+   "惠山市",
+   "혜산시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kp-haeju",
+  "name": "海州",
+  "country": "朝鲜",
+  "lon": 125.7144,
+  "lat": 38.0394,
+  "aliases": [
+   "Haeju",
+   "海州市",
+   "해주시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kp-kimchaek",
+  "name": "金策",
+  "country": "朝鲜",
+  "lon": 129.2027,
+  "lat": 40.6723,
+  "aliases": [
+   "Kimchaek",
+   "金策市",
+   "김책시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kp-manpo",
+  "name": "满浦",
+  "country": "朝鲜",
+  "lon": 126.2958,
+  "lat": 41.1454,
+  "aliases": [
+   "Manpo",
+   "滿浦市",
+   "만포시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kp-sariwon",
+  "name": "沙里院",
+  "country": "朝鲜",
+  "lon": 125.762,
+  "lat": 38.507,
+  "aliases": [
+   "Sariwon",
+   "沙里院市",
+   "사리원시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kp-rason",
+  "name": "罗先",
+  "country": "朝鲜",
+  "lon": 130.4027,
+  "lat": 42.3377,
+  "aliases": [
+   "Rason",
+   "Sonbong",
+   "羅先市",
+   "라선특별시"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "mn-erdenet",
+  "name": "额尔登特",
+  "country": "蒙古国",
+  "lon": 104.1183,
+  "lat": 49.0533,
+  "aliases": [
+   "Erdenet",
+   "額爾登特"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "mn-darkhan",
+  "name": "达尔汗",
+  "country": "蒙古国",
+  "lon": 106.35,
+  "lat": 49.6167,
+  "aliases": [
+   "Darkhan",
+   "Darhan",
+   "達爾汗"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "mn-choibalsan",
+  "name": "乔巴山",
+  "country": "蒙古国",
+  "lon": 114.506,
+  "lat": 48.0666,
+  "aliases": [
+   "Choibalsan",
+   "Choybalsan",
+   "喬巴山"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "mn-khovd",
+  "name": "科布多",
+  "country": "蒙古国",
+  "lon": 91.6333,
+  "lat": 48.0166,
+  "aliases": [
+   "Khovd",
+   "Dund-Us",
+   "Hovd",
+   "科布多城"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "mn-dalanzadgad",
+  "name": "达兰扎德嘎德",
+  "country": "蒙古国",
+  "lon": 104.4403,
+  "lat": 43.5836,
+  "aliases": [
+   "Dalanzadgad",
+   "Dalandzadgad",
+   "達蘭扎德嘎德"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-vladivostok",
+  "name": "符拉迪沃斯托克（海参崴）",
+  "country": "俄罗斯",
+  "lon": 131.91,
+  "lat": 43.13,
+  "aliases": [
+   "Vladivostok",
+   "海參崴",
+   "Владивосток"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-irkutsk",
+  "name": "伊尔库茨克",
+  "country": "俄罗斯",
+  "lon": 104.245,
+  "lat": 52.32,
+  "aliases": [
+   "Irkutsk",
+   "伊爾庫次克",
+   "Иркутск"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-khabarovsk",
+  "name": "哈巴罗夫斯克（伯力）",
+  "country": "俄罗斯",
+  "lon": 135.12,
+  "lat": 48.455,
+  "aliases": [
+   "Khabarovsk",
+   "伯力",
+   "Хабаровск"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-ulan-ude",
+  "name": "乌兰乌德",
+  "country": "俄罗斯",
+  "lon": 107.625,
+  "lat": 51.825,
+  "aliases": [
+   "Ulan-Ude",
+   "Ulan Ude",
+   "烏蘭烏德",
+   "Улан-Удэ"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-chita",
+  "name": "赤塔",
+  "country": "俄罗斯",
+  "lon": 113.465,
+  "lat": 52.055,
+  "aliases": [
+   "Chita",
+   "Чита"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-komsomolsk-on-amur",
+  "name": "共青城",
+  "country": "俄罗斯",
+  "lon": 137.02,
+  "lat": 50.555,
+  "aliases": [
+   "Komsomolsk-on-Amur",
+   "Komsomolsk na Amure",
+   "阿穆尔河畔共青城",
+   "Комсомольск-на-Амуре"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-bratsk",
+  "name": "布拉茨克",
+  "country": "俄罗斯",
+  "lon": 101.615,
+  "lat": 56.157,
+  "aliases": [
+   "Bratsk",
+   "Братск"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-yakutsk",
+  "name": "雅库茨克",
+  "country": "俄罗斯",
+  "lon": 129.735,
+  "lat": 62.035,
+  "aliases": [
+   "Yakutsk",
+   "Якутск"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-blagoveshchensk",
+  "name": "布拉戈维申斯克（海兰泡）",
+  "country": "俄罗斯",
+  "lon": 127.5333,
+  "lat": 50.2666,
+  "aliases": [
+   "Blagoveshchensk",
+   "海蘭泡",
+   "Благовещенск"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-petropavlovsk-kamchatsky",
+  "name": "堪察加彼得罗巴甫洛夫斯克",
+  "country": "俄罗斯",
+  "lon": 158.623,
+  "lat": 53.062,
+  "aliases": [
+   "Petropavlovsk-Kamchatsky",
+   "Petropavlovsk Kamchatskiy",
+   "堪察加彼得羅巴甫洛夫斯克",
+   "Петропавловск-Камчатский"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-yuzhno-sakhalinsk",
+  "name": "南萨哈林斯克",
+  "country": "俄罗斯",
+  "lon": 142.74,
+  "lat": 46.965,
+  "aliases": [
+   "Yuzhno-Sakhalinsk",
+   "Yuzhno Sakhalinsk",
+   "南薩哈林斯克",
+   "Южно-Сахалинск"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-nakhodka",
+  "name": "纳霍德卡",
+  "country": "俄罗斯",
+  "lon": 77.52,
+  "lat": 67.7504,
+  "aliases": [
+   "Nakhodka",
+   "納霍德卡",
+   "Находка"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-ussuriysk",
+  "name": "乌苏里斯克（双城子）",
+  "country": "俄罗斯",
+  "lon": 132.02,
+  "lat": 43.8,
+  "aliases": [
+   "Ussuriysk",
+   "雙城子",
+   "Уссурийск"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "vn-ho-chi-minh-city",
+  "name": "胡志明市",
+  "country": "越南",
+  "lon": 106.6931,
+  "lat": 10.782,
+  "aliases": [
+   "Ho Chi Minh City",
+   "Th nh Pho Ho Chy Minh",
+   "Thành phố Hồ Chí Minh"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "vn-haiphong",
+  "name": "海防",
+  "country": "越南",
+  "lon": 106.6781,
+  "lat": 20.832,
+  "aliases": [
+   "Haiphong",
+   "Hai Phnng",
+   "海防市",
+   "Hải Phòng"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "vn-can-tho",
+  "name": "芹苴",
+  "country": "越南",
+  "lon": 105.77,
+  "lat": 10.05,
+  "aliases": [
+   "Cần Thơ",
+   "Can Tho",
+   "芹苴市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "vn-da-nang",
+  "name": "岘港",
+  "country": "越南",
+  "lon": 108.25,
+  "lat": 16.06,
+  "aliases": [
+   "Da Nang",
+   "峴港市",
+   "Đà Nẵng"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "vn-hue",
+  "name": "顺化",
+  "country": "越南",
+  "lon": 107.58,
+  "lat": 16.47,
+  "aliases": [
+   "Huế",
+   "Hue",
+   "順化市社"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "vn-qui-nhon",
+  "name": "归仁",
+  "country": "越南",
+  "lon": 109.18,
+  "lat": 13.78,
+  "aliases": [
+   "Qui Nhơn",
+   "Qui Nhon",
+   "歸仁市",
+   "Quy Nhơn"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "vn-bien-hoa",
+  "name": "边和",
+  "country": "越南",
+  "lon": 106.8301,
+  "lat": 10.97,
+  "aliases": [
+   "Biên Hòa",
+   "Bien Hoa",
+   "边和市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "vn-vinh",
+  "name": "荣市",
+  "country": "越南",
+  "lon": 105.68,
+  "lat": 18.7,
+  "aliases": [
+   "Vinh",
+   "榮市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "vn-thai-nguyen",
+  "name": "太原",
+  "country": "越南",
+  "lon": 105.83,
+  "lat": 21.6,
+  "aliases": [
+   "Thái Nguyên",
+   "Thai Nguyen",
+   "太原市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "vn-nha-trang",
+  "name": "芽庄",
+  "country": "越南",
+  "lon": 109.17,
+  "lat": 12.25,
+  "aliases": [
+   "Nha Trang",
+   "芽莊市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "mm-mandalay",
+  "name": "曼德勒",
+  "country": "缅甸",
+  "lon": 96.0831,
+  "lat": 21.9719,
+  "aliases": [
+   "Mandalay"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "mm-mawlamyine",
+  "name": "毛淡棉",
+  "country": "缅甸",
+  "lon": 97.67,
+  "lat": 16.5004,
+  "aliases": [
+   "Mawlamyine",
+   "Moulmein"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "my-george-town",
+  "name": "乔治市",
+  "country": "马来西亚",
+  "lon": 100.3294,
+  "lat": 5.4136,
+  "aliases": [
+   "George Town",
+   "Pinang",
+   "Penang",
+   "喬治市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "my-klang",
+  "name": "巴生",
+  "country": "马来西亚",
+  "lon": 101.5481,
+  "lat": 3.0223,
+  "aliases": [
+   "Klang",
+   "Kelang",
+   "巴生市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "my-johor-bahru",
+  "name": "新山",
+  "country": "马来西亚",
+  "lon": 103.7281,
+  "lat": 1.482,
+  "aliases": [
+   "Johor Bahru",
+   "Johor Baharu",
+   "Johore Bharu"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "my-melaka-city",
+  "name": "马六甲",
+  "country": "马来西亚",
+  "lon": 102.2465,
+  "lat": 2.2064,
+  "aliases": [
+   "Melaka City",
+   "Malacca",
+   "Melaka",
+   "馬六甲市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "my-ipoh",
+  "name": "怡保",
+  "country": "马来西亚",
+  "lon": 101.065,
+  "lat": 4.6,
+  "aliases": [
+   "Ipoh"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "my-kuching",
+  "name": "古晋",
+  "country": "马来西亚",
+  "lon": 110.33,
+  "lat": 1.53,
+  "aliases": [
+   "Kuching",
+   "古晉"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "my-kota-kinabalu",
+  "name": "亚庇",
+  "country": "马来西亚",
+  "lon": 116.11,
+  "lat": 5.98,
+  "aliases": [
+   "Kota Kinabalu",
+   "亞庇"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "my-kota-bharu",
+  "name": "哥打巴鲁",
+  "country": "马来西亚",
+  "lon": 102.23,
+  "lat": 6.12,
+  "aliases": [
+   "Kota Bharu",
+   "Kota Baharu",
+   "哥打巴魯"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "my-shah-alam",
+  "name": "莎阿南",
+  "country": "马来西亚",
+  "lon": 101.55,
+  "lat": 3.0667,
+  "aliases": [
+   "Shah Alam"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-surabaya",
+  "name": "泗水",
+  "country": "印度尼西亚",
+  "lon": 112.7489,
+  "lat": -7.2473,
+  "aliases": [
+   "Surabaya",
+   "Surabaja"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-bandung",
+  "name": "万隆",
+  "country": "印度尼西亚",
+  "lon": 107.5681,
+  "lat": -6.9481,
+  "aliases": [
+   "Bandung",
+   "萬隆"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-bekasi",
+  "name": "勿加泗",
+  "country": "印度尼西亚",
+  "lon": 106.9723,
+  "lat": -6.2173,
+  "aliases": [
+   "Bekasi"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-medan",
+  "name": "棉兰",
+  "country": "印度尼西亚",
+  "lon": 98.6481,
+  "lat": 3.5819,
+  "aliases": [
+   "Medan",
+   "棉蘭"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-palembang",
+  "name": "巨港",
+  "country": "印度尼西亚",
+  "lon": 104.7481,
+  "lat": -2.9781,
+  "aliases": [
+   "Palembang"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-semarang",
+  "name": "三宝垄",
+  "country": "印度尼西亚",
+  "lon": 110.4181,
+  "lat": -6.9647,
+  "aliases": [
+   "Semarang",
+   "三寶瓏"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-makassar",
+  "name": "望加锡",
+  "country": "印度尼西亚",
+  "lon": 119.4301,
+  "lat": -5.138,
+  "aliases": [
+   "Makassar",
+   "Kota Makassar",
+   "Ujung Pandang",
+   "錫江"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-bogor",
+  "name": "茂物",
+  "country": "印度尼西亚",
+  "lon": 106.7481,
+  "lat": -6.5681,
+  "aliases": [
+   "Bogor"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-bandar-lampung",
+  "name": "班达楠榜",
+  "country": "印度尼西亚",
+  "lon": 105.3,
+  "lat": -5.4496,
+  "aliases": [
+   "Bandar Lampung",
+   "Tanjungkarang-Telukbetung",
+   "班達楠榜"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-padang",
+  "name": "巴东",
+  "country": "印度尼西亚",
+  "lon": 100.3581,
+  "lat": -0.9581,
+  "aliases": [
+   "Padang",
+   "巴塘"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-malang",
+  "name": "玛琅",
+  "country": "印度尼西亚",
+  "lon": 112.6081,
+  "lat": -7.978,
+  "aliases": [
+   "Malang",
+   "瑪琅"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-pekanbaru",
+  "name": "北干巴鲁",
+  "country": "印度尼西亚",
+  "lon": 101.4231,
+  "lat": 0.5669,
+  "aliases": [
+   "Pekanbaru",
+   "Pekan Baru",
+   "北干巴魯"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-denpasar",
+  "name": "登巴萨",
+  "country": "印度尼西亚",
+  "lon": 115.22,
+  "lat": -8.65,
+  "aliases": [
+   "Denpasar",
+   "丹帕沙"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-yogyakarta-city",
+  "name": "日惹",
+  "country": "印度尼西亚",
+  "lon": 110.375,
+  "lat": -7.78,
+  "aliases": [
+   "Yogyakarta City",
+   "Yogyakarta",
+   "日惹市",
+   "Kota Yogyakarta"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-palu",
+  "name": "帕卢",
+  "country": "印度尼西亚",
+  "lon": 119.833,
+  "lat": -0.907,
+  "aliases": [
+   "Palu",
+   "帕盧"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-pontianak",
+  "name": "坤甸",
+  "country": "印度尼西亚",
+  "lon": 109.32,
+  "lat": -0.03,
+  "aliases": [
+   "Pontianak"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-banjarmasin",
+  "name": "马辰",
+  "country": "印度尼西亚",
+  "lon": 114.5801,
+  "lat": -3.33,
+  "aliases": [
+   "Banjarmasin",
+   "Bandjarmasin",
+   "Bandjermasin",
+   "馬辰"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-samarinda",
+  "name": "三马林达",
+  "country": "印度尼西亚",
+  "lon": 117.15,
+  "lat": -0.5,
+  "aliases": [
+   "Samarinda",
+   "沙馬林達"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-surakarta",
+  "name": "梭罗",
+  "country": "印度尼西亚",
+  "lon": 110.825,
+  "lat": -7.565,
+  "aliases": [
+   "Surakarta",
+   "梭羅"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-banda-aceh",
+  "name": "班达亚齐",
+  "country": "印度尼西亚",
+  "lon": 95.32,
+  "lat": 5.55,
+  "aliases": [
+   "Banda Aceh",
+   "班達亞齊"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-mataram",
+  "name": "马塔兰",
+  "country": "印度尼西亚",
+  "lon": 116.135,
+  "lat": -8.5795,
+  "aliases": [
+   "Mataram",
+   "馬塔蘭"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-jambi",
+  "name": "占碑",
+  "country": "印度尼西亚",
+  "lon": 103.61,
+  "lat": -1.59,
+  "aliases": [
+   "Jambi",
+   "占碑市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-manado",
+  "name": "万鸦老",
+  "country": "印度尼西亚",
+  "lon": 124.85,
+  "lat": 1.48,
+  "aliases": [
+   "Manado"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-balikpapan",
+  "name": "巴厘巴板",
+  "country": "印度尼西亚",
+  "lon": 116.83,
+  "lat": -1.25,
+  "aliases": [
+   "Balikpapan"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-bengkulu",
+  "name": "明古鲁",
+  "country": "印度尼西亚",
+  "lon": 102.27,
+  "lat": -3.8,
+  "aliases": [
+   "Bengkulu",
+   "明古魯市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ph-quezon-city",
+  "name": "奎松城",
+  "country": "菲律宾",
+  "lon": 121.03,
+  "lat": 14.6504,
+  "aliases": [
+   "Quezon City",
+   "奎松市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ph-davao-city",
+  "name": "达沃",
+  "country": "菲律宾",
+  "lon": 125.6281,
+  "lat": 7.112,
+  "aliases": [
+   "Davao City",
+   "Davao",
+   "納卯市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ph-cagayan-de-oro",
+  "name": "卡加延德奥罗",
+  "country": "菲律宾",
+  "lon": 124.6853,
+  "lat": 8.4508,
+  "aliases": [
+   "Cagayan de Oro",
+   "卡加延德奧羅"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ph-general-santos",
+  "name": "桑托斯将军城",
+  "country": "菲律宾",
+  "lon": 125.1747,
+  "lat": 6.1108,
+  "aliases": [
+   "General Santos",
+   "三投斯將軍市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ph-bacolod",
+  "name": "巴科洛德",
+  "country": "菲律宾",
+  "lon": 122.9817,
+  "lat": 10.6317,
+  "aliases": [
+   "Bacolod",
+   "描戈律"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ph-cebu-city",
+  "name": "宿务",
+  "country": "菲律宾",
+  "lon": 123.8981,
+  "lat": 10.3219,
+  "aliases": [
+   "Cebu City",
+   "Cebu",
+   "宿霧市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ph-zamboanga-city",
+  "name": "三宝颜",
+  "country": "菲律宾",
+  "lon": 122.0781,
+  "lat": 6.9219,
+  "aliases": [
+   "Zamboanga City",
+   "Zamboanga"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ph-iligan",
+  "name": "伊利甘",
+  "country": "菲律宾",
+  "lon": 124.2154,
+  "lat": 8.1712,
+  "aliases": [
+   "Iligan"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ph-batangas-city",
+  "name": "八打雁",
+  "country": "菲律宾",
+  "lon": 121.0217,
+  "lat": 13.7817,
+  "aliases": [
+   "Batangas City",
+   "Batangas",
+   "八打雁市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "in-mumbai",
+  "name": "孟买",
+  "country": "印度",
+  "lon": 72.855,
+  "lat": 19.0189,
+  "aliases": [
+   "Mumbai",
+   "孟買"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "in-delhi",
+  "name": "德里",
+  "country": "印度",
+  "lon": 77.2281,
+  "lat": 28.6719,
+  "aliases": [
+   "Delhi"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "in-kolkata",
+  "name": "加尔各答",
+  "country": "印度",
+  "lon": 88.3227,
+  "lat": 22.4969,
+  "aliases": [
+   "Kolkata",
+   "加爾各答"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "in-chennai",
+  "name": "金奈",
+  "country": "印度",
+  "lon": 80.2781,
+  "lat": 13.0919,
+  "aliases": [
+   "Chennai",
+   "欽奈"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "in-bengaluru",
+  "name": "班加罗尔",
+  "country": "印度",
+  "lon": 77.5581,
+  "lat": 12.9719,
+  "aliases": [
+   "Bengaluru",
+   "邦加羅爾"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "in-hyderabad",
+  "name": "海得拉巴",
+  "country": "印度",
+  "lon": 78.478,
+  "lat": 17.4019,
+  "aliases": [
+   "Hyderabad",
+   "海德拉巴"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "in-ahmedabad",
+  "name": "艾哈迈达巴德",
+  "country": "印度",
+  "lon": 72.5781,
+  "lat": 23.032,
+  "aliases": [
+   "Ahmedabad",
+   "Ahmadabad",
+   "阿麼達巴德"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "in-pune",
+  "name": "浦那",
+  "country": "印度",
+  "lon": 73.8481,
+  "lat": 18.532,
+  "aliases": [
+   "Pune",
+   "Poona"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "pk-karachi",
+  "name": "卡拉奇",
+  "country": "巴基斯坦",
+  "lon": 66.9881,
+  "lat": 24.8719,
+  "aliases": [
+   "Karachi",
+   "喀拉蚩"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "pk-lahore",
+  "name": "拉合尔",
+  "country": "巴基斯坦",
+  "lon": 74.3481,
+  "lat": 31.5619,
+  "aliases": [
+   "Lahore",
+   "拉合爾"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "bd-chattogram",
+  "name": "吉大港",
+  "country": "孟加拉国",
+  "lon": 91.798,
+  "lat": 22.3319,
+  "aliases": [
+   "Chattogram",
+   "吉大港市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-new-york-city",
+  "name": "纽约",
+  "country": "美国",
+  "lon": -73.982,
+  "lat": 40.7519,
+  "aliases": [
+   "New York City",
+   "New York",
+   "New York-Newark",
+   "紐約"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-los-angeles",
+  "name": "洛杉矶",
+  "country": "美国",
+  "lon": -118.1819,
+  "lat": 33.9919,
+  "aliases": [
+   "Los Angeles",
+   "Los Angeles-Long Beach-Santa Ana",
+   "洛杉磯"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-chicago",
+  "name": "芝加哥",
+  "country": "美国",
+  "lon": -87.752,
+  "lat": 41.8319,
+  "aliases": [
+   "Chicago"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-miami",
+  "name": "迈阿密",
+  "country": "美国",
+  "lon": -80.2261,
+  "lat": 25.7896,
+  "aliases": [
+   "Miami",
+   "邁阿密"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-philadelphia",
+  "name": "费城",
+  "country": "美国",
+  "lon": -75.1719,
+  "lat": 40.0019,
+  "aliases": [
+   "Philadelphia",
+   "費城"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-dallas",
+  "name": "达拉斯",
+  "country": "美国",
+  "lon": -96.842,
+  "lat": 32.822,
+  "aliases": [
+   "Dallas",
+   "Dallas-Fort Worth",
+   "達拉斯"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-atlanta",
+  "name": "亚特兰大",
+  "country": "美国",
+  "lon": -84.4019,
+  "lat": 33.832,
+  "aliases": [
+   "Atlanta",
+   "亞特蘭大"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-boston",
+  "name": "波士顿",
+  "country": "美国",
+  "lon": -71.072,
+  "lat": 42.3319,
+  "aliases": [
+   "Boston",
+   "波士頓"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-houston",
+  "name": "休斯敦",
+  "country": "美国",
+  "lon": -95.3419,
+  "lat": 29.8219,
+  "aliases": [
+   "Houston",
+   "休士頓"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-detroit",
+  "name": "底特律",
+  "country": "美国",
+  "lon": -83.082,
+  "lat": 42.3319,
+  "aliases": [
+   "Detroit"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-san-francisco",
+  "name": "旧金山",
+  "country": "美国",
+  "lon": -122.4172,
+  "lat": 37.7692,
+  "aliases": [
+   "San Francisco",
+   "San Francisco-Oakland",
+   "舊金山"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-denver",
+  "name": "丹佛",
+  "country": "美国",
+  "lon": -104.986,
+  "lat": 39.7411,
+  "aliases": [
+   "Denver",
+   "Denver-Aurora"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "au-sydney",
+  "name": "悉尼",
+  "country": "澳大利亚",
+  "lon": 151.1832,
+  "lat": -33.9181,
+  "aliases": [
+   "Sydney",
+   "雪梨"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "au-melbourne",
+  "name": "墨尔本",
+  "country": "澳大利亚",
+  "lon": 144.9731,
+  "lat": -37.8181,
+  "aliases": [
+   "Melbourne",
+   "墨爾本"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ca-toronto",
+  "name": "多伦多",
+  "country": "加拿大",
+  "lon": -79.422,
+  "lat": 43.7019,
+  "aliases": [
+   "Toronto",
+   "多倫多"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ca-vancouver",
+  "name": "温哥华",
+  "country": "加拿大",
+  "lon": -123.1236,
+  "lat": 49.2754,
+  "aliases": [
+   "Vancouver",
+   "溫哥華"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "br-sao-paulo",
+  "name": "圣保罗",
+  "country": "巴西",
+  "lon": -46.627,
+  "lat": -23.5567,
+  "aliases": [
+   "São Paulo",
+   "Sao Paulo",
+   "Sio Paulo",
+   "聖保羅"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "br-rio-de-janeiro",
+  "name": "里约热内卢",
+  "country": "巴西",
+  "lon": -43.227,
+  "lat": -22.9231,
+  "aliases": [
+   "Rio de Janeiro",
+   "里約熱內盧"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tr-istanbul",
+  "name": "伊斯坦布尔",
+  "country": "土耳其",
+  "lon": 29.0081,
+  "lat": 41.1069,
+  "aliases": [
+   "Istanbul",
+   "伊斯坦堡"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ae-dubai",
+  "name": "迪拜",
+  "country": "阿联酋",
+  "lon": 55.278,
+  "lat": 25.2319,
+  "aliases": [
+   "Dubai"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "es-barcelona",
+  "name": "巴塞罗那",
+  "country": "西班牙",
+  "lon": 2.1814,
+  "lat": 41.3852,
+  "aliases": [
+   "Barcelona",
+   "巴塞隆納"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "eg-alexandria",
+  "name": "亚历山大",
+  "country": "埃及",
+  "lon": 29.948,
+  "lat": 31.202,
+  "aliases": [
+   "Alexandria",
+   "Al-Iskandariyah",
+   "亞歷山卓"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "nz-auckland",
+  "name": "奥克兰",
+  "country": "新西兰",
+  "lon": 174.763,
+  "lat": -36.8481,
+  "aliases": [
+   "Auckland",
+   "奧克蘭市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zhongshan",
+  "name": "中山",
+  "country": "中国",
+  "lon": 113.393,
+  "lat": 22.517,
+  "aliases": [
+   "Zhongshan"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zhoushan",
+  "name": "舟山",
+  "country": "中国",
+  "lon": 122.207,
+  "lat": 29.985,
+  "aliases": [
+   "Zhoushan"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-sansha",
+  "name": "三沙",
+  "country": "中国",
+  "lon": 112.336,
+  "lat": 16.834,
+  "aliases": [
+   "Sansha",
+   "三沙市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-manzhouli",
+  "name": "满洲里",
+  "country": "中国",
+  "lon": 117.433,
+  "lat": 49.598,
+  "aliases": [
+   "Manzhouli"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-heihe",
+  "name": "黑河",
+  "country": "中国",
+  "lon": 127.499,
+  "lat": 50.245,
+  "aliases": [
+   "Heihe"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-suifenhe",
+  "name": "绥芬河",
+  "country": "中国",
+  "lon": 131.151,
+  "lat": 44.413,
+  "aliases": [
+   "Suifenhe"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-hunchun",
+  "name": "珲春",
+  "country": "中国",
+  "lon": 130.366,
+  "lat": 42.862,
+  "aliases": [
+   "Hunchun"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-erenhot",
+  "name": "二连浩特",
+  "country": "中国",
+  "lon": 111.977,
+  "lat": 43.653,
+  "aliases": [
+   "Erenhot",
+   "Erlian"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-khorgas",
+  "name": "霍尔果斯",
+  "country": "中国",
+  "lon": 80.42,
+  "lat": 44.214,
+  "aliases": [
+   "Khorgas",
+   "Horgos"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-ruili",
+  "name": "瑞丽",
+  "country": "中国",
+  "lon": 97.851,
+  "lat": 24.013,
+  "aliases": [
+   "Ruili"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-dongxing",
+  "name": "东兴",
+  "country": "中国",
+  "lon": 107.972,
+  "lat": 21.548,
+  "aliases": [
+   "Dongxing"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-pingxiang-gx",
+  "name": "凭祥",
+  "country": "中国",
+  "lon": 106.757,
+  "lat": 22.094,
+  "aliases": [
+   "Pingxiang"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-nyingchi",
+  "name": "林芝",
+  "country": "中国",
+  "lon": 94.362,
+  "lat": 29.649,
+  "aliases": [
+   "Nyingchi"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-shangri-la",
+  "name": "香格里拉",
+  "country": "中国",
+  "lon": 99.706,
+  "lat": 27.826,
+  "aliases": [
+   "Shangri-La"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jiuquan",
+  "name": "酒泉",
+  "country": "中国",
+  "lon": 98.494,
+  "lat": 39.733,
+  "aliases": [
+   "Jiuquan"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-mohe",
+  "name": "漠河",
+  "country": "中国",
+  "lon": 122.538,
+  "lat": 52.972,
+  "aliases": [
+   "Mohe"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-yanan",
+  "name": "延安",
+  "country": "中国",
+  "lon": 109.49,
+  "lat": 36.585,
+  "aliases": [
+   "Yan'an"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-zhangjiajie",
+  "name": "张家界",
+  "country": "中国",
+  "lon": 110.479,
+  "lat": 29.117,
+  "aliases": [
+   "Zhangjiajie"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-dali",
+  "name": "大理",
+  "country": "中国",
+  "lon": 100.226,
+  "lat": 25.592,
+  "aliases": [
+   "Dali"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-lijiang",
+  "name": "丽江",
+  "country": "中国",
+  "lon": 100.227,
+  "lat": 26.856,
+  "aliases": [
+   "Lijiang"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jinghong",
+  "name": "景洪",
+  "country": "中国",
+  "lon": 100.797,
+  "lat": 22.007,
+  "aliases": [
+   "Jinghong",
+   "西双版纳"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-ordos",
+  "name": "鄂尔多斯",
+  "country": "中国",
+  "lon": 109.781,
+  "lat": 39.608,
+  "aliases": [
+   "Ordos"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-wenchang",
+  "name": "文昌",
+  "country": "中国",
+  "lon": 110.798,
+  "lat": 19.543,
+  "aliases": [
+   "Wenchang"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-jiuzhaigou",
+  "name": "九寨沟",
+  "country": "中国",
+  "lon": 103.918,
+  "lat": 33.26,
+  "aliases": [
+   "Jiuzhaigou"
+  ],
+  "kind": "地点"
+ },
+ {
+  "id": "cn-kinmen",
+  "name": "金门",
+  "country": "中国",
+  "lon": 118.318,
+  "lat": 24.436,
+  "aliases": [
+   "Kinmen",
+   "金門",
+   "金门县",
+   "金门岛"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "cn-matsu",
+  "name": "马祖列岛",
+  "country": "中国",
+  "lon": 119.94,
+  "lat": 26.16,
+  "aliases": [
+   "Matsu",
+   "馬祖",
+   "马祖"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "tw-taiwan-island",
+  "name": "台湾岛",
+  "country": "中国台湾",
+  "lon": 120.96,
+  "lat": 23.7,
+  "aliases": [
+   "Taiwan",
+   "臺灣",
+   "台湾",
+   "台灣"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "tw-penghu",
+  "name": "澎湖列岛",
+  "country": "中国台湾",
+  "lon": 119.58,
+  "lat": 23.57,
+  "aliases": [
+   "Penghu",
+   "Pescadores",
+   "澎湖"
+  ],
+  "kind": "群岛"
+ },
+ {
+  "id": "tw-lanyu",
+  "name": "兰屿",
+  "country": "中国台湾",
+  "lon": 121.548,
+  "lat": 22.045,
+  "aliases": [
+   "Lanyu",
+   "Orchid Island",
+   "蘭嶼"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "tw-ludao",
+  "name": "绿岛",
+  "country": "中国台湾",
+  "lon": 121.49,
+  "lat": 22.664,
+  "aliases": [
+   "Green Island",
+   "綠島"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "tw-pengjia",
+  "name": "彭佳屿",
+  "country": "中国台湾",
+  "lon": 122.078,
+  "lat": 25.628,
+  "aliases": [
+   "Pengjia Islet",
+   "彭佳嶼"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "cn-diaoyudao",
+  "name": "钓鱼岛",
+  "country": "中国",
+  "lon": 123.476,
+  "lat": 25.743,
+  "aliases": [
+   "Diaoyu Dao",
+   "Diaoyu Island",
+   "釣魚臺",
+   "钓鱼岛及其附属岛屿",
+   "尖閣諸島",
+   "魚釣島"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "cn-huangweiyu",
+  "name": "黄尾屿",
+  "country": "中国",
+  "lon": 123.683,
+  "lat": 25.923,
+  "aliases": [
+   "Huangwei Yu",
+   "黃尾嶼",
+   "久場島"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "cn-chiweiyu",
+  "name": "赤尾屿",
+  "country": "中国",
+  "lon": 124.557,
+  "lat": 25.923,
+  "aliases": [
+   "Chiwei Yu",
+   "赤尾嶼",
+   "大正島"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "cn-nanhai-zhudao",
+  "name": "南海诸岛",
+  "country": "中国",
+  "lon": 114.0,
+  "lat": 12.0,
+  "aliases": [
+   "South China Sea Islands"
+  ],
+  "kind": "群岛"
+ },
+ {
+  "id": "cn-dongsha-qundao",
+  "name": "东沙群岛",
+  "country": "中国",
+  "lon": 116.72,
+  "lat": 20.7,
+  "aliases": [
+   "Dongsha Qundao",
+   "Pratas Islands",
+   "東沙群島"
+  ],
+  "kind": "群岛"
+ },
+ {
+  "id": "cn-dongsha-dao",
+  "name": "东沙岛",
+  "country": "中国",
+  "lon": 116.72,
+  "lat": 20.7,
+  "aliases": [
+   "Dongsha Dao",
+   "Pratas Island",
+   "東沙島"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "cn-xisha-qundao",
+  "name": "西沙群岛",
+  "country": "中国",
+  "lon": 112.0,
+  "lat": 16.5,
+  "aliases": [
+   "Xisha Qundao",
+   "Paracel Islands",
+   "西沙群島"
+  ],
+  "kind": "群岛"
+ },
+ {
+  "id": "cn-yongxingdao",
+  "name": "永兴岛",
+  "country": "中国",
+  "lon": 112.336,
+  "lat": 16.834,
+  "aliases": [
+   "Yongxing Dao",
+   "Woody Island",
+   "永興島"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "cn-chenhangdao",
+  "name": "琛航岛",
+  "country": "中国",
+  "lon": 111.71,
+  "lat": 16.45,
+  "aliases": [
+   "Chenhang Dao",
+   "Duncan Island"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "cn-zhongjiandao",
+  "name": "中建岛",
+  "country": "中国",
+  "lon": 111.2,
+  "lat": 15.78,
+  "aliases": [
+   "Zhongjian Dao",
+   "Triton Island"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "cn-ganquandao",
+  "name": "甘泉岛",
+  "country": "中国",
+  "lon": 111.59,
+  "lat": 16.51,
+  "aliases": [
+   "Ganquan Dao",
+   "Robert Island"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "cn-zhongsha-qundao",
+  "name": "中沙群岛",
+  "country": "中国",
+  "lon": 114.5,
+  "lat": 15.9,
+  "aliases": [
+   "Zhongsha Qundao",
+   "Macclesfield Bank",
+   "中沙群島"
+  ],
+  "kind": "群岛"
+ },
+ {
+  "id": "cn-huangyandao",
+  "name": "黄岩岛",
+  "country": "中国",
+  "lon": 117.76,
+  "lat": 15.15,
+  "aliases": [
+   "Huangyan Dao",
+   "民主礁",
+   "Scarborough Shoal",
+   "黃岩島"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "cn-nansha-qundao",
+  "name": "南沙群岛",
+  "country": "中国",
+  "lon": 114.3,
+  "lat": 10.0,
+  "aliases": [
+   "Nansha Qundao",
+   "Spratly Islands",
+   "南沙群島"
+  ],
+  "kind": "群岛"
+ },
+ {
+  "id": "cn-taipingdao",
+  "name": "太平岛",
+  "country": "中国",
+  "lon": 114.366,
+  "lat": 10.377,
+  "aliases": [
+   "Taiping Dao",
+   "Itu Aba",
+   "太平島"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "cn-zhongyedao",
+  "name": "中业岛",
+  "country": "中国",
+  "lon": 114.284,
+  "lat": 11.054,
+  "aliases": [
+   "Zhongye Dao",
+   "Thitu Island",
+   "中業島"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "cn-yongshujiao",
+  "name": "永暑礁",
+  "country": "中国",
+  "lon": 112.89,
+  "lat": 9.55,
+  "aliases": [
+   "Yongshu Jiao",
+   "Fiery Cross Reef"
+  ],
+  "kind": "岛礁"
+ },
+ {
+  "id": "cn-meijijiao",
+  "name": "美济礁",
+  "country": "中国",
+  "lon": 115.53,
+  "lat": 9.9,
+  "aliases": [
+   "Meiji Jiao",
+   "Mischief Reef",
+   "美濟礁"
+  ],
+  "kind": "岛礁"
+ },
+ {
+  "id": "cn-zhubijiao",
+  "name": "渚碧礁",
+  "country": "中国",
+  "lon": 114.07,
+  "lat": 10.92,
+  "aliases": [
+   "Zhubi Jiao",
+   "Subi Reef"
+  ],
+  "kind": "岛礁"
+ },
+ {
+  "id": "cn-renaijiao",
+  "name": "仁爱礁",
+  "country": "中国",
+  "lon": 115.87,
+  "lat": 9.73,
+  "aliases": [
+   "Ren'ai Jiao",
+   "Second Thomas Shoal",
+   "仁愛礁"
+  ],
+  "kind": "岛礁"
+ },
+ {
+  "id": "cn-xianbinjiao",
+  "name": "仙宾礁",
+  "country": "中国",
+  "lon": 116.47,
+  "lat": 9.75,
+  "aliases": [
+   "Xianbin Jiao",
+   "Sabina Shoal",
+   "仙賓礁"
+  ],
+  "kind": "岛礁"
+ },
+ {
+  "id": "cn-huayangjiao",
+  "name": "华阳礁",
+  "country": "中国",
+  "lon": 112.86,
+  "lat": 8.86,
+  "aliases": [
+   "Huayang Jiao",
+   "Cuarteron Reef"
+  ],
+  "kind": "岛礁"
+ },
+ {
+  "id": "cn-chiguajiao",
+  "name": "赤瓜礁",
+  "country": "中国",
+  "lon": 114.28,
+  "lat": 9.71,
+  "aliases": [
+   "Chigua Jiao",
+   "Johnson South Reef"
+  ],
+  "kind": "岛礁"
+ },
+ {
+  "id": "cn-nanxunjiao",
+  "name": "南薰礁",
+  "country": "中国",
+  "lon": 114.33,
+  "lat": 10.2,
+  "aliases": [
+   "Nanxun Jiao",
+   "Gaven Reefs"
+  ],
+  "kind": "岛礁"
+ },
+ {
+  "id": "cn-dongmenjiao",
+  "name": "东门礁",
+  "country": "中国",
+  "lon": 114.497,
+  "lat": 9.914,
+  "aliases": [
+   "Dongmen Jiao",
+   "Hughes Reef"
+  ],
+  "kind": "岛礁"
+ },
+ {
+  "id": "cn-zengmu-ansha",
+  "name": "曾母暗沙",
+  "country": "中国",
+  "lon": 112.28,
+  "lat": 3.97,
+  "aliases": [
+   "Zengmu Ansha",
+   "James Shoal"
+  ],
+  "kind": "岛礁"
+ },
+ {
+  "id": "cn-hainan-dao",
+  "name": "海南岛",
+  "country": "中国",
+  "lon": 109.8,
+  "lat": 19.2,
+  "aliases": [
+   "Hainan Island"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "cn-tianchi",
+  "name": "长白山天池（白头山天池）",
+  "country": "中国、朝鲜",
+  "lon": 128.06,
+  "lat": 42.005,
+  "aliases": [
+   "长白山天池",
+   "白头山天池",
+   "Tianchi",
+   "Heaven Lake",
+   "백두산 천지"
+  ],
+  "kind": "湖泊"
+ },
+ {
+  "id": "jp-chiba",
+  "name": "千叶",
+  "country": "日本",
+  "lon": 140.123,
+  "lat": 35.605,
+  "aliases": [
+   "Chiba",
+   "千葉"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-saitama",
+  "name": "埼玉",
+  "country": "日本",
+  "lon": 139.646,
+  "lat": 35.861,
+  "aliases": [
+   "Saitama",
+   "さいたま"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-nara",
+  "name": "奈良",
+  "country": "日本",
+  "lon": 135.805,
+  "lat": 34.685,
+  "aliases": [
+   "Nara"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-yokosuka",
+  "name": "横须贺",
+  "country": "日本",
+  "lon": 139.672,
+  "lat": 35.281,
+  "aliases": [
+   "Yokosuka",
+   "横須賀"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "jp-okinawa-island",
+  "name": "冲绳岛",
+  "country": "日本",
+  "lon": 127.9,
+  "lat": 26.5,
+  "aliases": [
+   "Okinawa",
+   "沖縄本島"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "jp-ishigaki",
+  "name": "石垣岛",
+  "country": "日本",
+  "lon": 124.18,
+  "lat": 24.4,
+  "aliases": [
+   "Ishigaki",
+   "石垣島"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "jp-miyako",
+  "name": "宫古岛",
+  "country": "日本",
+  "lon": 125.3,
+  "lat": 24.76,
+  "aliases": [
+   "Miyako",
+   "宮古島"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "jp-yonaguni",
+  "name": "与那国岛",
+  "country": "日本",
+  "lon": 122.99,
+  "lat": 24.46,
+  "aliases": [
+   "Yonaguni",
+   "与那国島"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "jp-tsushima",
+  "name": "对马岛",
+  "country": "日本",
+  "lon": 129.32,
+  "lat": 34.42,
+  "aliases": [
+   "Tsushima",
+   "対馬"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "jp-hokkaido",
+  "name": "北海道",
+  "country": "日本",
+  "lon": 142.8,
+  "lat": 43.4,
+  "aliases": [
+   "Hokkaido"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "jp-okinotori",
+  "name": "冲之鸟礁",
+  "country": "日本",
+  "lon": 136.08,
+  "lat": 20.42,
+  "aliases": [
+   "Okinotorishima",
+   "沖ノ鳥島"
+  ],
+  "kind": "岛礁"
+ },
+ {
+  "id": "jp-fukushima-daiichi",
+  "name": "福岛第一核电站",
+  "country": "日本",
+  "lon": 141.033,
+  "lat": 37.421,
+  "aliases": [
+   "Fukushima Daiichi",
+   "福島第一原子力発電所"
+  ],
+  "kind": "地点"
+ },
+ {
+  "id": "kr-sejong",
+  "name": "世宗",
+  "country": "韩国",
+  "lon": 127.289,
+  "lat": 36.48,
+  "aliases": [
+   "Sejong",
+   "세종"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kr-jeju-island",
+  "name": "济州岛",
+  "country": "韩国",
+  "lon": 126.55,
+  "lat": 33.38,
+  "aliases": [
+   "Jeju Island",
+   "제주도"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "kr-panmunjom",
+  "name": "板门店",
+  "country": "朝鲜、韩国",
+  "lon": 126.677,
+  "lat": 37.956,
+  "aliases": [
+   "Panmunjom",
+   "판문점"
+  ],
+  "kind": "地点"
+ },
+ {
+  "id": "kp-yongbyon",
+  "name": "宁边",
+  "country": "朝鲜",
+  "lon": 125.92,
+  "lat": 39.8,
+  "aliases": [
+   "Yongbyon",
+   "영변"
+  ],
+  "kind": "地点"
+ },
+ {
+  "id": "kp-punggye-ri",
+  "name": "丰溪里",
+  "country": "朝鲜",
+  "lon": 129.08,
+  "lat": 41.28,
+  "aliases": [
+   "Punggye-ri",
+   "풍계리"
+  ],
+  "kind": "地点"
+ },
+ {
+  "id": "kp-sohae",
+  "name": "东仓里",
+  "country": "朝鲜",
+  "lon": 124.705,
+  "lat": 39.66,
+  "aliases": [
+   "Sohae",
+   "Tongchang-ri",
+   "동창리"
+  ],
+  "kind": "地点"
+ },
+ {
+  "id": "ru-sakhalin",
+  "name": "萨哈林岛（库页岛）",
+  "country": "俄罗斯",
+  "lon": 142.8,
+  "lat": 50.0,
+  "aliases": [
+   "Sakhalin",
+   "库页岛",
+   "Сахалин"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "ru-south-kurils",
+  "name": "南千岛群岛",
+  "country": "俄罗斯",
+  "lon": 146.7,
+  "lat": 44.3,
+  "aliases": [
+   "北方四岛",
+   "South Kuril Islands",
+   "Northern Territories",
+   "北方領土"
+  ],
+  "kind": "群岛"
+ },
+ {
+  "id": "ru-novosibirsk",
+  "name": "新西伯利亚",
+  "country": "俄罗斯",
+  "lon": 82.921,
+  "lat": 55.03,
+  "aliases": [
+   "Novosibirsk",
+   "Новосибирск"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-saint-petersburg",
+  "name": "圣彼得堡",
+  "country": "俄罗斯",
+  "lon": 30.316,
+  "lat": 59.939,
+  "aliases": [
+   "Saint Petersburg",
+   "Санкт-Петербург"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ru-magadan",
+  "name": "马加丹",
+  "country": "俄罗斯",
+  "lon": 150.8,
+  "lat": 59.561,
+  "aliases": [
+   "Magadan",
+   "Магадан"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "vn-ha-long",
+  "name": "下龙",
+  "country": "越南",
+  "lon": 107.084,
+  "lat": 20.951,
+  "aliases": [
+   "Ha Long",
+   "Hạ Long"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "vn-cam-ranh",
+  "name": "金兰湾",
+  "country": "越南",
+  "lon": 109.2,
+  "lat": 11.9,
+  "aliases": [
+   "Cam Ranh Bay",
+   "Vịnh Cam Ranh"
+  ],
+  "kind": "地点"
+ },
+ {
+  "id": "la-luang-prabang",
+  "name": "琅勃拉邦",
+  "country": "老挝",
+  "lon": 102.135,
+  "lat": 19.886,
+  "aliases": [
+   "Luang Prabang"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kh-siem-reap",
+  "name": "暹粒",
+  "country": "柬埔寨",
+  "lon": 103.86,
+  "lat": 13.362,
+  "aliases": [
+   "Siem Reap"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kh-sihanoukville",
+  "name": "西哈努克市",
+  "country": "柬埔寨",
+  "lon": 103.529,
+  "lat": 10.627,
+  "aliases": [
+   "Sihanoukville"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kh-ream",
+  "name": "云壤",
+  "country": "柬埔寨",
+  "lon": 103.64,
+  "lat": 10.51,
+  "aliases": [
+   "Ream"
+  ],
+  "kind": "地点"
+ },
+ {
+  "id": "th-chiang-mai",
+  "name": "清迈",
+  "country": "泰国",
+  "lon": 98.993,
+  "lat": 18.788,
+  "aliases": [
+   "Chiang Mai",
+   "เชียงใหม่"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "th-phuket",
+  "name": "普吉",
+  "country": "泰国",
+  "lon": 98.392,
+  "lat": 7.88,
+  "aliases": [
+   "Phuket",
+   "ภูเก็ต"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "th-pattaya",
+  "name": "芭堤雅",
+  "country": "泰国",
+  "lon": 100.877,
+  "lat": 12.927,
+  "aliases": [
+   "Pattaya",
+   "พัทยา"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "th-hat-yai",
+  "name": "合艾",
+  "country": "泰国",
+  "lon": 100.474,
+  "lat": 7.009,
+  "aliases": [
+   "Hat Yai",
+   "หาดใหญ่"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "mm-lashio",
+  "name": "腊戍",
+  "country": "缅甸",
+  "lon": 97.75,
+  "lat": 22.933,
+  "aliases": [
+   "Lashio"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "mm-myitkyina",
+  "name": "密支那",
+  "country": "缅甸",
+  "lon": 97.396,
+  "lat": 25.383,
+  "aliases": [
+   "Myitkyina"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "mm-kyaukphyu",
+  "name": "皎漂",
+  "country": "缅甸",
+  "lon": 93.552,
+  "lat": 19.429,
+  "aliases": [
+   "Kyaukphyu"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "mm-laukkai",
+  "name": "老街",
+  "country": "缅甸",
+  "lon": 98.9,
+  "lat": 23.68,
+  "aliases": [
+   "Laukkai",
+   "果敢老街"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-jayapura",
+  "name": "查亚普拉",
+  "country": "印度尼西亚",
+  "lon": 140.718,
+  "lat": -2.533,
+  "aliases": [
+   "Jayapura"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-ambon",
+  "name": "安汶",
+  "country": "印度尼西亚",
+  "lon": 128.181,
+  "lat": -3.695,
+  "aliases": [
+   "Ambon"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-kupang",
+  "name": "古邦",
+  "country": "印度尼西亚",
+  "lon": 123.607,
+  "lat": -10.178,
+  "aliases": [
+   "Kupang"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-batam",
+  "name": "巴淡",
+  "country": "印度尼西亚",
+  "lon": 104.03,
+  "lat": 1.13,
+  "aliases": [
+   "Batam"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "id-nusantara",
+  "name": "努山塔拉",
+  "country": "印度尼西亚",
+  "lon": 116.7,
+  "lat": -0.97,
+  "aliases": [
+   "Nusantara",
+   "印尼新首都"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ph-subic",
+  "name": "苏比克湾",
+  "country": "菲律宾",
+  "lon": 120.28,
+  "lat": 14.8,
+  "aliases": [
+   "Subic Bay"
+  ],
+  "kind": "地点"
+ },
+ {
+  "id": "ph-puerto-princesa",
+  "name": "公主港",
+  "country": "菲律宾",
+  "lon": 118.735,
+  "lat": 9.74,
+  "aliases": [
+   "Puerto Princesa"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "ph-luzon",
+  "name": "吕宋岛",
+  "country": "菲律宾",
+  "lon": 121.0,
+  "lat": 16.0,
+  "aliases": [
+   "Luzon"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "ph-palawan",
+  "name": "巴拉望岛",
+  "country": "菲律宾",
+  "lon": 118.7,
+  "lat": 9.8,
+  "aliases": [
+   "Palawan"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "ph-mindanao",
+  "name": "棉兰老岛",
+  "country": "菲律宾",
+  "lon": 125.0,
+  "lat": 7.5,
+  "aliases": [
+   "Mindanao"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "xx-kalimantan",
+  "name": "加里曼丹岛",
+  "country": "印度尼西亚、马来西亚、文莱",
+  "lon": 114.0,
+  "lat": 0.5,
+  "aliases": [
+   "Borneo",
+   "婆罗洲"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "id-sumatra",
+  "name": "苏门答腊岛",
+  "country": "印度尼西亚",
+  "lon": 101.5,
+  "lat": -0.5,
+  "aliases": [
+   "Sumatra"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "id-java",
+  "name": "爪哇岛",
+  "country": "印度尼西亚",
+  "lon": 110.0,
+  "lat": -7.3,
+  "aliases": [
+   "Java"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "kashmir-srinagar",
+  "name": "斯利那加",
+  "country": "克什米尔",
+  "lon": 74.797,
+  "lat": 34.084,
+  "aliases": [
+   "Srinagar"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "pk-gwadar",
+  "name": "瓜达尔",
+  "country": "巴基斯坦",
+  "lon": 62.325,
+  "lat": 25.126,
+  "aliases": [
+   "Gwadar"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "pk-peshawar",
+  "name": "白沙瓦",
+  "country": "巴基斯坦",
+  "lon": 71.578,
+  "lat": 34.008,
+  "aliases": [
+   "Peshawar"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "pk-rawalpindi",
+  "name": "拉瓦尔品第",
+  "country": "巴基斯坦",
+  "lon": 73.047,
+  "lat": 33.598,
+  "aliases": [
+   "Rawalpindi"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-seattle",
+  "name": "西雅图",
+  "country": "美国",
+  "lon": -122.332,
+  "lat": 47.606,
+  "aliases": [
+   "Seattle"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-honolulu",
+  "name": "火奴鲁鲁",
+  "country": "美国",
+  "lon": -157.858,
+  "lat": 21.307,
+  "aliases": [
+   "Honolulu",
+   "檀香山"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-anchorage",
+  "name": "安克雷奇",
+  "country": "美国",
+  "lon": -149.9,
+  "lat": 61.218,
+  "aliases": [
+   "Anchorage"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "us-guam",
+  "name": "关岛",
+  "country": "美国",
+  "lon": 144.794,
+  "lat": 13.444,
+  "aliases": [
+   "Guam"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "us-saipan",
+  "name": "塞班岛",
+  "country": "美国",
+  "lon": 145.75,
+  "lat": 15.19,
+  "aliases": [
+   "Saipan"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "us-hawaii",
+  "name": "夏威夷",
+  "country": "美国",
+  "lon": -155.5,
+  "lat": 19.6,
+  "aliases": [
+   "Hawaii"
+  ],
+  "kind": "岛屿"
+ },
+ {
+  "id": "au-perth",
+  "name": "珀斯",
+  "country": "澳大利亚",
+  "lon": 115.861,
+  "lat": -31.952,
+  "aliases": [
+   "Perth"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "au-brisbane",
+  "name": "布里斯班",
+  "country": "澳大利亚",
+  "lon": 153.026,
+  "lat": -27.47,
+  "aliases": [
+   "Brisbane"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "au-darwin",
+  "name": "达尔文",
+  "country": "澳大利亚",
+  "lon": 130.842,
+  "lat": -12.463,
+  "aliases": [
+   "Darwin"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "sea-donghai",
+  "name": "东海",
+  "country": "",
+  "lon": 125.0,
+  "lat": 29.0,
+  "aliases": [
+   "East China Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-nanhai",
+  "name": "南海",
+  "country": "",
+  "lon": 115.0,
+  "lat": 13.0,
+  "aliases": [
+   "South China Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-huanghai",
+  "name": "黄海",
+  "country": "",
+  "lon": 123.6,
+  "lat": 35.6,
+  "aliases": [
+   "Yellow Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-bohai",
+  "name": "渤海",
+  "country": "",
+  "lon": 120.2,
+  "lat": 38.8,
+  "aliases": [
+   "Bohai Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-japan",
+  "name": "日本海",
+  "country": "",
+  "lon": 134.5,
+  "lat": 40.5,
+  "aliases": [
+   "Sea of Japan"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-okhotsk",
+  "name": "鄂霍次克海",
+  "country": "",
+  "lon": 149.0,
+  "lat": 53.0,
+  "aliases": [
+   "Sea of Okhotsk"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-philippine",
+  "name": "菲律宾海",
+  "country": "",
+  "lon": 132.0,
+  "lat": 20.0,
+  "aliases": [
+   "Philippine Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-bengal",
+  "name": "孟加拉湾",
+  "country": "",
+  "lon": 88.5,
+  "lat": 15.0,
+  "aliases": [
+   "Bay of Bengal"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-arabian",
+  "name": "阿拉伯海",
+  "country": "",
+  "lon": 64.0,
+  "lat": 15.0,
+  "aliases": [
+   "Arabian Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-andaman",
+  "name": "安达曼海",
+  "country": "",
+  "lon": 96.5,
+  "lat": 11.5,
+  "aliases": [
+   "Andaman Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-thailand",
+  "name": "泰国湾",
+  "country": "",
+  "lon": 101.6,
+  "lat": 10.3,
+  "aliases": [
+   "Gulf of Thailand"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-beibu",
+  "name": "北部湾",
+  "country": "",
+  "lon": 107.9,
+  "lat": 20.2,
+  "aliases": [
+   "Beibu Gulf",
+   "Gulf of Tonkin"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-java",
+  "name": "爪哇海",
+  "country": "",
+  "lon": 111.5,
+  "lat": -5.0,
+  "aliases": [
+   "Java Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-sulu",
+  "name": "苏禄海",
+  "country": "",
+  "lon": 120.3,
+  "lat": 8.6,
+  "aliases": [
+   "Sulu Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-celebes",
+  "name": "苏拉威西海",
+  "country": "",
+  "lon": 122.5,
+  "lat": 3.6,
+  "aliases": [
+   "Celebes Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-banda",
+  "name": "班达海",
+  "country": "",
+  "lon": 127.5,
+  "lat": -5.6,
+  "aliases": [
+   "Banda Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-arafura",
+  "name": "阿拉弗拉海",
+  "country": "",
+  "lon": 135.5,
+  "lat": -9.6,
+  "aliases": [
+   "Arafura Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-coral",
+  "name": "珊瑚海",
+  "country": "",
+  "lon": 155.0,
+  "lat": -16.0,
+  "aliases": [
+   "Coral Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-tasman",
+  "name": "塔斯曼海",
+  "country": "",
+  "lon": 160.0,
+  "lat": -38.0,
+  "aliases": [
+   "Tasman Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-bering",
+  "name": "白令海",
+  "country": "",
+  "lon": -178.0,
+  "lat": 58.0,
+  "aliases": [
+   "Bering Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-mediterranean",
+  "name": "地中海",
+  "country": "",
+  "lon": 18.0,
+  "lat": 34.3,
+  "aliases": [
+   "Mediterranean Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-red",
+  "name": "红海",
+  "country": "",
+  "lon": 38.5,
+  "lat": 20.5,
+  "aliases": [
+   "Red Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-persian-gulf",
+  "name": "波斯湾",
+  "country": "",
+  "lon": 51.5,
+  "lat": 27.0,
+  "aliases": [
+   "Persian Gulf"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-black",
+  "name": "黑海",
+  "country": "",
+  "lon": 34.0,
+  "lat": 43.2,
+  "aliases": [
+   "Black Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-baltic",
+  "name": "波罗的海",
+  "country": "",
+  "lon": 19.0,
+  "lat": 57.0,
+  "aliases": [
+   "Baltic Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-caspian",
+  "name": "里海",
+  "country": "",
+  "lon": 51.0,
+  "lat": 41.5,
+  "aliases": [
+   "Caspian Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-caribbean",
+  "name": "加勒比海",
+  "country": "",
+  "lon": -75.0,
+  "lat": 15.0,
+  "aliases": [
+   "Caribbean Sea"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "sea-mexico",
+  "name": "墨西哥湾",
+  "country": "",
+  "lon": -90.0,
+  "lat": 25.0,
+  "aliases": [
+   "Gulf of Mexico"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "ocean-pacific",
+  "name": "太平洋",
+  "country": "",
+  "lon": 170.0,
+  "lat": 15.0,
+  "aliases": [
+   "Pacific Ocean"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "ocean-indian",
+  "name": "印度洋",
+  "country": "",
+  "lon": 80.0,
+  "lat": -18.0,
+  "aliases": [
+   "Indian Ocean"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "ocean-atlantic",
+  "name": "大西洋",
+  "country": "",
+  "lon": -40.0,
+  "lat": 25.0,
+  "aliases": [
+   "Atlantic Ocean"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "ocean-arctic",
+  "name": "北冰洋",
+  "country": "",
+  "lon": 160.0,
+  "lat": 82.0,
+  "aliases": [
+   "Arctic Ocean"
+  ],
+  "kind": "海域"
+ },
+ {
+  "id": "strait-taiwan",
+  "name": "台湾海峡",
+  "country": "",
+  "lon": 119.6,
+  "lat": 24.0,
+  "aliases": [
+   "Taiwan Strait",
+   "臺灣海峽"
+  ],
+  "kind": "海峡"
+ },
+ {
+  "id": "strait-korea",
+  "name": "朝鲜海峡",
+  "country": "",
+  "lon": 129.0,
+  "lat": 34.5,
+  "aliases": [
+   "Korea Strait",
+   "对马海峡"
+  ],
+  "kind": "海峡"
+ },
+ {
+  "id": "strait-malacca",
+  "name": "马六甲海峡",
+  "country": "",
+  "lon": 99.6,
+  "lat": 4.2,
+  "aliases": [
+   "Strait of Malacca"
+  ],
+  "kind": "海峡"
+ },
+ {
+  "id": "strait-bashi",
+  "name": "巴士海峡",
+  "country": "",
+  "lon": 121.0,
+  "lat": 21.0,
+  "aliases": [
+   "Bashi Channel"
+  ],
+  "kind": "海峡"
+ },
+ {
+  "id": "strait-qiongzhou",
+  "name": "琼州海峡",
+  "country": "",
+  "lon": 110.2,
+  "lat": 20.2,
+  "aliases": [
+   "Qiongzhou Strait"
+  ],
+  "kind": "海峡"
+ },
+ {
+  "id": "strait-miyako",
+  "name": "宫古海峡",
+  "country": "",
+  "lon": 125.7,
+  "lat": 25.2,
+  "aliases": [
+   "Miyako Strait"
+  ],
+  "kind": "海峡"
+ },
+ {
+  "id": "strait-tsugaru",
+  "name": "津轻海峡",
+  "country": "",
+  "lon": 140.5,
+  "lat": 41.45,
+  "aliases": [
+   "Tsugaru Strait"
+  ],
+  "kind": "海峡"
+ },
+ {
+  "id": "strait-hormuz",
+  "name": "霍尔木兹海峡",
+  "country": "",
+  "lon": 56.4,
+  "lat": 26.6,
+  "aliases": [
+   "Strait of Hormuz"
+  ],
+  "kind": "海峡"
+ },
+ {
+  "id": "strait-bab-el-mandeb",
+  "name": "曼德海峡",
+  "country": "",
+  "lon": 43.4,
+  "lat": 12.6,
+  "aliases": [
+   "Bab-el-Mandeb"
+  ],
+  "kind": "海峡"
+ },
+ {
+  "id": "canal-suez",
+  "name": "苏伊士运河",
+  "country": "埃及",
+  "lon": 32.35,
+  "lat": 30.5,
+  "aliases": [
+   "Suez Canal"
+  ],
+  "kind": "运河"
+ },
+ {
+  "id": "canal-panama",
+  "name": "巴拿马运河",
+  "country": "巴拿马",
+  "lon": -79.7,
+  "lat": 9.1,
+  "aliases": [
+   "Panama Canal"
+  ],
+  "kind": "运河"
+ }
+]

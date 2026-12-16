@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# 真真的远程工作入口：编译、渲染、编码都在远程机器上做，本机只同步与取回。
+#
+# 机器、用户名与密钥写在 ~/.config/zhenzhen/remote.env（不进仓库），例如：
+#   ZZ_SSH_OPTS="-o BatchMode=yes -i ~/.ssh/某密钥 -J 用户@跳板机"
+#   ZZ_HOST="用户@远程机器"
+#   ZZ_DIR="/远程/工作目录"
+#   ZZ_BANNER_RE="登录横幅里的字样|^\s*$"     （可选：从输出里滤掉的行）
+#
+# 用法：
+#   scripts/remote sync                 把仓库同步到远程 $ZZ_DIR/repo
+#   scripts/remote build [参数…]        同步后在远程 zig build（默认 -Doptimize=ReleaseSafe）
+#   scripts/remote test                 同步后在远程 zig build test
+#   scripts/remote sh '命令'            在远程仓库目录里执行命令（PATH 已含 zz、zig、typst）
+#   scripts/remote run 脚本.rkt [参数…]  同步后在远程用 racket 运行脚本
+#   scripts/remote e2e                  同步、编译、跑单元测试与端到端测试（草稿出片两次、Racket 测试）
+#   scripts/remote push 本地路径 远程相对路径   把本地文件传到远程工作目录
+#   scripts/remote fetch 远程路径 [本地目录]     取回远程文件（相对路径以 $ZZ_DIR 为根）
+set -euo pipefail
+
+CONF="${ZZ_REMOTE_ENV:-$HOME/.config/zhenzhen/remote.env}"
+if [[ ! -f "$CONF" ]]; then
+  echo "缺少远程设置文件：$CONF" >&2
+  exit 2
+fi
+# shellcheck disable=SC1090
+source "$CONF"
+: "${ZZ_HOST:?remote.env 里没有 ZZ_HOST}"
+: "${ZZ_DIR:?remote.env 里没有 ZZ_DIR}"
+ZZ_SSH_OPTS="${ZZ_SSH_OPTS:-}"
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# 过滤掉跳板机的登录横幅：要过滤的行写成正则 ZZ_BANNER_RE，放在 remote.env 里。
+banner_filter() {
+  grep -v -E "${ZZ_BANNER_RE:-^\s*$}" || true
+}
+
+rsh() {
+  # shellcheck disable=SC2086
+  ssh $ZZ_SSH_OPTS "$ZZ_HOST" "$@" 2> >(banner_filter >&2)
+}
+
+remote_env='export ZZ_HOME='"$ZZ_DIR"'; export PATH="$ZZ_HOME/repo/zig-out/bin:$ZZ_HOME/tools/bin:$PATH"; export PLTUSERHOME="$ZZ_HOME/racket"; export ZIG_GLOBAL_CACHE_DIR=/tmp/zz-$(id -un)/zig-global; export ZIG_LOCAL_CACHE_DIR=/tmp/zz-$(id -un)/zig-local; export XDG_CACHE_HOME="$ZZ_HOME/cache"; cd "$ZZ_HOME/repo"'
+
+quote_args() {
+  if [[ $# -gt 0 ]]; then printf '%q ' "$@"; fi
+}
+
+sync() {
+  rsh "mkdir -p '$ZZ_DIR/repo'"
+  # shellcheck disable=SC2086
+  rsync -az --delete \
+    --exclude '.git/' --exclude '.zig-cache/' --exclude 'zig-out/' --exclude 'out/' \
+    --exclude 'compiled/' --exclude '__pycache__/' --exclude '.venv/' \
+    -e "ssh $ZZ_SSH_OPTS" "$ROOT/" "$ZZ_HOST:$ZZ_DIR/repo/" 2> >(banner_filter >&2)
+}
+
+cmd="${1:-}"
+shift || true
+case "$cmd" in
+  sync) sync ;;
+  build)
+    sync
+    if [[ $# -eq 0 ]]; then set -- -Doptimize=ReleaseSafe; fi
+    rsh "$remote_env; zig build $(quote_args "$@")"
+    ;;
+  test)
+    sync
+    rsh "$remote_env; zig build test --summary all $(quote_args "$@")"
+    ;;
+  sh)
+    rsh "$remote_env; $*"
+    ;;
+  e2e)
+    sync
+    rsh "$remote_env; zig build -Doptimize=ReleaseSafe && zig build test --summary none && scripts/e2e.sh $(quote_args "$@")"
+    ;;
+  run)
+    sync
+    script="$1"; shift
+    # 先按依赖重新编译绑定（rsync 不同步 compiled/，远端留着的旧 .zo 会与改过的源码对不上）。
+    rsh "$remote_env; raco make racket/zhenzhen/main.rkt racket/zhenzhen/catalog.rkt && racket $(quote_args "$script" "$@")"
+    ;;
+  push)
+    # shellcheck disable=SC2086
+    rsync -az -e "ssh $ZZ_SSH_OPTS" "$1" "$ZZ_HOST:$ZZ_DIR/$2" 2> >(banner_filter >&2)
+    ;;
+  fetch)
+    src="$1"; dest="${2:-.}"
+    [[ "$src" = /* ]] || src="$ZZ_DIR/$src"
+    # shellcheck disable=SC2086
+    rsync -az -e "ssh $ZZ_SSH_OPTS" "$ZZ_HOST:$src" "$dest" 2> >(banner_filter >&2)
+    ;;
+  *)
+    sed -n '2,20p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    exit 2
+    ;;
+esac

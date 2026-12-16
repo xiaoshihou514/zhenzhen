@@ -1,0 +1,9 @@
+.zig-cache/
+zig-out/
+out/
+compiled/
+__pycache__/
+.venv/
+*.mp4
+*.wav
+work/

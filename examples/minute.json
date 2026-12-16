@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "id": "minute",
+  "title": "東亞視界 · 一分钟样片",
+  "date": "2026-12-16",
+  "program": "一分钟样片",
+  "target": { "seconds": 60, "tolerance": 0.25 },
+  "pacing": { "max_scene_seconds": 15 },
+  "chapters": [
+    { "title": "片头", "start": "s01" },
+    { "title": "画面演示", "start": "s02" },
+    { "title": "要点", "start": "s06" },
+    { "title": "结束", "start": "s07" }
+  ],
+  "assets": {
+    "img-front": { "kind": "image", "file": "assets/frontpage.jpg", "credit": "示例图片" },
+    "img-harbour": { "kind": "image", "file": "assets/harbour.jpg", "credit": "示例图片" },
+    "img-small": { "kind": "image", "file": "assets/small.jpg", "credit": "示例图片" }
+  },
+  "scenes": [
+    {
+      "id": "s01", "template": "opening",
+      "data": { "program": "一分钟样片", "subtitle": "真真端到端测试" },
+      "lines": [
+        { "voice": "anchor", "text": "各位观众好，这里是东亚视界一分钟样片。" },
+        { "voice": "anchor", "text": "本节目由人工智能生成，画面与配音都由程序合成。" }
+      ]
+    },
+    {
+      "id": "s02", "template": "front-page", "item": "demo",
+      "data": { "page": "img-front", "caption": "本期头版" },
+      "lines": [
+        { "voice": "anchor", "text": "先看本期头版，底图会缓缓推近。" }
+      ]
+    },
+    {
+      "id": "s03", "template": "story", "item": "demo", "steps": 2,
+      "data": { "title": "整幅配图与字幕条", "place": "示例", "image": "img-harbour", "images": [{ "image": "img-small" }] },
+      "lines": [
+        { "voice": "anchor", "text": "配图铺满画面，下方字幕条写着标题和地点。" },
+        { "voice": "anchor", "text": "图片太小时，用它模糊放大作底，原图居中。", "step": 2 }
+      ]
+    },
+    {
+      "id": "s04", "template": "figures", "steps": 2, "priority": 1,
+      "data": {
+        "title": "成片的两项指标",
+        "items": [
+          { "value": "25帧", "label": "每秒画面", "evidence": "25 帧" },
+          { "value": "18字", "label": "每条字幕上限", "evidence": "每条不超过 18 个字" }
+        ],
+        "source": "视频版需求"
+      },
+      "lines": [
+        { "voice": "anchor", "text": "成片每秒25帧。", "refs": ["req"] },
+        { "voice": "anchor", "text": "每条字幕不超过18个字，在标点处断开。", "step": 2, "refs": ["req"] }
+      ]
+    },
+    {
+      "id": "s05", "template": "quote",
+      "data": {
+        "text": "画面与配音里的事实只能来自当期报纸和读过的原文。",
+        "speaker": "需求稿", "media": "视频版需求",
+        "evidence": "画面与配音里的事实只能来自当期报纸和读过的原文"
+      },
+      "lines": [
+        { "voice": "anchor", "text": "需求稿对事实来源有明确的要求：" },
+        { "voice": "quote", "text": "画面与配音里的事实只能来自当期报纸和读过的原文。", "refs": ["req"] }
+      ]
+    },
+    {
+      "id": "s06", "template": "brief-list", "steps": 3,
+      "data": {
+        "title": "要点",
+        "items": [
+          { "text": "片头片尾注明人工智能生成" },
+          { "text": "字幕偏差不超过0.3秒" },
+          { "text": "远端不可用时保留分镜" }
+        ]
+      },
+      "lines": [
+        { "voice": "anchor", "text": "最后是三条要点。片头片尾都要注明由人工智能生成。" },
+        { "voice": "anchor", "text": "字幕与语音的偏差不超过0.3秒。", "step": 2, "refs": ["req"] },
+        { "voice": "anchor", "text": "配音没有做完时，不出成片，保留分镜。", "step": 3 }
+      ]
+    },
+    {
+      "id": "s07", "template": "outro",
+      "data": { "text": "感谢收看", "notes": ["本片是真真的端到端测试样片", "图片均为示例图片"] },
+      "lines": [
+        { "voice": "anchor", "text": "以上是一分钟样片。本节目由人工智能生成，感谢收看。" }
+      ]
+    }
+  ]
+}

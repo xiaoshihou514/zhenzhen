@@ -1,0 +1,16 @@
+# 配音工作进程的直接依赖。实际安装用同目录的 requirements.txt（由本文件生成，全部版本固定）。
+#
+# 重新生成（在远程 maple01 的仓库目录里）：
+#   uv pip compile worker/requirements.in -c <已验证环境的 pip freeze> --python-version 3.12 \
+#     --python-platform x86_64-manylinux_2_28 --annotation-style line --no-header
+# 输出去掉“-c”来源注记后，加上 requirements.txt 开头的说明行。
+#
+# torch 用 PyTorch 官方的 cu126 构建：带 sm_50、sm_60 内核，能在 GTX 1080（sm_61）上运行；
+# cu128 及以后的构建已去掉 Pascal（S7）。没有显卡时同一个包也能用处理器运行。
+torch @ https://download.pytorch.org/whl/cu126/torch-2.14.1%2Bcu126-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=75727245346d8f92224a860bf40c56bd681edcfa0456d01d7dfcb0bf6f0cf86c
+kokoro==0.9.4
+misaki[en,zh]==0.9.4
+# misaki 的英文注音要用；没装时它会在运行时联网下载，所以这里固定下来。
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+huggingface-hub==2.7.0
+numpy==2.5.5

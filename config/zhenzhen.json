@@ -1,0 +1,251 @@
+{
+  "speech": {
+    "model": "Kokoro-82M-v1.1-zh",
+    "voices": {
+      "anchor": "zf_001",
+      "narrator": "zm_010",
+      "quote": "zm_033"
+    },
+    "speeds": {
+      "anchor": 1.1,
+      "narrator": 1.0,
+      "quote": 1.1
+    },
+    "chars_per_second": {
+      "anchor": 4.29,
+      "narrator": 4.02,
+      "quote": 3.79
+    }
+  },
+  "lexicon": [
+    {
+      "text": "東亞視界",
+      "speech": "东亚视界"
+    },
+    {
+      "text": "NHK",
+      "speech": "日本广播协会"
+    },
+    {
+      "text": "KBS",
+      "speech": "韩国广播公司"
+    },
+    {
+      "text": "MBC",
+      "speech": "韩国文化广播公司"
+    },
+    {
+      "text": "BBC",
+      "speech": "英国广播公司"
+    },
+    {
+      "text": "CNN",
+      "speech": "美国有线电视新闻网"
+    },
+    {
+      "text": "GDP",
+      "speech": "国内生产总值"
+    },
+    {
+      "text": "CPI",
+      "speech": "居民消费价格指数"
+    },
+    {
+      "text": "AI",
+      "speech": "人工智能"
+    },
+    {
+      "text": "IMF",
+      "speech": "国际货币基金组织"
+    },
+    {
+      "text": "WTO",
+      "speech": "世贸组织"
+    },
+    {
+      "text": "WHO",
+      "speech": "世卫组织"
+    },
+    {
+      "text": "NATO",
+      "speech": "北约"
+    },
+    {
+      "text": "EU",
+      "speech": "欧盟"
+    },
+    {
+      "text": "UN",
+      "speech": "联合国"
+    },
+    {
+      "text": "ASEAN",
+      "speech": "东盟"
+    },
+    {
+      "text": "APEC",
+      "speech": "亚太经合组织"
+    },
+    {
+      "text": "OECD",
+      "speech": "经合组织"
+    },
+    {
+      "text": "OPEC",
+      "speech": "欧佩克"
+    },
+    {
+      "text": "G7",
+      "speech": "七国集团"
+    },
+    {
+      "text": "G20",
+      "speech": "二十国集团"
+    },
+    {
+      "text": "IAEA",
+      "speech": "国际原子能机构"
+    },
+    {
+      "text": "RCEP",
+      "speech": "区域全面经济伙伴关系协定"
+    },
+    {
+      "text": "CPTPP",
+      "speech": "全面与进步跨太平洋伙伴关系协定"
+    },
+    {
+      "text": "THAAD",
+      "speech": "萨德"
+    },
+    {
+      "text": "TSMC",
+      "speech": "台积电"
+    },
+    {
+      "text": "行长",
+      "speech": "[行](hang2)长",
+      "check": true
+    },
+    {
+      "text": "银行",
+      "speech": "银[行](hang2)"
+    },
+    {
+      "text": "重新",
+      "speech": "[重](chong2)新"
+    },
+    {
+      "text": "重启",
+      "speech": "[重](chong2)启"
+    },
+    {
+      "text": "长时间",
+      "speech": "[长](chang2)时间"
+    },
+    {
+      "text": "调整",
+      "speech": "[调](tiao2)整"
+    },
+    {
+      "text": "调查",
+      "speech": "[调](diao4)查"
+    },
+    {
+      "text": "供应",
+      "speech": "供[应](ying4)"
+    },
+    {
+      "text": "应对",
+      "speech": "[应](ying4)对"
+    },
+    {
+      "text": "为期",
+      "speech": "[为](wei2)期"
+    },
+    {
+      "text": "成为",
+      "speech": "成[为](wei2)"
+    },
+    {
+      "text": "作为",
+      "speech": "作[为](wei2)"
+    },
+    {
+      "text": "认为",
+      "speech": "认[为](wei2)"
+    },
+    {
+      "text": "称为",
+      "speech": "称[为](wei2)"
+    },
+    {
+      "text": "处理",
+      "speech": "[处](chu3)理"
+    },
+    {
+      "text": "处于",
+      "speech": "[处](chu3)于"
+    },
+    {
+      "text": "相处",
+      "speech": "相[处](chu3)"
+    },
+    {
+      "text": "朝鲜",
+      "speech": "[朝](chao2)鲜"
+    },
+    {
+      "text": "朝韩",
+      "speech": "[朝](chao2)韩"
+    },
+    {
+      "text": "南北朝",
+      "speech": "南北[朝](chao2)"
+    },
+    {
+      "text": "差距",
+      "speech": "[差](cha1)距"
+    },
+    {
+      "text": "差异",
+      "speech": "[差](cha1)异"
+    },
+    {
+      "text": "参与",
+      "speech": "参[与](yu4)"
+    },
+    {
+      "text": "给予",
+      "speech": "[给](ji3)予"
+    },
+    {
+      "text": "数据",
+      "speech": "[数](shu4)据"
+    },
+    {
+      "text": "着力",
+      "speech": "[着](zhuo2)力"
+    },
+    {
+      "text": "削减",
+      "speech": "[削](xue1)减"
+    },
+    {
+      "text": "上调",
+      "speech": "[上调](shang4 tiao2)"
+    },
+    {
+      "text": "下调",
+      "speech": "[下调](xia4 tiao2)"
+    },
+    {
+      "text": "调低",
+      "speech": "[调](tiao2)低"
+    },
+    {
+      "text": "调高",
+      "speech": "[调](tiao2)高"
+    }
+  ]
+}
