@@ -11,15 +11,15 @@
 | `(storyboard->jsexpr 分镜或文件路径)` | 分镜值原样返回；路径则读入 JSON |
 | `(storyboard-root 分镜)` | 写这个分镜的 .rkt 所在目录（素材相对路径的默认根）；不知道时为 `#f` |
 | `(write-storyboard 分镜 [目的地 (current-output-port)] [#:root #f])` | 写出 JSON（缩进 2）。目的地是文件路径或输出端口。`#:root #t` 把素材根目录的绝对路径写进文件，文件不放在 .rkt 旁边时用 |
-| `(storyboard-main 分镜 [#:args 命令行参数])` | 命令行：不写子命令时输出 JSON；子命令 `json 文件`、`validate`、`check-speech`、`preview 编号… [--out 目录] [--full]`、`render 目录 [--draft] [--backend b] [--stop-after s] [--sources-dir d]`、`evidence [--sources-dir d]`。zz 报错时把问题写到标准错误，退出码 1 |
+| `(storyboard-main 分镜 [#:args 命令行参数])` | 命令行：不写子命令时输出 JSON；子命令 `json 文件`、`validate`、`check-speech`、`preview 编号… [--out 目录] [--full]`、`render 目录 [--draft] [--backend b] [--stop-after s] [--sources-dir d]`、`evidence [--sources-dir d]`、`sheet 出片目录 [--scenes s01,s05]`。zz 报错时把问题写到标准错误，退出码 1 |
 
 ## 画面、句子、步、章节
 
 | 写法 | 说明 |
 | --- | --- |
-| `(scene 模板名 关键字 … 句子与步 …)` | 通用画面。选项：`#:id #:steps #:motion #:min-seconds #:priority #:item #:reserve #:data`；其余关键字是 data 字段（`-` 变 `_`），与 `#:data` 散列表合并，关键字优先 |
-| `opening` `front-page` `teasers` `anchor` `story` `figures` `chart` `timeline` `voices` `brief-list` `commentary` `outro` `quote-card` `map-card` `chapter-card` `sources-card` | 各模板的快捷写法，等于 `(scene '模板名 …)`；后四个对应 `quote`、`map`、`chapter`、`sources` |
-| `(say 文字 [#:voice 'anchor #:speech #f #:refs '() #:pause #f #:step #f])` | 一句配音。`#:refs` 可以是一个编号或编号列表；`#:pause` 是这一句之后的停顿秒数 |
+| `(scene 模板名 关键字 … 句子与步 …)` | 通用画面。选项：`#:id #:steps #:motion #:transition #:min-seconds #:priority #:item #:reserve #:data`；其余关键字是 data 字段（`-` 变 `_`），与 `#:data` 散列表合并，关键字优先 |
+| `opening` `front-page` `teasers` `anchor` `segment` `story` `figures` `chart` `timeline` `voices` `brief-list` `commentary` `outro` `quote-card` `map-card` `chapter-card` `sources-card` | 各模板的快捷写法，等于 `(scene '模板名 …)`；后四个对应 `quote`、`map`、`chapter`、`sources`。`segment`（段落转场）没有配音，不写 `say` 也不必写 `#:min-seconds` |
+| `(say 文字 [#:voice 'anchor #:speech #f #:refs '() #:pause #f #:step #f])` | 一句配音。`#:refs` 可以是一个编号或编号列表；`#:pause` 是这一句说完到下一句开口的秒数（不写时按上下文自动定，见 docs/设计.md 第 5 节） |
 | `(step [n])` | 之后的句子进入下一步，或第 n 步 |
 | `(chapter 标题)` | 章节从下一个画面开始 |
 | `(obj #:键 值 …)` | 嵌套对象（数组字段的一项） |
@@ -33,7 +33,7 @@
 | 写法 | 说明 |
 | --- | --- |
 | `(image 编号 文件 [#:credit #:url #:width #:height])` | 图片。文件可以是 `find-images` 结果的 `images` 里的一项 |
-| `(map-asset 编号 [#:view #:highlight #:pins])` | 地图（map 模板停用中） |
+| `(map-asset 编号 [#:view #:highlight #:pins])` | 地图：只能用经人确认的视野（配置 `maps.approved`）；现在一个都没有，map 模板停用 |
 | `(chart-asset 编号 [#:type #:title #:unit #:source #:points])` | 手写的图表素材；一般用 `make-chart` |
 | `(result->asset make-chart的结果)` | 图表素材值 |
 | `(asset 编号 散列表)` | 通用素材 |
@@ -54,21 +54,22 @@
 | `(catalog [#:format 'json #:include-disabled #f])` | `catalog` | `templates` 或 `markdown` |
 | `(catalog-markdown [#:include-disabled #f])` | `catalog` | 直接返回 Markdown 字符串 |
 | `(tool-schema [工具名])` | `schema` | `tools: [{name, description, parameters}]` |
-| `(validate 分镜 [#:root #:max-scene-seconds])` | `validate` | `scenes`、`lines`、`estimated_seconds`、`warnings` |
+| `(validate 分镜 [#:root #:max-scene-seconds])` | `validate` | `scenes`、`lines`、`estimated_seconds`、`warnings`、`hints`（质量提示，代码见 SKILL.md）、`metrics`（节奏指标与 `targets`） |
 | `(check-speech 文字 [#:voice 'anchor])` | `check-speech` | `passed`、`seconds`、`speech`、`problems`、`warnings`（有问题时 `ok` 仍为真） |
 | `(check-lines 分镜)` | 逐句 `check-speech` | 列表，每项另带 `scene`、`line`（从 1 数）、`text`；有 `#:speech` 的句子查配音文字 |
 | `(reading 文字)` | `reading` | `speech`（配音文字） |
 | `(numbers 文字)` | `numbers` | `numbers: [{text, value, kind, precision, approx}]` |
 | `(locate 地名)` | `locate` | `id`、`name`、`country`；查不到时报错并列出相近的 |
-| `(find-images 网址 [#:dir #:media #:date "2026-12-16" #:max])` | `find-images` | `images: [{file, url, width, height, entropy, credit}]`、`notes`（没用上的图与原因）；`#:date` 是文章日期，正文里的图只取日期相差三天以内的 |
+| `(find-images 网址 [#:dir #:media #:date "2026-12-16" #:max])` | `find-images` | `images: [{file, url, page, width, height, source_width, source_height, caption, caption_from, small, warnings, merged, credit, …}]`：大图在前；`caption` 是说明文字（看不到图时按它挑图，没有时不出现）；`small` 为真的原图宽不到 800 像素，画面上发虚，能换就换；同一张图的不同尺寸与别的原文里转载的同一张已合并（`merged`），不要当两张用。另有 `deduplicated`、`notes`（没用上的图与原因）；`#:date` 是文章日期，正文里没有说明的图只取日期相差三天以内的 |
 | `(make-chart #:type #:title #:source #:points [#:unit #:sources #:sources-dir])` | `make-chart` | `id`、`asset`、`checks` |
 | `(preview 画面值或编号 [#:storyboard #:assets #:out #:steps #:full #:root #:date #:title #:program])` | `preview` | `images`（每步一张 PNG）、`overflow`、`overflowed` |
 | `(speak 文字 [#:voice 'anchor #:speech #:speed #:backend])` | `speak` | `file`、`duration`、`speech`、`host`、`cached` |
 | `(health [#:backend #:voice #:text])` | `health` | `backend`、`host`、`model`、`device`、`seconds` |
 | `(import-speech 各项)` | `import-speech` | `imported`、`warnings`（函数后端会自动调用，一般用不着） |
-| `(render 分镜 #:out 目录 [#:draft #:backend #:sources #:sources-dir #:stop-after #:root])` | `render` | `video`、`srt`、`cover`、`chapters`、`duration`、`check`、`warnings` |
+| `(render 分镜 #:out 目录 [#:draft #:backend #:sources #:sources-dir #:stop-after #:root])` | `render` | `video`、`srt`、`cover`、`chapters`、`duration`、`check`、`warnings`、`hints`、`metrics`（按实际时间线） |
+| `(sheet 出片目录 [#:scenes '(编号 …) #:columns 5 #:dest 目录])` | `sheet` | `pages`（联络表各页 PNG：每个画面每一步一格，标画面编号、时间码、模板；一页最多 30 格）、`cells` |
 | `(check-video 成片 [#:storyboard #:srt #:timeline #:draft #:silent #:root])` | `check` | `passed`、`items: [{name, passed, detail}]` |
-| `(evidence [#:items #:storyboard #:related #:k #:refs #:sources #:sources-dir #:root])` | `evidence` | `results: [{verdict, reason, where, …}]`、`mismatch`、`unknown`，或 `passages` |
+| `(evidence [#:items #:storyboard #:related #:k #:refs #:sources #:sources-dir #:root])` | `evidence` | `results: [{verdict, reason, where, suggestion?, …}]`、`mismatch`、`unknown`，或 `passages`；`suggestion` 是原文换算到你的单位后的写法（“360万千瓦”），照它改 |
 
 说明：
 

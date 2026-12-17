@@ -32,7 +32,7 @@ pub const tools = [_]Tool{
     .{
         .name = "find_images",
         .command = "find-images",
-        .description = "从一个原文网页里找可用的新闻图片（og:image、正文大图），下载、转成 JPEG，滤掉标志、占位图、太小或长宽比极端的图。返回候选图片的文件、尺寸与来源媒体，可直接写进分镜的 assets（kind 为 image）。",
+        .description = "从一个原文网页里找可用的新闻图片（og:image、JSON-LD、正文大图），尽量取最大的版本（srcset、图床的尺寸参数），下载、转成 JPEG，滤掉标志、占位图、太小或长宽比极端的图，同一张图的不同尺寸与转载合并成一张。每张图返回文件、实际像素（source_width×source_height）、说明文字 caption（取自图片说明、alt 或附近的文字，看不到图时按它挑图）与来源媒体，可直接写进分镜的 assets（kind 为 image）。大图在前；宽度不到 800 像素的图带 small 与警告，画面上会发虚，能换就换。",
         .parameters =
         \\{"type":"object","additionalProperties":false,"required":["url"],
         \\ "properties":{
@@ -71,7 +71,7 @@ pub const tools = [_]Tool{
     .{
         .name = "validate_storyboard",
         .command = "validate",
-        .description = "校验分镜脚本：结构、模板字段、编号引用、素材是否存在、步数、画面节奏、片头片尾的人工智能提示。问题逐条写明位置（例如 scenes[12].lines[3].step）。",
+        .description = "校验分镜脚本：结构、模板字段、编号引用、素材是否存在、步数、画面节奏、片头片尾的人工智能提示。问题逐条写明位置（例如 scenes[12].lines[3].step）。通过时另给 hints（带代码的质量提示，例如 figure-is-date：数字卡的值只是日期；static-card：文字卡一步超过 12 秒不变），每条写明位置与改法，按提示改；metrics 是按估计时长算的节奏指标（非文字画面占比、最长的连续文字卡段等）与目标是否达到。",
         .parameters =
         \\{"type":"object","required":["storyboard"],
         \\ "properties":{"storyboard":{"type":"object","description":"分镜脚本（格式见真真的文档）"}}}
@@ -84,8 +84,8 @@ pub fn find(name: []const u8) ?Tool {
     return null;
 }
 
-/// preview_scene 的参数模式：模板名单取自模板目录（停用的不列）。
-fn previewSchema(arena: Allocator) ![]const u8 {
+/// preview_scene 的参数模式：模板名单取自模板目录（停用的不列；地图看有没有确认过的视野）。
+fn previewSchema(arena: Allocator, av: catalog.Availability) ![]const u8 {
     var aw: std.Io.Writer.Allocating = .init(arena);
     var s: json.Stringify = .{ .writer = &aw.writer };
     try s.beginObject();
@@ -103,7 +103,7 @@ fn previewSchema(arena: Allocator) ![]const u8 {
     try s.write("string");
     try s.objectField("enum");
     try s.beginArray();
-    for (catalog.templates) |t| if (t.enabled) try s.write(t.name);
+    for (&catalog.templates) |*t| if (catalog.available(t, av)) try s.write(t.name);
     try s.endArray();
     try s.objectField("description");
     try s.write("画面模板名");
@@ -138,8 +138,8 @@ fn previewSchema(arena: Allocator) ![]const u8 {
 
 pub const Out = struct { name: []const u8, command: []const u8, description: []const u8, parameters: json.Value };
 
-pub fn describe(arena: Allocator, t: Tool) !Out {
-    const text = if (t.parameters.len == 0) try previewSchema(arena) else t.parameters;
+pub fn describe(arena: Allocator, t: Tool, av: catalog.Availability) !Out {
+    const text = if (t.parameters.len == 0) try previewSchema(arena, av) else t.parameters;
     const v = try json.parseFromSliceLeaky(json.Value, arena, text, .{});
     return .{ .name = t.name, .command = t.command, .description = t.description, .parameters = v };
 }
@@ -148,8 +148,16 @@ test "工具的参数模式都是合法的 JSON" {
     var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
     defer arena_state.deinit();
     for (tools) |t| {
-        const o = try describe(arena_state.allocator(), t);
+        const o = try describe(arena_state.allocator(), t, .{});
         try std.testing.expect(o.parameters == .object);
     }
     try std.testing.expect(find("make-chart") != null);
+}
+
+test "preview_scene 的模板名单：地图要有确认过的视野才列出" {
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    try std.testing.expect(std.mem.indexOf(u8, try previewSchema(arena, .{}), "\"map\"") == null);
+    try std.testing.expect(std.mem.indexOf(u8, try previewSchema(arena, .{ .maps = true }), "\"map\"") != null);
 }

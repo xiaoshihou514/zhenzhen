@@ -1,5 +1,5 @@
-//! 合成（C1～C6）：整条声音（按时间线拼接、两遍响度）、片段拼接、封装（元数据、章节）、章节清单。
-//! 画面片段的逐帧合成在 compose.zig。
+//! 合成（C1～C6）：整条声音（按时间线拼接、量响度后整体加增益）、片段拼接、封装（元数据、章节）、章节清单。
+//! 画面片段的逐帧合成在 compose.zig；音乐、人声处理与底噪的混音滤镜在 audio.zig。
 
 const std = @import("std");
 const json = std.json;
@@ -71,72 +71,83 @@ pub const Loudness = struct {
     target_offset: f64,
 };
 
-/// 从 loudnorm 打印的 JSON 里取测量值。
-pub fn parseLoudnorm(arena: Allocator, stderr: []const u8) ?Loudness {
-    const open = std.mem.lastIndexOfScalar(u8, stderr, '{') orelse return null;
-    const close = std.mem.indexOfScalarPos(u8, stderr, open, '}') orelse return null;
-    const v = common.parse(arena, stderr[open .. close + 1]) catch return null;
-    const o = common.getObject(v) orelse return null;
-    const g = struct {
-        fn f(obj: json.ObjectMap, k: []const u8) ?f64 {
-            const s = common.str(obj, k) orelse return common.num(obj, k);
-            return std.fmt.parseFloat(f64, std.mem.trim(u8, s, " ")) catch null;
-        }
-    };
-    return .{
-        .input_i = g.f(o, "input_i") orelse return null,
-        .input_tp = g.f(o, "input_tp") orelse return null,
-        .input_lra = g.f(o, "input_lra") orelse return null,
-        .input_thresh = g.f(o, "input_thresh") orelse return null,
-        .target_offset = g.f(o, "target_offset") orelse 0,
-    };
-}
-
 pub const AudioOptions = struct {
+    /// 人声整条（单声道 WAV）：滤镜图里的 [0:a]。
     track: []const u8,
     out: []const u8,
     loudness: f64,
     true_peak: f64,
     bitrate: []const u8,
-    /// 背景音乐（第一版不用，留出接口）：空串表示没有。
-    music: []const u8 = "",
-    music_gain_db: f64 = -24,
+    /// 其余输入（ffmpeg 参数，例如 "-i" 路径、"-stream_loop" "-1"），依次是 [1:a]、[2:a]……
+    inputs: []const []const u8 = &.{},
+    /// 混音滤镜图（audio.buildGraph），最后输出 [mix]；空串表示只有人声。
+    graph: []const u8 = "",
     /// 为真时不做响度处理（静音草稿）。
     plain: bool = false,
 };
 
-/// 两遍 loudnorm，响度到目标值、真峰值不超过上限，输出 48 kHz 的 AAC（C2）。
+/// ebur128（peak=true）总结里的整体响度、门限、响度范围与真峰值，记成与 loudnorm 相同的字段。
+pub fn parseEbur128(stderr: []const u8) ?Loudness {
+    const s = std.mem.lastIndexOf(u8, stderr, "Summary:") orelse return null;
+    const rest = stderr[s..];
+    const g = struct {
+        fn after(text: []const u8, from: usize, key: []const u8) ?struct { v: f64, end: usize } {
+            const i = std.mem.indexOfPos(u8, text, from, key) orelse return null;
+            var j = i + key.len;
+            while (j < text.len and text[j] == ' ') j += 1;
+            var k = j;
+            while (k < text.len and (std.ascii.isDigit(text[k]) or text[k] == '.' or text[k] == '-' or text[k] == '+')) k += 1;
+            const v = std.fmt.parseFloat(f64, text[j..k]) catch if (std.mem.startsWith(u8, text[j..], "-inf")) -std.math.inf(f64) else return null;
+            return .{ .v = v, .end = k };
+        }
+    };
+    const i = g.after(rest, 0, "I:") orelse return null;
+    const thr = g.after(rest, i.end, "Threshold:") orelse return null;
+    const lra = g.after(rest, thr.end, "LRA:") orelse return null;
+    const tp_at = std.mem.indexOfPos(u8, rest, lra.end, "True peak:") orelse return null;
+    const tp = g.after(rest, tp_at, "Peak:") orelse return null;
+    return .{ .input_i = i.v, .input_tp = tp.v, .input_lra = lra.v, .input_thresh = thr.v, .target_offset = 0 };
+}
+
+/// 混音之后两遍：先量整体响度与真峰值（ebur128，比 loudnorm 的测量快得多），再整体加一个增益到目标响度
+/// （与 loudnorm 的 linear 模式相同）；加了增益真峰值会超过上限时，另加限幅器。输出 48 kHz 的 AAC（C2）。
 pub fn finishAudio(arena: Allocator, io: Io, ffmpeg: []const u8, o: AudioOptions) !?Loudness {
     var inputs: std.ArrayList([]const u8) = .empty;
     try inputs.appendSlice(arena, &.{ ffmpeg, "-nostdin", "-hide_banner", "-y", "-i", o.track });
-    var mix: []const u8 = "[0:a]anull";
-    if (o.music.len > 0) {
-        try inputs.appendSlice(arena, &.{ "-stream_loop", "-1", "-i", o.music });
-        mix = try std.fmt.allocPrint(arena, "[1:a]volume={d:.1}dB[m];[0:a][m]amix=inputs=2:duration=first:normalize=0", .{o.music_gain_db});
-    }
-    const target = try std.fmt.allocPrint(arena, "I={d:.1}:TP={d:.1}:LRA=11", .{ o.loudness, o.true_peak });
+    try inputs.appendSlice(arena, o.inputs);
+    const mix: []const u8 = if (o.graph.len > 0) o.graph else "[0:a]anull[mix]";
     var measured: ?Loudness = null;
     var filter: []const u8 = undefined;
+    const t0 = sys.now();
     if (o.plain) {
-        filter = try std.fmt.allocPrint(arena, "{s},aresample=48000[out]", .{mix});
+        filter = try std.fmt.allocPrint(arena, "{s};[mix]aresample=48000[out]", .{mix});
     } else {
         var argv: std.ArrayList([]const u8) = .empty;
         try argv.appendSlice(arena, inputs.items);
-        try argv.appendSlice(arena, &.{ "-filter_complex", try std.fmt.allocPrint(arena, "{s},loudnorm={s}:print_format=json[out]", .{ mix, target }), "-map", "[out]", "-f", "null", "-" });
+        try argv.appendSlice(arena, &.{ "-nostats", "-filter_complex", try std.fmt.allocPrint(arena, "{s};[mix]ebur128=peak=true:framelog=verbose[out]", .{mix}), "-map", "[out]", "-f", "null", "-" });
         const r = sys.run(arena, io, argv.items, .{ .timeout_s = 3600 });
         if (!r.ok) {
             sys.warn("声音", "响度测量失败：{s}", .{r.describe(arena)});
             return error.LoudnormFailed;
         }
-        measured = parseLoudnorm(arena, r.stderr) orelse return error.LoudnormFailed;
+        measured = parseEbur128(r.stderr) orelse return error.LoudnormFailed;
         const m = measured.?;
-        if (std.math.isInf(m.input_i) or m.input_i < -70) {
-            // 几乎全是静音：不做响度处理。
-            filter = try std.fmt.allocPrint(arena, "{s},aresample=48000[out]", .{mix});
+        if (std.math.isInf(m.input_i) or std.math.isNan(m.input_i) or m.input_i < -45) {
+            // 几乎只有底噪：不做响度处理（否则会把底噪放大到目标响度）。
+            sys.warn("声音", "整条声音几乎无声（{d:.1} LUFS），不做响度处理", .{m.input_i});
+            filter = try std.fmt.allocPrint(arena, "{s};[mix]aresample=48000[out]", .{mix});
         } else {
-            filter = try std.fmt.allocPrint(arena, "{s},loudnorm={s}:measured_I={d:.2}:measured_TP={d:.2}:measured_LRA={d:.2}:measured_thresh={d:.2}:offset={d:.2}:linear=true,aresample=48000[out]", .{ mix, target, m.input_i, m.input_tp, m.input_lra, m.input_thresh, m.target_offset });
+            const gain = o.loudness - m.input_i;
+            if (m.input_tp + gain <= o.true_peak) {
+                filter = try std.fmt.allocPrint(arena, "{s};[mix]volume={d:.2}dB,aresample=48000[out]", .{ mix, gain });
+            } else {
+                // 限幅器按采样峰值限，留 0.5 dB 给采样点之间的峰值。
+                const limit = std.math.clamp(std.math.pow(f64, 10, (o.true_peak - 0.5) / 20), 0.0625, 1);
+                filter = try std.fmt.allocPrint(arena, "{s};[mix]volume={d:.2}dB,alimiter=limit={d:.4}:level=false:latency=true:attack=5:release=50,aresample=48000[out]", .{ mix, gain, limit });
+            }
         }
     }
+    const t1 = sys.now();
     const tmp = try std.fmt.allocPrint(arena, "{s}.part.m4a", .{o.out});
     var argv: std.ArrayList([]const u8) = .empty;
     try argv.appendSlice(arena, inputs.items);
@@ -147,6 +158,7 @@ pub fn finishAudio(arena: Allocator, io: Io, ffmpeg: []const u8, o: AudioOptions
         return error.AudioEncodeFailed;
     }
     try sys.rename(io, tmp, o.out);
+    if (measured) |m| sys.log("声音", "响度 {d:.1} LUFS、真峰值 {d:.1} dBTP，增益 {d:.1} dB；测量 {d:.1} 秒，混音与编码 {d:.1} 秒", .{ m.input_i, m.input_tp, o.loudness - m.input_i, t1 - t0, sys.now() - t1 });
     return measured;
 }
 
@@ -257,6 +269,30 @@ test "整条声音：补静音、按时间线放、长度对齐" {
     try std.testing.expectEqual(@as(i16, 0), std.mem.readInt(i16, data[(6000 - 1) * 2 ..][0..2], .little));
     try std.testing.expectEqual(@as(i16, 1), std.mem.readInt(i16, data[6000 * 2 ..][0..2], .little));
     try std.testing.expectEqual(@as(i16, 0), std.mem.readInt(i16, data[18000 * 2 ..][0..2], .little));
+}
+
+test "ebur128 的总结" {
+    const log =
+        \\[Parsed_ebur128_0 @ 0x1] Summary:
+        \\
+        \\  Integrated loudness:
+        \\    I:         -16.2 LUFS
+        \\    Threshold: -26.5 LUFS
+        \\
+        \\  Loudness range:
+        \\    LRA:         4.1 LU
+        \\    Threshold: -36.4 LUFS
+        \\    LRA low:   -19.4 LUFS
+        \\    LRA high:  -15.3 LUFS
+        \\
+        \\  True peak:
+        \\    Peak:       -4.0 dBFS
+    ;
+    const m = parseEbur128(log).?;
+    try std.testing.expectEqual(@as(f64, -16.2), m.input_i);
+    try std.testing.expectEqual(@as(f64, -26.5), m.input_thresh);
+    try std.testing.expectEqual(@as(f64, 4.1), m.input_lra);
+    try std.testing.expectEqual(@as(f64, -4.0), m.input_tp);
 }
 
 test "元数据转义与章节清单" {

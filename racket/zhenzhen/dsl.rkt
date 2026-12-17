@@ -5,7 +5,7 @@
 ;; 检查；这里不重复声明任何字段（V1）。拼出来的是 jsexpr：键为符号的 hasheq、列表、字符串、数字。
 ;;
 ;; 约定：
-;; - 画面的关键字参数里，#:id #:steps #:motion #:min-seconds #:priority #:item #:reserve 是画面
+;; - 画面的关键字参数里，#:id #:steps #:motion #:transition #:min-seconds #:priority #:item #:reserve 是画面
 ;;   选项，#:data 给一张现成的数据表，其余关键字都是 data 字段（#:foo-bar → "foo_bar"）；
 ;; - 关键字参数给 #f 等于不写这个字段；
 ;; - 值里的符号变字符串（'img-1 → "img-1"），素材值变它的编号，并自动收进分镜的 assets。
@@ -21,7 +21,7 @@
          asset image map-asset chart-asset result->asset asset? asset-id asset-json
          ->jsexpr
          ;; 各模板的快捷写法（与模板同名；与 Racket 或本库冲突的加 -card）
-         opening front-page teasers anchor story map-card figures quote-card chart
+         opening front-page teasers anchor segment story map-card figures quote-card chart
          timeline voices brief-list commentary chapter-card sources-card outro)
 
 ;; ───────────────────────────── 转成 JSON ─────────────────────────────
@@ -154,7 +154,7 @@
 (define (scene-assets s) (scn-assets s))
 
 (define option-keys
-  (hasheq '#:id 'id '#:steps 'steps '#:motion 'motion '#:min-seconds 'min_seconds
+  (hasheq '#:id 'id '#:steps 'steps '#:motion 'motion '#:transition 'transition '#:min-seconds 'min_seconds
           '#:priority 'priority '#:item 'item '#:reserve 'reserve))
 
 (define (build-scene who template kws vals items)
@@ -222,7 +222,7 @@
   (begin (define id (template-scene 'name 'id)) ...))
 
 (define-shortcuts
-  [opening opening] [front-page front-page] [teasers teasers] [anchor anchor] [story story]
+  [opening opening] [front-page front-page] [teasers teasers] [anchor anchor] [segment segment] [story story]
   [map-card map] [figures figures] [quote-card quote] [chart chart] [timeline timeline]
   [voices voices] [brief-list brief-list] [commentary commentary] [chapter-card chapter]
   [sources-card sources] [outro outro])
@@ -331,7 +331,7 @@
                 #:voices (hash "anchor" "zf_001")
       (chapter "片头")
       (opening #:program "晨间简报" (say "本节目由人工智能生成。"))
-      (story #:id 'lead #:motion 'pan-left #:title "标题" #:place #f #:image img
+      (story #:id 'lead #:motion 'pan-left #:transition 'dissolve #:title "标题" #:place #f #:image img
         (say "一。")
         (step)
         (say "二。" #:refs 'A05)
@@ -366,6 +366,7 @@
     (check-equal? (hash-ref s 'data) (hasheq 'title "标题" 'image "img-1"))
     (check-equal? (hash-ref s 'steps) 2)
     (check-equal? (hash-ref s 'motion) "pan-left")
+    (check-equal? (hash-ref s 'transition) "dissolve")
     (check-equal? (hash-ref s 'lines)
                   (list (hasheq 'voice "anchor" 'text "一。")
                         (hasheq 'voice "anchor" 'text "二。" 'step 2 'refs '("A05"))

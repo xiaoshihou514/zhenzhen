@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- 找图的测试页（手写，内容虚构）：og:image、JSON-LD、正文大图与 srcset、figure 说明、推荐位、头像、模板。 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dam builders race the winter</title>
+<meta property="og:site_name" content="Example News">
+<meta property="og:image" content="https://news.example.com/wp-content/uploads/2026/12/rogun-1024x512.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="512">
+<meta name="twitter:image" content="https://news.example.com/wp-content/uploads/2026/12/rogun-1024x512.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Dam builders race the winter",
+ "image":{"@id":"https://news.example.com/wp-content/uploads/2026/12/rogun.jpg"},
+ "associatedMedia":[{"@type":"ImageObject","contentUrl":"https://news.example.com/wp-content/uploads/2026/12/pipeline.jpg","width":1600,"height":1067,"caption":"Pipeline near Bukhara"}],
+ "author":{"@type":"Person","name":"A. Writer","image":"https://news.example.com/wp-content/uploads/2026/12/writer.jpg"},
+ "publisher":{"@type":"Organization","name":"Example News","logo":{"@type":"ImageObject","url":"https://news.example.com/brand/mark.png","width":600,"height":60}}}
+</script>
+<script>window.tpl = '<img src="https://news.example.com/2026/12/17/fake.jpg">';</script>
+</head>
+<body>
+<header><img src="https://news.example.com/static/menu.svg" alt="Menu"></header>
+<article>
+<h1>Dam builders race the winter</h1>
+<figure class="entry-thumbnail">
+  <img width="2048" height="1024" src="https://news.example.com/wp-content/uploads/2026/12/rogun-1024x512.jpg" alt=""
+       srcset="https://news.example.com/wp-content/uploads/2026/12/rogun.jpg 2048w, https://news.example.com/wp-content/uploads/2026/12/rogun-300x150.jpg 300w, https://news.example.com/wp-content/uploads/2026/12/rogun-1024x512.jpg 1024w">
+  <figcaption><span class="caption-text">罗贡水电站的大坝工地（资料照片）</span></figcaption>
+</figure>
+<p>The first paragraph of the story says something about water and power across the region.</p>
+<figure>
+  <picture>
+    <source type="image/avif" srcset="https://img.example.net/photos/9f8e7d6c5b4a39281706.avif">
+    <source srcset="https://img.example.net/photos/9f8e7d6c5b4a39281706?w=480&amp;h=270 480w">
+    <img src="https://img.example.net/photos/9f8e7d6c5b4a39281706?w=640&amp;h=360" alt="Transmission towers">
+  </picture>
+  <figcaption>Transmission towers in the Fergana Valley. <em>(Photo: Example Agency)</em></figcaption>
+</figure>
+<a href="./photo/rogun-site.html"><figure><img alt="写真・図版" srcset="//photos.example.org/img/rogun-site_L.jpg"><figcaption>Spillway of the Nurek dam</figcaption></figure></a>
+<p><img src="https://news.example.com/uploads/2026/12/16/pipeline-site.jpg" alt="Workers at the pipeline site" width="900" height="600"></p>
+<p>Another paragraph. <img src="https://news.example.com/uploads/old/sidebar-photo.jpg"></p>
+<div class="byline"><img src="https://news.example.com/uploads/2026/12/17/author-photo.jpg" width="64" height="64" alt="A. Writer"></div>
+</article>
+<aside class="related">
+  <a href="https://news.example.com/2026/12/17/other-story.html"><img src="https://news.example.com/uploads/2026/12/17/other-thumb.jpg" alt="Another story"></a>
+  <figure><a href="/2026/12/16/more.html"><img src="{{thumbnail IMAGE}}" alt="{{TITLE}}"></a></figure>
+</aside>
+</body>
+</html>

@@ -63,6 +63,9 @@ pub const Steps = union(enum) {
     per_pin: []const u8,
     /// 图表逐组出现：步数 1 到数据点数。
     per_point: []const u8,
+    /// 分页：每步一页。每页宜放 `per_page` 项、最多 `max_per_page` 项，
+    /// 所以步数在 ceil(项数÷max_per_page) 到 ceil(项数÷per_page) 之间。
+    pages: struct { field: []const u8, per_page: u8, max_per_page: u8 },
 };
 
 pub const Use = enum {
@@ -97,6 +100,21 @@ pub const Motion = enum {
     }
 };
 
+/// 模板的启用条件。
+pub const Gate = enum {
+    /// 总是可用。
+    always,
+    /// 地图：要有视野经人与标准地图逐项比对确认（配置 maps.approved，散列与现在的数据一致；M5、P1）。
+    /// 分镜里每个地图画面所用的视野都要确认过，见 storyboard 的校验。
+    map_review,
+};
+
+/// 按配置与数据算出的启用情况（模板目录、工具说明用）。
+pub const Availability = struct {
+    /// 至少有一个地图视野经人确认、数据未变。
+    maps: bool = false,
+};
+
 pub const Template = struct {
     name: []const u8,
     title: []const u8,
@@ -106,10 +124,29 @@ pub const Template = struct {
     steps: Steps,
     min_seconds: f64,
     motion: Motion = .none,
-    /// 停用的模板不能出现在分镜里（例如地图在人工比对前停用，M5）。
+    /// 本来就没有配音的模板（例如段落转场 segment）：不写 lines 时不必写 min_seconds，用模板的最短秒数。
+    silent: bool = false,
+    /// 写死停用的模板不能出现在分镜里。
     enabled: bool = true,
+    /// 有条件启用（例如地图要等人确认，M5）。
+    gate: Gate = .always,
+    /// 停用（或条件不满足）时的说明。
     disabled_reason: []const u8 = "",
 };
+
+/// 地图视野怎么确认（校验报错里附上）。
+pub const map_howto = "确认办法：运行 zz map-review（{\"out\": 目录}）出每个视野的比对图与比对清单，由人对照自然资源部标准地图服务上同范围的标准地图逐项比对，" ++
+    "全部通过后把该视野的散列写进配置 maps.approved（例如 {\"maps\": {\"approved\": {\"zhongya\": \"map-review 给出的 sha256\"}}}）；视野数据一变就要重新比对。" ++
+    "在此之前请用 anchor、figures 等文字卡说明地理内容";
+
+/// 模板现在能不能用。
+pub fn available(t: *const Template, av: Availability) bool {
+    if (!t.enabled) return false;
+    return switch (t.gate) {
+        .always => true,
+        .map_review => av.maps,
+    };
+}
 
 const source_field: Field = .{ .name = "evidence", .kind = .text, .desc = "原文片段（出处检查用，不上画面）", .required = false, .max = 400 };
 
@@ -117,7 +154,7 @@ pub const templates = [_]Template{
     .{
         .name = "opening",
         .title = "片头",
-        .desc = "报头图标、节目名、日期与人工智能生成提示（提示文字由程序加，不用写）。配音里必须有一句说明本节目由人工智能生成。",
+        .desc = "动画片头：图标、品牌、节目名、副题、日期与人工智能生成提示依次入场，约 3 秒做完（提示文字由程序加，不用写）。配音里必须有一句说明本节目由人工智能生成。",
         .use = .both,
         .fields = &.{
             .{ .name = "program", .kind = .text, .desc = "节目名，例如“晨间简报”", .max = 12 },
@@ -156,7 +193,7 @@ pub const templates = [_]Template{
     .{
         .name = "anchor",
         .title = "主持串词",
-        .desc = "段落标题与串词，背景是报头图标。",
+        .desc = "段落标题（小标签）与串词要点（大字，不小于 64 磅），图标缩小放在左侧。没有 text 时画成段落转场（同 segment）；简报的段落开头请直接用 segment。一张主持卡的配音超过 15 秒时，程序自动按句分步“跟读”（每步显示当前这句）。",
         .use = .both,
         .fields = &.{
             .{ .name = "section", .kind = .text, .desc = "段落标题，例如“要闻”", .max = 10 },
@@ -166,9 +203,22 @@ pub const templates = [_]Template{
         .min_seconds = 3,
     },
     .{
+        .name = "segment",
+        .title = "段落转场",
+        .desc = "段落开头的 2～3 秒转场（简报）：品牌红擦过，段落名大字，可以列出本段的几条标题。本身没有配音：不写 lines，也不必写 min_seconds（默认 2.5 秒）。",
+        .use = .briefing,
+        .fields = &.{
+            .{ .name = "name", .kind = .text, .desc = "段落名，例如“要闻”", .max = 8 },
+            .{ .name = "headlines", .kind = .text_list, .min_items = 0, .max_items = 4, .max = 20, .required = false, .desc = "本段的几条标题" },
+        },
+        .steps = .{ .fixed = 1 },
+        .min_seconds = 2.5,
+        .silent = true,
+    },
+    .{
         .name = "story",
         .title = "新闻配图",
-        .desc = "整幅配图、下方字幕条（屏幕标题、地点）、图片署名（署名由程序从素材填）。多步时依次换图（image 之后接 images）。",
+        .desc = "整幅配图；下三分之一字幕条（角标、地点、屏幕标题）在画面开始 0.3 秒后滑入、6 秒后收成只写地点的小标签；图片署名由程序从素材填。竖幅图（高大于宽）改用左图右文。多步时依次换图（image 之后接 images）。",
         .use = .both,
         .fields = &.{
             .{ .name = "title", .kind = .text, .desc = "屏幕标题", .max = 14 },
@@ -194,13 +244,13 @@ pub const templates = [_]Template{
         },
         .steps = .{ .per_pin = "map" },
         .min_seconds = 4,
-        .enabled = false,
-        .disabled_reason = "地图须与标准地图逐项比对、由人确认后才能启用（M5）；没有配图时请用 anchor、figures 等文字卡",
+        .gate = .map_review,
+        .disabled_reason = "地图视野须与标准地图逐项比对、由人确认后才能用（M5）：确认过的视野写在配置 maps.approved 里，现在还没有；没有配图时请用 anchor、figures 等文字卡",
     },
     .{
         .name = "figures",
         .title = "数字卡",
-        .desc = "1 到 3 个关键数字与说明，逐个出现。数字必须来自原文（evidence 给出原文片段）。",
+        .desc = "1 到 3 个关键数字与说明，逐个出现（已出现的卡片居中排）。数字必须来自原文（evidence 给出原文片段）；value 由程序拆成数字与单位排版（数字大字、单位小一号），不要放日期或纯文字。",
         .use = .both,
         .fields = &.{
             .{ .name = "title", .kind = .text, .desc = "标题", .required = false, .max = 14 },
@@ -306,7 +356,7 @@ pub const templates = [_]Template{
     .{
         .name = "chapter",
         .title = "章节",
-        .desc = "第几部分、标题与进度。",
+        .desc = "章节卡：品牌红擦过，第几部分、标题与问题依次出现，进度条推进。",
         .use = .deep,
         .fields = &.{
             .{ .name = "number", .kind = .integer, .min = 1, .max = 9, .desc = "第几部分" },
@@ -320,21 +370,22 @@ pub const templates = [_]Template{
     .{
         .name = "sources",
         .title = "参考来源",
-        .desc = "参考来源（媒体与标题），一页最多 14 条，多了就分成几个画面。",
+        .desc = "参考来源：媒体名一栏、标题一栏（按宽度截断），外文标题可以附中文说明。本报（媒体名与品牌名相同）的稿件自动合并成一行。条目多时分页：每步一页，每页约 7 条、最多 14 条。",
         .use = .deep,
         .fields = &.{
-            .{ .name = "entries", .kind = .list, .min_items = 1, .max_items = 14, .desc = "来源", .fields = &.{
+            .{ .name = "entries", .kind = .list, .min_items = 1, .max_items = 28, .desc = "来源", .fields = &.{
                 .{ .name = "media", .kind = .text, .desc = "媒体", .max = 16 },
-                .{ .name = "title", .kind = .text, .desc = "标题", .max = 40 },
+                .{ .name = "title", .kind = .text, .desc = "标题（照原文）", .max = 40 },
+                .{ .name = "note", .kind = .text, .desc = "外文标题的中文说明", .required = false, .max = 30 },
             } },
         },
-        .steps = .{ .fixed = 1 },
+        .steps = .{ .pages = .{ .field = "entries", .per_page = 7, .max_per_page = 14 } },
         .min_seconds = 4,
     },
     .{
         .name = "outro",
         .title = "片尾",
-        .desc = "结束语、说明要点与人工智能生成提示（提示文字由程序加）。配音里必须有一句说明本节目由人工智能生成。",
+        .desc = "动画片尾：图标、品牌、结束语，右边逐条列出说明要点（notes 之后接程序给的配音、音乐、图片、核查说明），最后是人工智能生成提示（提示文字由程序加）。配音里必须有一句说明本节目由人工智能生成。",
         .use = .both,
         .fields = &.{
             .{ .name = "text", .kind = .text, .desc = "结束语", .max = 40 },
@@ -540,6 +591,7 @@ pub fn checkSteps(t: *const Template, steps: u32, counts: DataCheck, at: []const
             const n: u32 = @intCast(counts.item_counts.get(name) orelse 1);
             break :blk .{ 1, @max(1, n) };
         },
+        .pages => |pg| pageRange(pg.per_page, pg.max_per_page, @intCast(counts.item_counts.get(pg.field) orelse 1)),
     };
     if (steps < lo or steps > hi) {
         if (lo == hi) {
@@ -548,6 +600,13 @@ pub fn checkSteps(t: *const Template, steps: u32, counts: DataCheck, at: []const
             problems.add("{s}.steps：模板 {s} 应为 {d} 到 {d} 步，实际 {d} 步", .{ at, t.name, lo, hi, steps });
         }
     }
+}
+
+/// 分页模板的步数范围：至少 ceil(n÷max_per_page) 页，至多 ceil(n÷per_page) 页。
+fn pageRange(per_page: u32, max_per_page: u32, n: u32) struct { u32, u32 } {
+    const hi = @max(1, (n + per_page - 1) / per_page);
+    const lo = @max(1, (n + max_per_page - 1) / max_per_page);
+    return .{ @min(lo, hi), hi };
 }
 
 // ───────────────────────────── 文档 ─────────────────────────────
@@ -588,11 +647,12 @@ fn stepsDoc(w: *std.Io.Writer, s: Steps) !void {
         .per_item => |f| try w.print("逐项：1 到 `{s}` 的项数", .{f}),
         .per_pin => try w.print("逐个标注：1 到标注数", .{}),
         .per_point => try w.print("逐组：1 到数据点数", .{}),
+        .pages => |pg| try w.print("分页：每步一页，`{s}` 每页约 {d} 项、最多 {d} 项（步数在 ceil(项数÷{d}) 到 ceil(项数÷{d}) 之间）", .{ pg.field, pg.per_page, pg.max_per_page, pg.max_per_page, pg.per_page }),
     }
 }
 
-/// 给提示词用的模板说明（Markdown）。
-pub fn markdown(w: *std.Io.Writer, include_disabled: bool) !void {
+/// 给提示词用的模板说明（Markdown）。`av` 决定有条件启用的模板（地图）算不算启用。
+pub fn markdown(w: *std.Io.Writer, include_disabled: bool, av: Availability) !void {
     try w.writeAll("## 画面模板\n\n");
     try w.writeAll("每个画面写 `template`、`data`、`steps`；`lines[].step` 指第几句时切到第几步（从 1 开始，不减）。\n");
     try w.writeAll("运镜 `motion` 可选：");
@@ -600,11 +660,14 @@ pub fn markdown(w: *std.Io.Writer, include_disabled: bool) !void {
         if (i > 0) try w.writeAll("、");
         try w.print("`{s}`（{s}）", .{ m.name, @as(Motion, @enumFromInt(m.value)).label() });
     }
-    try w.writeAll("。\n\n");
-    for (templates) |t| {
-        if (!t.enabled and !include_disabled) continue;
+    try w.writeAll("；不写时照片画面在推、横移、拉之间自动轮换，文字卡缓慢漂移。\n");
+    try w.writeAll("转场 `transition` 可选（进入这个画面时）：`cut`（硬切）、`dissolve`（叠化）、`wipe`（品牌红条擦过）、`push`（推移）；不写时按前后模板自动选：照片接照片硬切，文字卡之间推移，进入章节卡、段落转场擦过。转场不改变时长。\n\n");
+    for (&templates) |*t| {
+        const on = available(t, av);
+        if (!on and !include_disabled) continue;
         try w.print("### `{s}` {s}（{s}）\n\n{s}\n\n", .{ t.name, t.title, t.use.label(), t.desc });
-        if (!t.enabled) try w.print("**停用**：{s}\n\n", .{t.disabled_reason});
+        if (!on) try w.print("**停用**：{s}\n\n", .{t.disabled_reason});
+        if (on and t.gate == .map_review) try w.writeAll("只能用经人确认过的视野（配置 maps.approved）；别的视野校验时会报错。\n\n");
         try w.writeAll("步数：");
         try stepsDoc(w, t.steps);
         try w.print("；最短 {d} 秒；默认运镜 `{s}`。\n\n字段：\n\n", .{ t.min_seconds, @tagName(t.motion) });
@@ -692,10 +755,11 @@ fn writeObjectSchema(s: *json.Stringify, fields: []const Field) json.Stringify.E
 }
 
 /// 每个模板 `data` 的 JSON 参数模式，以及整个目录的机器可读描述。
-pub fn writeCatalogJson(s: *json.Stringify, include_disabled: bool) !void {
+pub fn writeCatalogJson(s: *json.Stringify, include_disabled: bool, av: Availability) !void {
     try s.beginArray();
-    for (templates) |t| {
-        if (!t.enabled and !include_disabled) continue;
+    for (&templates) |*t| {
+        const on = available(t, av);
+        if (!on and !include_disabled) continue;
         try s.beginObject();
         try s.objectField("name");
         try s.write(t.name);
@@ -706,9 +770,15 @@ pub fn writeCatalogJson(s: *json.Stringify, include_disabled: bool) !void {
         try s.objectField("use");
         try s.write(t.use.label());
         try s.objectField("enabled");
-        try s.write(t.enabled);
+        try s.write(on);
+        if (!on) {
+            try s.objectField("disabled_reason");
+            try s.write(t.disabled_reason);
+        }
         try s.objectField("min_seconds");
         try s.write(t.min_seconds);
+        try s.objectField("silent");
+        try s.write(t.silent);
         try s.objectField("motion");
         try s.write(@tagName(t.motion));
         try s.objectField("steps");
@@ -738,6 +808,14 @@ pub fn writeCatalogJson(s: *json.Stringify, include_disabled: bool) !void {
                 try s.objectField("per_point");
                 try s.write(f);
             },
+            .pages => |pg| {
+                try s.objectField("pages");
+                try s.write(pg.field);
+                try s.objectField("per_page");
+                try s.write(pg.per_page);
+                try s.objectField("max_per_page");
+                try s.write(pg.max_per_page);
+            },
         }
         try s.endObject();
         try s.objectField("data_schema");
@@ -753,6 +831,7 @@ pub fn maxSteps(t: *const Template, counts: DataCheck) u32 {
         .fixed => |n| n,
         .range => |r| r.max,
         .per_item, .per_pin, .per_point => |name| @intCast(@max(1, counts.item_counts.get(name) orelse 1)),
+        .pages => |pg| pageRange(pg.per_page, pg.max_per_page, @intCast(counts.item_counts.get(pg.field) orelse 1))[1],
     };
 }
 
@@ -773,12 +852,22 @@ test "模板目录自洽" {
                 const f = fieldByName(t.fields, name) orelse return error.TestUnexpectedResult;
                 try std.testing.expect(f.kind == .asset);
             },
+            .pages => |pg| {
+                const f = fieldByName(t.fields, pg.field) orelse return error.TestUnexpectedResult;
+                try std.testing.expect(f.kind == .list or f.kind == .text_list);
+                try std.testing.expect(pg.per_page > 0 and pg.per_page <= pg.max_per_page);
+            },
             else => {},
         }
         try std.testing.expect(t.min_seconds > 0);
     }
+    try std.testing.expect(find("segment").?.silent);
+    try std.testing.expect(!find("anchor").?.silent);
     try std.testing.expect(find("story") != null);
-    try std.testing.expect(!find("map").?.enabled);
+    // 地图：没有确认过的视野时停用，有了才启用；别的模板不受影响。
+    try std.testing.expect(!available(find("map").?, .{}));
+    try std.testing.expect(available(find("map").?, .{ .maps = true }));
+    try std.testing.expect(available(find("story").?, .{}));
     try std.testing.expectEqual(@as(u32, 2), shownItems(1, 2, 3));
     try std.testing.expectEqual(@as(u32, 3), shownItems(2, 2, 3));
     try std.testing.expectEqual(@as(u32, 1), shownItems(1, 3, 3));
@@ -791,6 +880,89 @@ const NoAssets = struct {
         return null;
     }
 };
+
+test "模板目录：地图按确认情况显示为停用或启用" {
+    var aw: std.Io.Writer.Allocating = .init(std.testing.allocator);
+    defer aw.deinit();
+    try markdown(&aw.writer, false, .{});
+    try std.testing.expect(std.mem.indexOf(u8, aw.written(), "`map`") == null);
+    aw.clearRetainingCapacity();
+    try markdown(&aw.writer, true, .{});
+    try std.testing.expect(std.mem.indexOf(u8, aw.written(), "**停用**：地图视野") != null);
+    aw.clearRetainingCapacity();
+    try markdown(&aw.writer, false, .{ .maps = true });
+    try std.testing.expect(std.mem.indexOf(u8, aw.written(), "`map`") != null);
+    try std.testing.expect(std.mem.indexOf(u8, aw.written(), "**停用**") == null);
+
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    var jw: std.Io.Writer.Allocating = .init(arena);
+    var s: json.Stringify = .{ .writer = &jw.writer };
+    try writeCatalogJson(&s, true, .{});
+    const v = try common.parse(arena, jw.written());
+    var seen = false;
+    for (v.array.items) |t| {
+        if (!std.mem.eql(u8, common.str(t.object, "name").?, "map")) continue;
+        seen = true;
+        try std.testing.expect(!common.boolean(t.object, "enabled").?);
+        try std.testing.expect(common.str(t.object, "disabled_reason") != null);
+    }
+    try std.testing.expect(seen);
+}
+
+test "分页模板的步数" {
+    try std.testing.expectEqual(@as(u32, 1), pageRange(7, 14, 3)[0]);
+    try std.testing.expectEqual(@as(u32, 1), pageRange(7, 14, 3)[1]);
+    try std.testing.expectEqual(@as(u32, 1), pageRange(7, 14, 14)[0]);
+    try std.testing.expectEqual(@as(u32, 2), pageRange(7, 14, 14)[1]);
+    try std.testing.expectEqual(@as(u32, 2), pageRange(7, 14, 15)[0]);
+    try std.testing.expectEqual(@as(u32, 3), pageRange(7, 14, 15)[1]);
+    try std.testing.expectEqual(@as(u32, 1), pageRange(7, 14, 0)[0]);
+
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    const dummy: u8 = 0;
+    const assets: AssetLookup = .{ .ctx = &dummy, .lookup = NoAssets.lookup };
+    var entries: std.ArrayList(u8) = .empty;
+    try entries.appendSlice(arena, "{\"entries\":[");
+    for (0..20) |i| {
+        if (i > 0) try entries.appendSlice(arena, ",");
+        try entries.appendSlice(arena, "{\"media\":\"维基百科\",\"title\":\"Rogun Dam\",\"note\":\"罗贡水电站\"}");
+    }
+    try entries.appendSlice(arena, "]}");
+    const data = try common.parse(arena, entries.items);
+    var problems = Problems.init(arena);
+    const c = validateData(arena, find("sources").?, data, "scenes[0].data", assets, &problems);
+    try std.testing.expect(problems.ok());
+    checkSteps(find("sources").?, 1, c, "scenes[0]", &problems);
+    try std.testing.expectEqual(@as(usize, 1), problems.slice().len);
+    var p2 = Problems.init(arena);
+    checkSteps(find("sources").?, 2, c, "scenes[0]", &p2);
+    checkSteps(find("sources").?, 3, c, "scenes[0]", &p2);
+    try std.testing.expect(p2.ok());
+    try std.testing.expectEqual(@as(u32, 3), maxSteps(find("sources").?, c));
+}
+
+test "段落转场模板" {
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    const dummy: u8 = 0;
+    const assets: AssetLookup = .{ .ctx = &dummy, .lookup = NoAssets.lookup };
+    var problems = Problems.init(arena);
+    const data = try common.parse(arena,
+        \\{"name":"要闻","headlines":["自民维新就安保文件达成一致","中东部新一轮雨雪冰冻来袭"]}
+    );
+    _ = validateData(arena, find("segment").?, data, "scenes[3].data", assets, &problems);
+    try std.testing.expect(problems.ok());
+    const bad = try common.parse(arena,
+        \\{"name":"要闻","headlines":["一","二","三","四","五"]}
+    );
+    _ = validateData(arena, find("segment").?, bad, "scenes[3].data", assets, &problems);
+    try std.testing.expectEqual(@as(usize, 1), problems.slice().len);
+}
 
 test "按目录校验数据" {
     var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);

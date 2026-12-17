@@ -67,12 +67,29 @@ pub const Pair = struct { role: []const u8, voice: []const u8, chars_per_second:
 
 pub const Entry = struct { text: []const u8, speech: []const u8, check: bool = false };
 
+/// 停顿（H4）。除 lead、transition_lead 外都是两句之间的总长（上一句说完到下一句开口）；换画面时，
+/// 画面的切换点落在停顿里、离下一句开口 lead（或 transition_lead、video.intro_lead）秒。分镜里每句的
+/// pause 优先，不加抖动。
 pub const Pauses = struct {
-    sentence: f64 = 0.25,
-    item: f64 = 0.8,
-    part: f64 = 1.2,
-    /// 画面开头留白，避免一切换就开口。
+    /// 同一画面里句与句之间：短句、逗号或没有标点结尾时靠近下限，长句、句号问号结尾时靠近上限。
+    sentence_min: f64 = 0.35,
+    sentence_max: f64 = 0.5,
+    /// 同一条稿件的两个画面之间。
+    scene: f64 = 0.8,
+    /// 条目之间（不同稿件的画面之间）。
+    item: f64 = 1.0,
+    /// 章节（部分）之间，配转场音效。
+    part: f64 = 1.75,
+    /// 引语（voice 为 quote 的句子）前后各多停的秒数。
+    quote: f64 = 0.2,
+    /// 每处停顿的固定抖动（±秒），按句子文字的散列算，同样的稿子每次一样。
+    jitter: f64 = 0.05,
+    /// 画面开头到第一句开口的留白，避免一切换就开口。
     lead: f64 = 0.15,
+    /// 转场画面（chapter、segment、没有文字的 anchor）开头的留白：转场音效先响一会儿。
+    transition_lead: f64 = 0.7,
+    /// 片尾最后一句之后的留白，给片尾曲收尾。
+    tail: f64 = 2.0,
 };
 
 pub const Video = struct {
@@ -91,9 +108,89 @@ pub const Video = struct {
     zoom: f64 = 1.08,
     /// 底图层比画面大多少，留给运镜（避免放大后发虚）。
     base_scale: f64 = 1.25,
-    /// 背景音乐（C2 留出的接口，第一版不用）：音频文件路径，空串表示没有。
-    music: []const u8 = "",
-    music_gain_db: f64 = -24,
+    /// 把字幕烧进画面（Z1）；出片请求的 subtitles 可以逐次关掉。外挂 SRT 照出。
+    subtitles: bool = true,
+    /// 场间转场（Y1）；关掉时一律硬切。
+    transitions: bool = true,
+    /// 文字层按元素入场（Y2）；关掉时按步整页淡入（第一版的做法）。
+    animate: bool = true,
+    /// 主持卡估计超过这么多秒时改成“跟读”：每句一步，显示这句的要点（B4）。
+    follow_after: f64 = 15,
+    /// 片头画面第一句之前的留白（秒），给片头动画与片头曲（Z2）。
+    intro_lead: f64 = 3.5,
+};
+
+/// 人声处理（H3）的一套参数。按角色各一套，由人试听后定下。
+pub const VoiceFx = struct {
+    /// 高通（Hz）：去掉低频的嗡声与喷麦。
+    highpass: f64 = 70,
+    /// 去齿音的强度（ffmpeg deesser 的 i，0～1，0 为不处理）。
+    deess: f64 = 0.4,
+    /// 轻压缩：阈值（dBFS）、比率、起压与释放（毫秒）。
+    threshold_db: f64 = -24,
+    ratio: f64 = 2,
+    attack_ms: f64 = 10,
+    release_ms: f64 = 120,
+    /// 少量提亮：在 presence_hz 附近（一个八度宽）加 presence_db。
+    presence_hz: f64 = 4000,
+    presence_db: f64 = 2,
+};
+
+pub const VoiceFxSet = struct {
+    anchor: VoiceFx = .{ .highpass = 80, .deess = 0.45, .presence_hz = 4500, .presence_db = 2 },
+    narrator: VoiceFx = .{ .highpass = 70, .deess = 0.35, .presence_hz = 3500, .presence_db = 2 },
+    quote: VoiceFx = .{ .highpass = 90, .deess = 0.35, .presence_hz = 3500, .presence_db = 1.5, .ratio = 2.5 },
+};
+
+pub const ExtraFx = struct { role: []const u8, fx: VoiceFx = .{} };
+
+pub const BedMode = enum { auto, on, off };
+
+/// 声音（H1～H5）：音乐库、混音、人声处理与底噪。
+pub const Audio = struct {
+    /// 音乐库目录（不进仓库），里面的 music.json 列出各曲的用途、标题、作者、许可、来源与响度。
+    /// 空串表示不用音乐。
+    music_dir: []const u8 = "$ZZ_HOME/music",
+    /// 铺底：auto 时分镜里有 chapter 画面（深度报告）才用；on、off 强制开关。
+    bed: BedMode = .auto,
+    /// 各用途单独出现时的响度（LUFS）；铺底是压在人声下时的响度（短时）。
+    theme_lufs: f64 = -18,
+    sting_lufs: f64 = -20,
+    outro_lufs: f64 = -18,
+    bed_lufs: f64 = -30,
+    /// 侧链闪避：人声出现时片头曲、转场音效、片尾曲压低 duck_db，铺底压低 bed_duck_db。
+    duck_db: f64 = 12,
+    bed_duck_db: f64 = 6,
+    duck_attack_ms: f64 = 50,
+    duck_release_ms: f64 = 400,
+    /// 片头曲在问候语开口之后再响多久（秒），其间淡出。
+    theme_tail: f64 = 3.0,
+    /// 转场音效比转场画面早多少秒开始（上扬的部分落在切换点上）。
+    sting_pre: f64 = 0.3,
+    /// 音乐的淡入、淡出（秒）；铺底的淡入淡出更慢。
+    fade: f64 = 0.5,
+    bed_fade: f64 = 2.0,
+    /// 室内底噪（H5）的电平（dBFS，均方根），整条声音下面都铺；null 表示不铺。
+    noise_dbfs: ?f64 = -62,
+    /// 底噪的颜色：pink（粉红）或 brown（褐色）。
+    noise_color: []const u8 = "pink",
+    /// 人声处理（H3）：草稿不做。
+    voice_fx: bool = true,
+    /// 人声处理后每句的峰值上限（dBFS）。每句先量响度再加增益到 video.loudness，所以句与句的响度一致。
+    voice_peak_db: f64 = -2,
+    voice: VoiceFxSet = .{},
+    /// anchor、narrator、quote 之外的角色（与 speech.extra_voices 对应）。
+    extra_voice: []const ExtraFx = &.{},
+    /// 处理过的人声与音乐响度的缓存（跨片子共用，不进仓库）。
+    cache_dir: []const u8 = "$ZZ_HOME/cache/audio",
+
+    pub fn fxFor(a: Audio, role: []const u8) VoiceFx {
+        if (std.mem.eql(u8, role, "anchor")) return a.voice.anchor;
+        if (std.mem.eql(u8, role, "narrator")) return a.voice.narrator;
+        if (std.mem.eql(u8, role, "quote")) return a.voice.quote;
+        for (a.extra_voice) |e| if (std.mem.eql(u8, e.role, role)) return e.fx;
+        return a.voice.anchor;
+    }
 };
 
 pub const Paths = struct {
@@ -111,9 +208,20 @@ pub const Paths = struct {
 
 pub const Check = struct {
     max_silence: f64 = 2.5,
+    /// 低于这个电平（dBFS，逐个采样）算静音。要高于底噪（H5，约 −62 dBFS 均方根，峰值约 −49 dBFS），
+    /// 否则停顿以外的断档会被底噪盖住、查不出来。
+    silence_db: f64 = -40,
     loudness_tolerance: f64 = 1.5,
     max_subtitle_chars: u32 = 18,
     min_subtitle_seconds: f64 = 1.0,
+};
+
+/// 地图启用（M5、P1）：每个视野须由人对照标准地图逐项比对（`zz map-review` 出材料），确认后写进这里。
+pub const Maps = struct {
+    /// 视野的拼音名（`data/map/views/` 里的文件名，如 `zhongya`）→ 人确认时那份视野数据的 SHA-256
+    /// （十六进制，`zz map-review` 的结果里有，也可以 `sha256sum data/map/views/<视野>.json` 自己算）。
+    /// 只有散列与现在的数据一致的视野才算启用；数据一变，确认就失效。
+    approved: json.ArrayHashMap([]const u8) = .{},
 };
 
 pub const Config = struct {
@@ -121,8 +229,10 @@ pub const Config = struct {
     lexicon: []const Entry = &.{},
     pauses: Pauses = .{},
     video: Video = .{},
+    audio: Audio = .{},
     paths: Paths = .{},
     check: Check = .{},
+    maps: Maps = .{},
     /// 节目名与片头片尾的固定文字（A3）。
     brand: []const u8 = "東亞視界",
     extra_places: []const Place = &.{},
@@ -239,10 +349,22 @@ pub fn load(arena: Allocator, io: Io, env: Env, environ: *const std.process.Envi
 
 /// 去掉了的配置项给出明白的说法（否则只会报 UnknownField）。
 fn checkRemoved(merged: json.Value, problems: *common.Problems) LoadError!void {
-    const sp = switch (merged) {
-        .object => |o| o.get("speech") orelse return,
+    const top = switch (merged) {
+        .object => |o| o,
         else => return,
     };
+    // 第二版（H1、H4）改了的声音与停顿配置。
+    if (top.get("pauses")) |pv| if (pv == .object and pv.object.get("sentence") != null) {
+        problems.add("配置项 pauses.sentence 已改为 pauses.sentence_min 与 pauses.sentence_max：同一画面里的句间停顿随句长与句末标点在两者之间变（默认 0.35～0.5 秒）", .{});
+        return error.BadConfig;
+    };
+    if (top.get("video")) |vv| if (vv == .object) for ([_][]const u8{ "music", "music_gain_db" }) |k| {
+        if (vv.object.get(k) != null) {
+            problems.add("配置项 video.{s} 已去掉：音乐改用音乐库，见 audio.music_dir（目录里的 music.json 列出各曲的用途与许可）与 audio.*_lufs", .{k});
+            return error.BadConfig;
+        }
+    };
+    const sp = top.get("speech") orelse return;
     if (sp != .object) return;
     const ssh_note = "到实验室 GPU 配音改由调用方负责：用 speech.backend = \"command\" 加 speech.command（例见 examples/speech-ssh.sh），或 external 后端";
     for ([_][]const u8{ "hosts", "min_free_mib", "max_utilization" }) |k| {
@@ -274,8 +396,32 @@ test "合并与展开" {
     var problems = common.Problems.init(arena);
     try std.testing.expectError(error.BadConfig, checkRemoved(try common.parse(arena, "{\"speech\":{\"hosts\":[\"a\"]}}"), &problems));
     try std.testing.expectError(error.BadConfig, checkRemoved(try common.parse(arena, "{\"speech\":{\"backend\":\"ssh\"}}"), &problems));
+    try std.testing.expectError(error.BadConfig, checkRemoved(try common.parse(arena, "{\"pauses\":{\"sentence\":0.3}}"), &problems));
+    try std.testing.expectError(error.BadConfig, checkRemoved(try common.parse(arena, "{\"video\":{\"music\":\"a.mp3\"}}"), &problems));
+    const d = try json.parseFromValueLeaky(Config, arena, try common.parse(arena, "{\"audio\":{\"bed\":\"on\",\"extra_voice\":[{\"role\":\"guest\",\"fx\":{\"presence_db\":3}}]}}"), .{});
+    try std.testing.expectEqual(BedMode.on, d.audio.bed);
+    try std.testing.expectEqual(@as(f64, 3), d.audio.fxFor("guest").presence_db);
+    try std.testing.expectEqual(@as(f64, 80), d.audio.fxFor("anchor").highpass);
     try checkRemoved(m, &problems);
     const env: Env = .{ .root = "/r", .home = "/h", .user_home = "/u" };
     try std.testing.expectEqualStrings("/h/tts", expand(arena, env, "$ZZ_HOME/tts"));
     try std.testing.expectEqualStrings("/u/x", expand(arena, env, "~/x"));
+}
+
+test "地图确认：视野名 → 散列，逐层合并" {
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    // 默认没有任何确认。
+    const d = try json.parseFromValueLeaky(Config, arena, try common.parse(arena, "{}"), .{});
+    try std.testing.expectEqual(@as(usize, 0), d.maps.approved.map.count());
+    // 仓库配置确认了一个，用户配置再加一个：两个都在。
+    const a = try common.parse(arena, "{\"maps\":{\"approved\":{\"zhongguo\":\"aa\"}}}");
+    const b = try common.parse(arena, "{\"maps\":{\"approved\":{\"zhongya\":\"bb\"}}}");
+    const c = try json.parseFromValueLeaky(Config, arena, try merge(arena, a, b), .{});
+    try std.testing.expectEqualStrings("aa", c.maps.approved.map.get("zhongguo").?);
+    try std.testing.expectEqualStrings("bb", c.maps.approved.map.get("zhongya").?);
+    // 写错键名照样报错。
+    const bad = try common.parse(arena, "{\"maps\":{\"approve\":{}}}");
+    try std.testing.expectError(error.UnknownField, json.parseFromValueLeaky(Config, arena, bad, .{ .ignore_unknown_fields = false }));
 }

@@ -63,7 +63,8 @@ CITIES = {
             "Jining", "Linyi", "Heze", "Dezhou", "Zibo", "Tai'an" if False else "Taian", "Bengbu", "Anqing",
             "Huangshi", "Jingzhou", "Shiyan", "Changde", "Zhuzhou", "Chenzhou", "Ulan Hot", "Tongliao",
             "Siping", "Songyuan", "Liaoyang", "Fushun", "Benxi", "Tieling", "Yingkow" if False else ("Yingkow", "营口"),
-            "Jilin", "Zhangye", "Wuwei", "Tianshui", "Yuxi", "Mengzi", "Baoshan", "Chuxiong", "Wuzhou"],
+            "Jilin", "Zhangye", "Wuwei", "Tianshui", "Yuxi", "Mengzi", "Baoshan", "Chuxiong", "Wuzhou",
+            ("Tacheng", "塔城")],
     "TWN": ["Taipei", "New Taipei", "Kaohsiung", "Taichung", "Tainan", ("Taoyuan", "桃园"), "Changhua", "Hsinchu",
             "Pingtung", "Keelung", "Chiayi", "Hualien", "Taitung", "Nantou", "Yilan", "Miaoli", "Magong",
             ("Douliou", "斗六")],
@@ -115,7 +116,43 @@ CITIES = {
     "ESP": ["Barcelona"],
     "EGY": [("Alexandria", "亚历山大")],
     "NZL": [("Auckland", "奥克兰")],
+    # 中亚五国（首都已按 Admin-0 capital 收录）。中文名一律写明；拿不准的列在 data/map/说明.md 第 6 节待人核对。
+    "KAZ": [("Almaty", "阿拉木图"), ("Shymkent", "奇姆肯特"), ("Qaraghandy", "卡拉干达"), ("Taraz", "塔拉兹"),
+            ("Pavlodar", "巴甫洛达尔"), ("Oskemen", "厄斯克门"), ("Semey", "塞米伊"), ("Qyzylorda", "克孜勒奥尔达"),
+            ("Aqtobe", "阿克托别"), ("Oostanay", "科斯塔奈"), ("Petropavlovsk", "彼得罗巴甫尔"), ("Oral", "乌拉尔斯克"),
+            ("Atyrau", "阿特劳"), ("Aqtau", "阿克套"), ("Turkistan", "突厥斯坦"), ("Taldyqorghan", "塔尔迪库尔干"),
+            ("Balqash", "巴尔喀什"), ("Baykonur", "拜科努尔"), ("Ekibastuz", "埃基巴斯图兹"), ("Zhangaozen", "扎瑙津"),
+            ("Beyneu", "别伊涅乌")],
+    "UZB": [("Samarkand", "撒马尔罕"), ("Bukhara", "布哈拉"), ("Fargona", "费尔干纳"), ("Namangan", "纳曼干"),
+            ("Andijan", "安集延"), ("Nukus", "努库斯"), ("Urgentch", "乌尔根奇"), ("Khiwa", "希瓦"), ("Qarshi", "卡尔希"),
+            ("Navoi", "纳沃伊"), ("Termiz", "铁尔梅兹"), ("Jizzax", "吉扎克"), ("Qoqon", "浩罕"), ("Angren", "安格连")],
+    "KGZ": [("Osh", "奥什"), ("Jalal Abad", "贾拉拉巴德"), ("Karakol", "卡拉科尔"), ("Naryn", "纳伦"), ("Talas", "塔拉斯"),
+            ("Toktogul", "托克托古尔"), ("Tokmak", "托克马克"), ("Cholpon Ata", "乔尔蓬阿塔")],
+    "TJK": [("Khujand", "苦盏"), ("Qurghonteppa", "博赫塔尔"), ("Kulob", "库洛布"), ("Khorugh", "霍罗格"),
+            ("Uroteppa", "伊斯塔拉夫尚")],
+    "TKM": [("Türkmenabat", "土库曼纳巴德"), ("Daşoguz", "达绍古兹"), ("Mary", "马雷"), ("Balkanabat", "巴尔坎纳巴德"),
+            ("Türkmenbaşy", "土库曼巴希")],
 }
+
+# 另加的别名：(国家, Natural Earth 英文名) → 别名。中文异译与旧名放这里，locate 也能查到。
+EXTRA_ALIASES = {
+    ("KAZ", "Shymkent"): ["希姆肯特"],
+    ("KAZ", "Oskemen"): ["乌斯季卡缅诺戈尔斯克", "Ust-Kamenogorsk"],
+    ("KAZ", "Semey"): ["塞米巴拉金斯克", "Semipalatinsk"],
+    ("KAZ", "Aqtobe"): ["阿克托比", "阿克纠宾斯克"],
+    ("KAZ", "Oostanay"): ["库斯塔奈", "Kostanay"],
+    ("KAZ", "Oral"): ["Uralsk"],
+    ("KAZ", "Zhangaozen"): ["Zhanaozen"],
+    ("UZB", "Termiz"): ["铁尔米兹"],
+    ("UZB", "Qoqon"): ["科坎德", "Kokand"],
+    ("TJK", "Khujand"): ["忽毡", "列宁纳巴德"],
+    ("TJK", "Qurghonteppa"): ["库尔干秋别", "Kurgan-Tyube", "Bokhtar"],
+    ("TKM", "Daşoguz"): ["达沙古兹", "Dashoguz"],
+    ("TKM", "Türkmenbaşy"): ["Turkmenbashi", "克拉斯诺沃茨克"],
+    ("TKM", "Türkmenabat"): ["Turkmenabat", "查尔朱"],
+}
+# Natural Earth 给的别名里会误导 locate 的（例如“馬利”是马里的台湾译名），去掉。
+ALIAS_DROP = {("TKM", "Mary"): ["馬利"], ("KAZ", "Oral"): ["烏拉爾"]}
 
 # ---------------------------------------------------------------------------
 # 人工补充：(编号, 中文名, 所属国家或地区, 经度, 纬度, 种类, 别名)
@@ -133,6 +170,7 @@ MANUAL = [
     ("cn-hunchun", "珲春", CN, 130.366, 42.862, "城市", ["Hunchun"]),
     ("cn-erenhot", "二连浩特", CN, 111.977, 43.653, "城市", ["Erenhot", "Erlian"]),
     ("cn-khorgas", "霍尔果斯", CN, 80.420, 44.214, "城市", ["Khorgas", "Horgos"]),
+    ("cn-alashankou", "阿拉山口", CN, 82.567, 45.167, "城市", ["Alashankou", "Alataw Pass"]),
     ("cn-ruili", "瑞丽", CN, 97.851, 24.013, "城市", ["Ruili"]),
     ("cn-dongxing", "东兴", CN, 107.972, 21.548, "城市", ["Dongxing"]),
     ("cn-pingxiang-gx", "凭祥", CN, 106.757, 22.094, "城市", ["Pingxiang"]),
@@ -336,9 +374,14 @@ def main():
                     al.append(part)
         a3 = d["ADM0_A3"]
         local = {"JPN": "NAME_JA", "KOR": "NAME_KO", "PRK": "NAME_KO", "VNM": "NAME_VI", "RUS": "NAME_RU",
-                 "IDN": "NAME_ID", "THA": None}.get(a3)
+                 "IDN": "NAME_ID", "THA": None, "KAZ": "NAME_RU", "UZB": "NAME_RU", "KGZ": "NAME_RU",
+                 "TJK": "NAME_RU", "TKM": "NAME_RU"}.get(a3)
         if local and d.get(local) and d[local] not in al:
             al.append(d[local])
+        for x in EXTRA_ALIASES.get((a3, d["NAME"]), []):
+            if x != zh and x not in al:
+                al.append(x)
+        al = [x for x in al if x not in ALIAS_DROP.get((a3, d["NAME"]), [])]
         if d.get("NAME_ZH") and d["NAME_ZH"] != zh and d["NAME_ZH"] not in al and a3 not in ("TWN", "HKG", "MAC"):
             pass  # Natural Earth 的中文名有误时不当别名
         return al

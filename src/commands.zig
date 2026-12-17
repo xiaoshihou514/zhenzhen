@@ -9,7 +9,12 @@ const reading = @import("reading.zig");
 const numbers = @import("numbers.zig");
 const evidence = @import("evidence.zig");
 const timeline = @import("timeline.zig");
+const lint = @import("lint.zig");
+const shots = @import("shots.zig");
+const config = @import("config.zig");
+const audio = @import("audio.zig");
 const tools = @import("tools.zig");
+const mapview = @import("mapview.zig");
 const utf8 = @import("utf8.zig");
 const app_mod = @import("app.zig");
 const App = app_mod.App;
@@ -18,22 +23,29 @@ const Failed = app_mod.Failed;
 
 // ───────────────────────────── 模板目录与工具 ─────────────────────────────
 
+/// 有条件启用的模板现在能不能用（地图：有没有经人确认、数据未变的视野）。
+fn availability(app: *App) catalog.Availability {
+    return .{ .maps = mapview.anyApproved(app.arena, app.io, &app.cfg, app.env) };
+}
+
 pub fn catalogCmd(app: *App) !Reply {
     const format = app.str("format") orelse "json";
     const include_disabled = app.flag("include_disabled");
+    const av = availability(app);
     var aw: std.Io.Writer.Allocating = .init(app.arena);
     if (std.mem.eql(u8, format, "markdown")) {
-        try catalog.markdown(&aw.writer, include_disabled);
+        try catalog.markdown(&aw.writer, include_disabled, av);
         return app.ok(.{ .ok = true, .markdown = aw.written() });
     }
     if (!std.mem.eql(u8, format, "json")) return app.fail("format 只能是 json 或 markdown，实际是“{s}”", .{format});
     var s: json.Stringify = .{ .writer = &aw.writer };
-    try catalog.writeCatalogJson(&s, include_disabled);
+    try catalog.writeCatalogJson(&s, include_disabled, av);
     const templates = try common.parse(app.arena, aw.written());
     return app.ok(.{ .ok = true, .templates = templates });
 }
 
 pub fn schemaCmd(app: *App) !Reply {
+    const av = availability(app);
     var out: std.ArrayList(tools.Out) = .empty;
     if (app.str("tool")) |name| {
         const t = tools.find(name) orelse {
@@ -41,17 +53,18 @@ pub fn schemaCmd(app: *App) !Reply {
             for (tools.tools) |x| try names.append(app.arena, x.name);
             return app.fail("没有工具“{s}”（可用：{s}）", .{ name, try std.mem.join(app.arena, "、", names.items) });
         };
-        try out.append(app.arena, try tools.describe(app.arena, t));
+        try out.append(app.arena, try tools.describe(app.arena, t, av));
     } else {
-        for (tools.tools) |t| try out.append(app.arena, try tools.describe(app.arena, t));
+        for (tools.tools) |t| try out.append(app.arena, try tools.describe(app.arena, t, av));
     }
     return app.ok(.{ .ok = true, .tools = out.items });
 }
 
 // ───────────────────────────── 分镜校验（F2） ─────────────────────────────
 
-/// 由每句的时长排时间线（校验时用估计时长，出片时用实测时长）。
-pub fn sceneInputs(arena: std.mem.Allocator, sb: storyboard.Storyboard, durations: []const []const f64, keep: []const bool) ![]timeline.SceneIn {
+/// 由每句的时长排时间线（校验时用估计时长，出片时用实测时长）。每句另带停顿要用的上下文（H4：句长、
+/// 句末标点、是否引语、文字的散列）；片头画面开头留 video.intro_lead（Z2），转场画面留 pauses.transition_lead。
+pub fn sceneInputs(arena: std.mem.Allocator, cfg: config.Config, sb: storyboard.Storyboard, durations: []const []const f64, keep: []const bool) ![]timeline.SceneIn {
     var out: std.ArrayList(timeline.SceneIn) = .empty;
     // 章节起点：被删掉的画面开的章，挪到它之后第一个保留的画面。
     var starts = try arena.alloc(bool, sb.scenes.len);
@@ -64,8 +77,23 @@ pub fn sceneInputs(arena: std.mem.Allocator, sb: storyboard.Storyboard, duration
     for (sb.scenes, 0..) |s, i| {
         if (!keep[i]) continue;
         const lines = try arena.alloc(timeline.LineIn, s.lines.len);
-        for (s.lines, 0..) |l, j| lines[j] = .{ .duration = durations[i][j], .step = l.step, .pause = l.pause };
-        try out.append(arena, .{ .lines = lines, .steps = s.steps, .min_seconds = s.min_seconds, .item = s.item, .chapter_start = starts[i] and i > 0 });
+        for (s.lines, 0..) |l, j| lines[j] = .{
+            .duration = durations[i][j],
+            .step = l.step,
+            .pause = l.pause,
+            .chars = @intFromFloat(@min(10000, utf8.spokenLen(l.speech orelse l.text))),
+            .ending = timeline.endingOf(l.text),
+            .quote = std.mem.eql(u8, l.voice, "quote"),
+            .hash = timeline.textHash(l.text),
+        };
+        const name = s.template.name;
+        const lead: ?f64 = if (std.mem.eql(u8, name, "opening"))
+            cfg.video.intro_lead
+        else if (audio.isTransition(name, audio.hasText(s.data)))
+            cfg.pauses.transition_lead
+        else
+            null;
+        try out.append(arena, .{ .lines = lines, .steps = s.steps, .min_seconds = s.min_seconds, .item = s.item, .chapter_start = starts[i] and i > 0, .lead = lead });
     }
     return out.items;
 }
@@ -91,7 +119,7 @@ pub fn validateCmd(app: *App) !Reply {
             for (rep.problems) |p| try warnings.append(app.arena, try std.fmt.allocPrint(app.arena, "scenes[{d}].lines[{d}]（{s}）：{s}", .{ i, j, s.id, p }));
         }
     }
-    const tl = try timeline.build(app.arena, try sceneInputs(app.arena, sb, durations, keep), app.cfg.pauses, sb.fps);
+    const tl = try timeline.build(app.arena, try sceneInputs(app.arena, app.cfg, sb, durations, keep), app.cfg.pauses, sb.fps);
     if (sb.target) |t| {
         const lo = t.seconds * (1 - t.tolerance);
         const hi = t.seconds * (1 + t.tolerance);
@@ -100,6 +128,10 @@ pub fn validateCmd(app: *App) !Reply {
         }
     }
     if (sb.chapters.len == 0) try warnings.append(app.arena, "没有写章节（chapters）；出片时整片算一章");
+    // 质量提示与节奏指标（R2、R3）：按估计的时间线算，出片后 render 给实际值。
+    const est = try app.arena.alloc(f64, tl.scenes.len);
+    for (tl.scenes, est) |x, *d| d.* = x.duration;
+    const quality = try lint.review(app.arena, app.io, &app.cfg, sb, tl, keep, try shots.transitionNames(app.arena, sb.scenes, est, keep), true);
     return app.ok(.{
         .ok = true,
         .id = sb.id,
@@ -108,6 +140,8 @@ pub fn validateCmd(app: *App) !Reply {
         .lines = n_lines,
         .estimated_seconds = @round(tl.total * 10) / 10,
         .warnings = warnings.items,
+        .hints = quality.hints,
+        .metrics = quality.metrics,
     });
 }
 
@@ -143,9 +177,30 @@ pub fn readingCmd(app: *App) !Reply {
 pub fn numbersCmd(app: *App) !Reply {
     const text = try app.need("text", "文字");
     const ns = try numbers.extract(app.arena, text);
-    const N = struct { text: []const u8, value: f64, kind: []const u8, precision: f64, approx: bool };
+    const N = struct {
+        text: []const u8,
+        value: f64,
+        kind: []const u8,
+        precision: f64,
+        approx: bool,
+        /// 计量单位的写法、量纲、换算到基本单位的值与币种（O1）；没有单位时省略。
+        unit: ?[]const u8 = null,
+        dim: ?[]const u8 = null,
+        base: ?f64 = null,
+        currency: ?[]const u8 = null,
+    };
     var out: std.ArrayList(N) = .empty;
-    for (ns) |n| try out.append(app.arena, .{ .text = text[n.start..n.end], .value = n.value, .kind = @tagName(n.kind), .precision = n.precision, .approx = n.approx });
+    for (ns) |n| {
+        var item: N = .{ .text = text[n.start..n.end], .value = n.value, .kind = @tagName(n.kind), .precision = n.precision, .approx = n.approx };
+        const u = std.mem.trim(u8, text[n.end..@max(n.end, n.unit_end)], " \t-");
+        if (u.len > 0) item.unit = u;
+        if (n.dim != .none) {
+            item.dim = @tagName(n.dim);
+            item.base = n.base();
+        }
+        if (n.currency.len > 0) item.currency = n.currency;
+        try out.append(app.arena, item);
+    }
     return app.ok(.{ .ok = true, .numbers = out.items });
 }
 
@@ -184,6 +239,8 @@ pub const Check = struct {
     text: []const u8 = "",
     verdict: []const u8,
     reason: []const u8,
+    /// 不符时原文里换算后对得上的写法（O3，例如“360万千瓦”）；没有时不输出。
+    suggestion: ?[]const u8 = null,
 };
 
 fn verdictName(v: evidence.Verdict) []const u8 {
@@ -225,7 +282,7 @@ fn checkSnippet(app: *App, shown: ?[]const u8, snippet: []const u8, refs: []cons
     if (found == null) return .{ .verdict = .mismatch, .reason = try std.fmt.allocPrint(app.arena, "原文片段不在原文里（去掉空白差异后也找不到）：“{s}”{s}", .{ snippet, missingNote(app, missing.items) }) };
     if (shown) |t| {
         const r = try evidence.checkSentence(app.arena, t, &.{.{ .id = "片段", .text = snippet }});
-        if (r.verdict == .mismatch) return .{ .verdict = .mismatch, .reason = try std.fmt.allocPrint(app.arena, "“{s}”与原文片段不符：{s}", .{ t, r.reason }) };
+        if (r.verdict == .mismatch) return .{ .verdict = .mismatch, .reason = try std.fmt.allocPrint(app.arena, "“{s}”与原文片段不符：{s}", .{ t, r.reason }), .suggestion = r.suggestion };
     }
     return .{ .verdict = .holds, .reason = try std.fmt.allocPrint(app.arena, "原文片段出现在“{s}”里", .{found.?}) };
 }
@@ -247,7 +304,7 @@ pub fn checkPoint(app: *App, value: f64, unit: ?[]const u8, snippet: ?[]const u8
 }
 
 fn add(app: *App, list: *std.ArrayList(Check), where: []const u8, kind: []const u8, text: []const u8, r: evidence.Result) !void {
-    try list.append(app.arena, .{ .where = where, .kind = kind, .text = text, .verdict = verdictName(r.verdict), .reason = r.reason });
+    try list.append(app.arena, .{ .where = where, .kind = kind, .text = text, .verdict = verdictName(r.verdict), .reason = r.reason, .suggestion = r.suggestion });
 }
 
 fn checkItem(app: *App, item: json.Value, where: []const u8, out: *std.ArrayList(Check)) !void {

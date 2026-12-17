@@ -2,6 +2,7 @@
 //!
 //! 地名只能用这里查得到的（模型不能自己给经纬度）。视野文件由 data/map/prep 预处理生成，
 //! 里面有投影参数；地点标注的像素坐标在这里按同一投影换算。
+//! 视野要经人与标准地图逐项比对、把数据散列写进配置 maps.approved 才算启用（M5、P1），见 `review`。
 
 const std = @import("std");
 const json = std.json;
@@ -30,6 +31,8 @@ pub const View = struct {
     height: f64 = 1080,
     projection: Projection,
     regions: []const []const u8,
+    /// 视野数据文件的 SHA-256（十六进制小写）：人确认地图时记进 maps.approved 的就是它。
+    hash: []const u8 = "",
 
     /// 经纬度 → 画面像素（原点左上）。
     pub fn project(v: View, lon: f64, lat: f64) [2]f64 {
@@ -45,6 +48,75 @@ pub const View = struct {
         return false;
     }
 };
+
+/// 视野的通常顺序（比对材料按它排；不在表里的排在后面，按名字）。
+pub const view_order = [_][]const u8{ "zhongguo", "dongya", "riben", "chaoxian-bandao", "dongnanya", "zhongya", "yatai", "shijie" };
+
+pub fn orderOf(slug: []const u8) usize {
+    for (view_order, 0..) |s, i| if (std.mem.eql(u8, s, slug)) return i;
+    return view_order.len;
+}
+
+// ───────────────────────────── 人工确认（M5、P1） ─────────────────────────────
+
+/// 视野数据的散列：文件内容的 SHA-256，十六进制小写（与 `sha256sum` 的结果相同）。
+pub fn dataHash(arena: Allocator, bytes: []const u8) []const u8 {
+    const Sha256 = std.crypto.hash.sha2.Sha256;
+    var digest: [Sha256.digest_length]u8 = undefined;
+    Sha256.hash(bytes, &digest, .{});
+    const hex = std.fmt.bytesToHex(digest, .lower);
+    return arena.dupe(u8, &hex) catch "";
+}
+
+pub const Review = enum {
+    /// 经人确认，数据与确认时相同：可以用。
+    approved,
+    /// 配置里没有这个视野的确认记录。
+    unreviewed,
+    /// 有确认记录，但数据已经变了（散列对不上），确认失效。
+    stale,
+
+    pub fn label(r: Review) []const u8 {
+        return switch (r) {
+            .approved => "已确认",
+            .unreviewed => "未确认",
+            .stale => "数据已变，确认失效",
+        };
+    }
+};
+
+/// 视野的确认状态：按视野的拼音名查配置 maps.approved，再与现在的数据散列比对。
+pub fn review(cfg: *const config.Config, slug: []const u8, hash: []const u8) Review {
+    const want = std.mem.trim(u8, cfg.maps.approved.map.get(slug) orelse return .unreviewed, " \t\r\n");
+    if (want.len == 0) return .unreviewed;
+    if (hash.len > 0 and std.ascii.eqlIgnoreCase(want, hash)) return .approved;
+    return .stale;
+}
+
+/// 视野没被确认时说明原因（给分镜校验的报错用）；已确认时返回 null。
+pub fn reviewProblem(arena: Allocator, cfg: *const config.Config, v: View) ?[]const u8 {
+    return switch (review(cfg, v.slug, v.hash)) {
+        .approved => null,
+        .unreviewed => std.fmt.allocPrint(arena, "地图视野“{s}”（{s}）还没有经人与标准地图逐项比对确认", .{ v.name, v.slug }) catch "地图视野没有确认",
+        .stale => std.fmt.allocPrint(arena, "地图视野“{s}”（{s}）的数据在确认之后变了（配置 maps.approved 里记的散列与现在的 {s} 对不上），确认已失效，要重新比对", .{ v.name, v.slug, v.hash }) catch "地图视野的确认已失效",
+    };
+}
+
+/// 有没有至少一个视野经人确认且数据未变：决定 map 模板在模板目录与工具说明里是否显示为启用。
+/// 只读配置里列出的视野文件；没有确认记录时什么也不读。
+pub fn anyApproved(arena: Allocator, io: Io, cfg: *const config.Config, env: config.Env) bool {
+    if (cfg.maps.approved.map.count() == 0) return false;
+    const dir = config.expand(arena, env, cfg.paths.maps);
+    var it = cfg.maps.approved.map.iterator();
+    while (it.next()) |e| {
+        const slug = e.key_ptr.*;
+        if (slug.len == 0 or slug[0] == '.' or std.mem.indexOfAny(u8, slug, "/\\") != null) continue;
+        const file = std.fmt.allocPrint(arena, "{s}/{s}.json", .{ dir, slug }) catch continue;
+        const bytes = sys.readFile(io, arena, file, 64 << 20) catch continue;
+        if (review(cfg, slug, dataHash(arena, bytes)) == .approved) return true;
+    }
+    return false;
+}
 
 const deg = std.math.pi / 180.0;
 
@@ -133,6 +205,7 @@ pub const Places = struct {
             .height = common.num(o, "height") orelse 1080,
             .projection = parseProjection(o),
             .regions = regions.items,
+            .hash = dataHash(arena, bytes),
         };
     }
 
@@ -214,4 +287,59 @@ test "与预处理脚本的投影一致（data/map/views 的 test_points）" {
     const b = equalEarth(150.0, 345.818775, 960.0, 540.0, 116.4074, 39.9042);
     try std.testing.expectApproxEqAbs(@as(f64, 805.0853), b[0], 0.01);
     try std.testing.expectApproxEqAbs(@as(f64, 272.7018), b[1], 0.01);
+    // 中亚视野：塔什干、乌鲁木齐
+    const c = lcc(67.0, 44.0, 37.0, 51.0, 2454.557868, 910.8923, 540.0807, 69.2401, 41.2995);
+    try std.testing.expectApproxEqAbs(@as(f64, 982.5283), c[0], 0.01);
+    try std.testing.expectApproxEqAbs(@as(f64, 653.9803), c[1], 0.01);
+    const d = lcc(67.0, 44.0, 37.0, 51.0, 2454.557868, 910.8923, 540.0807, 87.6168, 43.8256);
+    try std.testing.expectApproxEqAbs(@as(f64, 1536.7506), d[0], 0.01);
+    try std.testing.expectApproxEqAbs(@as(f64, 468.6673), d[1], 0.01);
+}
+
+test "视野数据散列与 sha256sum 一致" {
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    try std.testing.expectEqualStrings("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", dataHash(arena_state.allocator(), "abc"));
+}
+
+test "确认状态：没记录、一致、数据变了" {
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    var cfg: config.Config = .{};
+    try std.testing.expectEqual(Review.unreviewed, review(&cfg, "zhongya", "abc"));
+    try cfg.maps.approved.map.put(arena, "zhongya", " ABC ");
+    try cfg.maps.approved.map.put(arena, "riben", "");
+    try std.testing.expectEqual(Review.approved, review(&cfg, "zhongya", "abc"));
+    try std.testing.expectEqual(Review.stale, review(&cfg, "zhongya", "abd"));
+    try std.testing.expectEqual(Review.unreviewed, review(&cfg, "riben", "abc"));
+    const v: View = .{ .name = "中亚", .slug = "zhongya", .file = "", .projection = .none, .regions = &.{}, .hash = "abd" };
+    try std.testing.expect(std.mem.indexOf(u8, reviewProblem(arena, &cfg, v).?, "确认已失效") != null);
+    var v2 = v;
+    v2.hash = "abc";
+    try std.testing.expect(reviewProblem(arena, &cfg, v2) == null);
+}
+
+test "有无确认过的视野：按文件现在的内容算" {
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    const io = std.testing.io;
+    var tmp = std.testing.tmpDir(.{});
+    defer tmp.cleanup();
+    const dir = try tmp.dir.realPathFileAlloc(io, ".", arena);
+    const file = try std.fs.path.join(arena, &.{ dir, "zhongya.json" });
+    try Io.Dir.cwd().writeFile(io, .{ .sub_path = file, .data = "{\"name\":\"中亚\"}" });
+    const env: config.Env = .{ .root = "/r", .home = "/h", .user_home = "/u" };
+    var cfg: config.Config = .{};
+    cfg.paths.maps = dir;
+    try std.testing.expect(!anyApproved(arena, io, &cfg, env));
+    try cfg.maps.approved.map.put(arena, "zhongya", dataHash(arena, "{\"name\":\"中亚\"}"));
+    try std.testing.expect(anyApproved(arena, io, &cfg, env));
+    // 数据一变，确认就失效。
+    try Io.Dir.cwd().writeFile(io, .{ .sub_path = file, .data = "{\"name\":\"中亚\",\"x\":1}" });
+    try std.testing.expect(!anyApproved(arena, io, &cfg, env));
+    // 不是文件名的键不去读。
+    try cfg.maps.approved.map.put(arena, "../x", "00");
+    try std.testing.expect(!anyApproved(arena, io, &cfg, env));
 }

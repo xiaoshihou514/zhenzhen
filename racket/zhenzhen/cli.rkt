@@ -2,6 +2,7 @@
 ;; 把分镜程序变成命令行工具：在 .rkt 末尾写 (module+ main (storyboard-main 分镜))，
 ;; 然后 racket 片子.rkt 子命令 …（远程：scripts/remote run 片子.rkt 子命令 …）。
 (require racket/match
+         racket/string
          json
          "dsl.rkt"
          "zz.rkt")
@@ -20,6 +21,7 @@
          [--sources-dir 目录]    出片（--draft 为草稿：草稿配音、640×360）。command 的命令写在配置
                                  speech.command 里；external 时列出缺的句子（pending），交回见 import-speech
   evidence [--sources-dir 目录]  查整部分镜的出处
+  sheet 目录 [--scenes s01,s05]  联络表：render 出片目录里每个画面每一步一张缩略图（zz sheet）
 EOF
   )
 
@@ -71,4 +73,6 @@ EOF
        (show (render sb #:out out #:draft (flag 'draft) #:backend (flag 'backend)
                      #:stop-after (flag 'stop-after) #:sources-dir (flag 'sources-dir)))]
       [(list "evidence") (show (evidence #:storyboard sb #:sources-dir (flag 'sources-dir)))]
+      [(list "sheet" out)
+       (show (sheet out #:scenes (and (flag 'scenes) (string-split (flag 'scenes) ","))))]
       [_ (eprintf "~a\n" usage) (exit 2)])))

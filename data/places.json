@@ -549,7 +549,8 @@
   "lat": 37.95,
   "aliases": [
    "Ashgabat",
-   "阿什哈巴特"
+   "阿什哈巴特",
+   "Ашхабад"
   ],
   "kind": "首都"
  },
@@ -689,7 +690,8 @@
   "lat": 38.56,
   "aliases": [
    "Dushanbe",
-   "杜尚貝"
+   "杜尚貝",
+   "Душанбе"
   ],
   "kind": "首都"
  },
@@ -979,7 +981,8 @@
   "lat": 42.875,
   "aliases": [
    "Bishkek",
-   "比斯凱克"
+   "比斯凱克",
+   "Бишкек"
   ],
   "kind": "首都"
  },
@@ -1235,7 +1238,8 @@
   "aliases": [
    "Nur-Sultan",
    "Astana",
-   "努爾蘇丹"
+   "努爾蘇丹",
+   "Нур-Султан"
   ],
   "kind": "首都"
  },
@@ -2063,7 +2067,8 @@
   "lon": 69.293,
   "lat": 41.3136,
   "aliases": [
-   "Tashkent"
+   "Tashkent",
+   "Ташкент"
   ],
   "kind": "首都"
  },
@@ -4602,6 +4607,18 @@
   "aliases": [
    "Wuzhou",
    "梧州市"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-tacheng",
+  "name": "塔城",
+  "country": "中国",
+  "lon": 82.95,
+  "lat": 46.75,
+  "aliases": [
+   "Tacheng",
+   "塔城市"
   ],
   "kind": "城市"
  },
@@ -7332,6 +7349,735 @@
   "kind": "城市"
  },
  {
+  "id": "kz-almaty",
+  "name": "阿拉木图",
+  "country": "哈萨克斯坦",
+  "lon": 76.9131,
+  "lat": 43.3269,
+  "aliases": [
+   "Almaty",
+   "阿拉木圖",
+   "Алма-Ата"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-shymkent",
+  "name": "奇姆肯特",
+  "country": "哈萨克斯坦",
+  "lon": 69.595,
+  "lat": 42.32,
+  "aliases": [
+   "Shymkent",
+   "希姆肯特",
+   "Шымкент"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-karaganda",
+  "name": "卡拉干达",
+  "country": "哈萨克斯坦",
+  "lon": 73.115,
+  "lat": 49.885,
+  "aliases": [
+   "Karaganda",
+   "Qaraghandy",
+   "卡拉干達",
+   "Караганда"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-taraz",
+  "name": "塔拉兹",
+  "country": "哈萨克斯坦",
+  "lon": 71.365,
+  "lat": 42.9,
+  "aliases": [
+   "Taraz",
+   "Dzhambul",
+   "塔拉茲",
+   "Тараз"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-pavlodar",
+  "name": "巴甫洛达尔",
+  "country": "哈萨克斯坦",
+  "lon": 76.95,
+  "lat": 52.3,
+  "aliases": [
+   "Pavlodar",
+   "巴甫洛達爾",
+   "Павлодар"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-oskemen",
+  "name": "厄斯克门",
+  "country": "哈萨克斯坦",
+  "lon": 82.6149,
+  "lat": 49.99,
+  "aliases": [
+   "Oskemen",
+   "Ust'-Kamenogorsk",
+   "厄斯克門",
+   "Усть-Каменогорск",
+   "乌斯季卡缅诺戈尔斯克",
+   "Ust-Kamenogorsk"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-semey",
+  "name": "塞米伊",
+  "country": "哈萨克斯坦",
+  "lon": 80.275,
+  "lat": 50.435,
+  "aliases": [
+   "Semey",
+   "Semipalatinsk",
+   "Семей",
+   "塞米巴拉金斯克"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-kyzylorda",
+  "name": "克孜勒奥尔达",
+  "country": "哈萨克斯坦",
+  "lon": 65.465,
+  "lat": 44.8,
+  "aliases": [
+   "Kyzylorda",
+   "Qyzylorda",
+   "Qyzlorda",
+   "克孜勒奧爾達",
+   "Кызылорда"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-aktobe",
+  "name": "阿克托别",
+  "country": "哈萨克斯坦",
+  "lon": 57.17,
+  "lat": 50.28,
+  "aliases": [
+   "Aktobe",
+   "Aqtobe",
+   "Aktyubinsk",
+   "阿克托比",
+   "Актобе",
+   "阿克纠宾斯克"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-kostanay",
+  "name": "科斯塔奈",
+  "country": "哈萨克斯坦",
+  "lon": 63.6283,
+  "lat": 53.2209,
+  "aliases": [
+   "Kostanay",
+   "Oostanay",
+   "庫斯塔奈",
+   "Костанай",
+   "库斯塔奈"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-petropavl",
+  "name": "彼得罗巴甫尔",
+  "country": "哈萨克斯坦",
+  "lon": 69.22,
+  "lat": 54.88,
+  "aliases": [
+   "Petropavl",
+   "Petropavlovsk",
+   "彼得羅巴甫爾",
+   "Петропавловск"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-oral",
+  "name": "乌拉尔斯克",
+  "country": "哈萨克斯坦",
+  "lon": 51.335,
+  "lat": 51.2711,
+  "aliases": [
+   "Oral",
+   "Ural'sk",
+   "Уральск",
+   "Uralsk"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-atyrau",
+  "name": "阿特劳",
+  "country": "哈萨克斯坦",
+  "lon": 51.92,
+  "lat": 47.1127,
+  "aliases": [
+   "Atyrau",
+   "阿特勞",
+   "Атырау"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-aktau",
+  "name": "阿克套",
+  "country": "哈萨克斯坦",
+  "lon": 51.2365,
+  "lat": 43.6232,
+  "aliases": [
+   "Aktau",
+   "Aqtau",
+   "Актау"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-turkistan",
+  "name": "突厥斯坦",
+  "country": "哈萨克斯坦",
+  "lon": 68.2549,
+  "lat": 43.3016,
+  "aliases": [
+   "Turkistan",
+   "Туркестан"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-taldykorgan",
+  "name": "塔尔迪库尔干",
+  "country": "哈萨克斯坦",
+  "lon": 78.4,
+  "lat": 45.0,
+  "aliases": [
+   "Taldykorgan",
+   "Taldyqorghan",
+   "塔爾迪庫爾干",
+   "Талдыкорган"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-balkhash",
+  "name": "巴尔喀什",
+  "country": "哈萨克斯坦",
+  "lon": 74.9502,
+  "lat": 46.8532,
+  "aliases": [
+   "Balkhash",
+   "Balqash",
+   "巴爾喀什",
+   "Балхаш"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-baikonur",
+  "name": "拜科努尔",
+  "country": "哈萨克斯坦",
+  "lon": 63.2413,
+  "lat": 45.6914,
+  "aliases": [
+   "Baikonur",
+   "Baykonur",
+   "Leninsk",
+   "拜科努爾",
+   "Байконур"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-ekibastuz",
+  "name": "埃基巴斯图兹",
+  "country": "哈萨克斯坦",
+  "lon": 75.3199,
+  "lat": 51.73,
+  "aliases": [
+   "Ekibastuz",
+   "埃基巴斯圖茲",
+   "Экибастуз"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-zhanaozen",
+  "name": "扎瑙津",
+  "country": "哈萨克斯坦",
+  "lon": 52.8,
+  "lat": 43.3004,
+  "aliases": [
+   "Zhanaozen",
+   "Zhangaozen",
+   "Жанаозен"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kz-beyneu",
+  "name": "别伊涅乌",
+  "country": "哈萨克斯坦",
+  "lon": 55.1,
+  "lat": 45.1834,
+  "aliases": [
+   "Beyneu",
+   "別伊涅烏",
+   "Бейнеу"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "uz-samarkand",
+  "name": "撒马尔罕",
+  "country": "乌兹别克斯坦",
+  "lon": 66.945,
+  "lat": 39.67,
+  "aliases": [
+   "Samarkand",
+   "Samarqand",
+   "撒馬爾罕",
+   "Самарканд"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "uz-bukhara",
+  "name": "布哈拉",
+  "country": "乌兹别克斯坦",
+  "lon": 64.43,
+  "lat": 39.78,
+  "aliases": [
+   "Bukhara",
+   "Бухара"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "uz-fergana",
+  "name": "费尔干纳",
+  "country": "乌兹别克斯坦",
+  "lon": 71.78,
+  "lat": 40.39,
+  "aliases": [
+   "Fergana",
+   "Fargona",
+   "費爾干納",
+   "Фергана"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "uz-namangan",
+  "name": "纳曼干",
+  "country": "乌兹别克斯坦",
+  "lon": 71.67,
+  "lat": 41.0,
+  "aliases": [
+   "Namangan",
+   "納曼干",
+   "Наманган"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "uz-andijan",
+  "name": "安集延",
+  "country": "乌兹别克斯坦",
+  "lon": 72.34,
+  "lat": 40.79,
+  "aliases": [
+   "Andijan",
+   "Andijon",
+   "Andizhan",
+   "Андижан"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "uz-nukus",
+  "name": "努库斯",
+  "country": "乌兹别克斯坦",
+  "lon": 59.615,
+  "lat": 42.47,
+  "aliases": [
+   "Nukus",
+   "努庫斯",
+   "Нукус"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "uz-urgench",
+  "name": "乌尔根奇",
+  "country": "乌兹别克斯坦",
+  "lon": 60.64,
+  "lat": 41.56,
+  "aliases": [
+   "Urgench",
+   "Urgentch",
+   "烏爾根奇",
+   "Ургенч"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "uz-khiva",
+  "name": "希瓦",
+  "country": "乌兹别克斯坦",
+  "lon": 60.3557,
+  "lat": 41.3911,
+  "aliases": [
+   "Khiva",
+   "Khiwa",
+   "Хива"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "uz-qarshi",
+  "name": "卡尔希",
+  "country": "乌兹别克斯坦",
+  "lon": 65.8,
+  "lat": 38.8704,
+  "aliases": [
+   "Qarshi",
+   "Karshi",
+   "卡爾希",
+   "Карши"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "uz-navoiy",
+  "name": "纳沃伊",
+  "country": "乌兹别克斯坦",
+  "lon": 65.355,
+  "lat": 40.1104,
+  "aliases": [
+   "Navoiy",
+   "Navoi",
+   "Навои"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "uz-termez",
+  "name": "铁尔梅兹",
+  "country": "乌兹别克斯坦",
+  "lon": 67.2729,
+  "lat": 37.2329,
+  "aliases": [
+   "Termez",
+   "Termiz",
+   "帖爾米茲",
+   "Термез",
+   "铁尔米兹"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "uz-jizzakh",
+  "name": "吉扎克",
+  "country": "乌兹别克斯坦",
+  "lon": 67.83,
+  "lat": 40.1004,
+  "aliases": [
+   "Jizzakh",
+   "Jizzax",
+   "Dzhizak",
+   "Джизак"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "uz-kokand",
+  "name": "浩罕",
+  "country": "乌兹别克斯坦",
+  "lon": 70.94,
+  "lat": 40.5404,
+  "aliases": [
+   "Kokand",
+   "Qoqon",
+   "Коканд",
+   "科坎德"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "uz-angren",
+  "name": "安格连",
+  "country": "乌兹别克斯坦",
+  "lon": 70.1549,
+  "lat": 41.0304,
+  "aliases": [
+   "Angren",
+   "安格連",
+   "Ангрен"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kg-osh",
+  "name": "奥什",
+  "country": "吉尔吉斯斯坦",
+  "lon": 72.79,
+  "lat": 40.5404,
+  "aliases": [
+   "Osh",
+   "奧什",
+   "Ош"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kg-jalal-abad",
+  "name": "贾拉拉巴德",
+  "country": "吉尔吉斯斯坦",
+  "lon": 73.0025,
+  "lat": 40.9429,
+  "aliases": [
+   "Jalal-Abad",
+   "Jalal Abad",
+   "賈拉拉巴德",
+   "Джалал-Абад"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kg-karakol",
+  "name": "卡拉科尔",
+  "country": "吉尔吉斯斯坦",
+  "lon": 78.3818,
+  "lat": 42.492,
+  "aliases": [
+   "Karakol",
+   "卡拉科爾",
+   "Каракол"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kg-naryn",
+  "name": "纳伦",
+  "country": "吉尔吉斯斯坦",
+  "lon": 75.9911,
+  "lat": 41.4263,
+  "aliases": [
+   "Naryn",
+   "納倫",
+   "Нарын"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kg-talas",
+  "name": "塔拉斯",
+  "country": "吉尔吉斯斯坦",
+  "lon": 72.2429,
+  "lat": 42.5184,
+  "aliases": [
+   "Talas",
+   "Талас"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kg-toktogul",
+  "name": "托克托古尔",
+  "country": "吉尔吉斯斯坦",
+  "lon": 72.9372,
+  "lat": 41.8826,
+  "aliases": [
+   "Toktogul",
+   "托克托古爾",
+   "Токтогул"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kg-tokmok",
+  "name": "托克马克",
+  "country": "吉尔吉斯斯坦",
+  "lon": 75.2846,
+  "lat": 42.8299,
+  "aliases": [
+   "Tokmok",
+   "Tokmak",
+   "托克馬克",
+   "Токмак"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "kg-cholpon-ata",
+  "name": "乔尔蓬阿塔",
+  "country": "吉尔吉斯斯坦",
+  "lon": 77.0811,
+  "lat": 42.6513,
+  "aliases": [
+   "Cholpon-Ata",
+   "Cholpon Ata",
+   "喬爾蓬阿塔",
+   "Чолпон-Ата"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tj-khujand",
+  "name": "苦盏",
+  "country": "塔吉克斯坦",
+  "lon": 69.6199,
+  "lat": 40.29,
+  "aliases": [
+   "Khujand",
+   "Худжанд",
+   "忽毡",
+   "列宁纳巴德"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tj-bokhtar",
+  "name": "博赫塔尔",
+  "country": "塔吉克斯坦",
+  "lon": 68.7713,
+  "lat": 37.8373,
+  "aliases": [
+   "Bokhtar",
+   "Qurghonteppa",
+   "庫爾干秋別",
+   "Бохтар",
+   "库尔干秋别",
+   "Kurgan-Tyube"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tj-kulob",
+  "name": "库洛布",
+  "country": "塔吉克斯坦",
+  "lon": 69.7757,
+  "lat": 37.9212,
+  "aliases": [
+   "Kulob",
+   "庫洛布",
+   "Куляб"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tj-khorugh",
+  "name": "霍罗格",
+  "country": "塔吉克斯坦",
+  "lon": 71.5476,
+  "lat": 37.4875,
+  "aliases": [
+   "Khorugh",
+   "霍羅格",
+   "Хорог"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tj-istarawshan",
+  "name": "伊斯塔拉夫尚",
+  "country": "塔吉克斯坦",
+  "lon": 69.0015,
+  "lat": 39.9219,
+  "aliases": [
+   "Istarawshan",
+   "Uroteppa",
+   "Истаравшан"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tm-turkmenabat",
+  "name": "土库曼纳巴德",
+  "country": "土库曼斯坦",
+  "lon": 63.58,
+  "lat": 39.11,
+  "aliases": [
+   "Türkmenabat",
+   "Turkmenabat",
+   "Chardzhev",
+   "土庫曼納巴德",
+   "Туркменабад",
+   "查尔朱"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tm-dasoguz",
+  "name": "达绍古兹",
+  "country": "土库曼斯坦",
+  "lon": 59.965,
+  "lat": 41.84,
+  "aliases": [
+   "Daşoguz",
+   "Dasoguz",
+   "Dashkhovuz",
+   "達沙古茲",
+   "Дашогуз",
+   "达沙古兹",
+   "Dashoguz"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tm-mary",
+  "name": "马雷",
+  "country": "土库曼斯坦",
+  "lon": 61.8333,
+  "lat": 37.6,
+  "aliases": [
+   "Mary",
+   "Мары"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tm-balkanabat",
+  "name": "巴尔坎纳巴德",
+  "country": "土库曼斯坦",
+  "lon": 54.3649,
+  "lat": 39.5124,
+  "aliases": [
+   "Balkanabat",
+   "Балканабад"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "tm-turkmenbasy",
+  "name": "土库曼巴希",
+  "country": "土库曼斯坦",
+  "lon": 52.9697,
+  "lat": 40.023,
+  "aliases": [
+   "Türkmenbaşy",
+   "Turkmenbasy",
+   "Turkmenbashi",
+   "土庫曼巴希",
+   "Туркменбашы",
+   "克拉斯诺沃茨克"
+  ],
+  "kind": "城市"
+ },
+ {
   "id": "cn-zhongshan",
   "name": "中山",
   "country": "中国",
@@ -7430,6 +8176,18 @@
   "aliases": [
    "Khorgas",
    "Horgos"
+  ],
+  "kind": "城市"
+ },
+ {
+  "id": "cn-alashankou",
+  "name": "阿拉山口",
+  "country": "中国",
+  "lon": 82.567,
+  "lat": 45.167,
+  "aliases": [
+   "Alashankou",
+   "Alataw Pass"
   ],
   "kind": "城市"
  },

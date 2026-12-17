@@ -19,7 +19,7 @@ check:
     zig fmt --check build.zig src
     for f in build.zig src/*.zig; do zig ast-check "$f"; done
     for f in scripts/remote scripts/e2e.sh worker/run.sh worker/deploy.sh examples/speech-ssh.sh examples/assets/make.sh; do bash -n "$f"; done
-    python3 -c 'import ast, sys; [ast.parse(open(f, encoding="utf-8").read(), f) for f in sys.argv[1:]]' worker/*.py data/map/prep/*.py
+    python3 -c 'import ast, sys; [ast.parse(open(f, encoding="utf-8").read(), f) for f in sys.argv[1:]]' worker/*.py data/map/prep/*.py scripts/*.py
     @echo "本机检查通过"
 
 # 格式化 Zig 源码
@@ -91,6 +91,10 @@ fetch path dest=".":
 # 部署或检查配音工作进程（装环境与权重并自检；已就绪时约 5 秒）：just deploy-worker [--gpu-host gpu23]
 deploy-worker *args: sync
     {{remote}} sh worker/deploy.sh "$@"
+
+# 在远程生成示例曲库（片头曲、转场音效、铺底、片尾曲，numpy 合成，CC0）到 $ZZ_HOME/music：just music [--variants 3]
+music *args: sync
+    {{remote}} sh python3 scripts/make-music.py "$@"
 
 # 重新生成样片的三张示例图并取回 examples/assets/
 assets: sync

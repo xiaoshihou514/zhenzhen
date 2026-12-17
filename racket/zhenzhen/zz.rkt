@@ -16,7 +16,7 @@
          (struct-out exn:fail:zhenzhen)
          catalog catalog-markdown tool-schema
          validate check-speech check-lines reading numbers locate find-images make-chart
-         preview speak health render check-video evidence import-speech)
+         preview speak health render check-video evidence import-speech sheet)
 
 ;; command：命令名；problems：问题清单（字符串）；result：zz 的完整结果（没有时为 #f）。
 (struct exn:fail:zhenzhen exn:fail (command problems result) #:transparent)
@@ -327,6 +327,12 @@
                   'video video 'srt srt 'timeline timeline 'draft draft 'silent silent)
       #:raise? raise?))
 
+;; 联络表（zz sheet）：出片目录 out 里的画面，每个画面每一步一张缩略图，标上画面编号、时间码与模板。
+;; #:scenes 只出这几个画面（编号列表）；#:columns 每行几格（默认 5）；#:dest 放 PNG 的目录
+;; （默认 out/work/sheet/…）。结果的 pages 是各页 PNG 的路径，一页最多 30 格。
+(define (sheet out #:scenes [scenes #f] #:columns [columns #f] #:dest [dest #f] #:raise? [raise? #t])
+  (zz 'sheet (put (hasheq 'out out) 'scenes scenes 'columns columns 'dest dest) #:raise? raise?))
+
 ;; 出处检查：#:items 检查项列表，或 #:storyboard 查整部分镜，或 #:related 一句话找最相关的
 ;; #:k 段原文（#:refs 限定在哪几份原文里找）。原文来自 #:sources 或 #:sources-dir。
 (define (evidence #:items [items #f] #:storyboard [sb #f] #:related [related #f] #:k [k #f]
@@ -431,6 +437,10 @@ EOF
                                                       (say "一") (step) (say "二")))))
                            'request))
     (check-equal? (hash-ref req3 'steps) 2))
+
+  (test-case "联络表：出片目录与只出部分画面"
+    (define req (hash-ref (quiet (λ () (sheet "out/x" #:scenes '(s01 s03)))) 'request))
+    (check-equal? req (hasheq 'out "out/x" 'scenes '("s01" "s03"))))
 
   (test-case "逐句检查：有 speech 的查 speech"
     (define rs (quiet (λ () (check-lines sb))))

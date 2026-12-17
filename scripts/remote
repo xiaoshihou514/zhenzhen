@@ -7,8 +7,11 @@
 #   ZZ_DIR="/远程/工作目录"
 #   ZZ_BANNER_RE="登录横幅里的字样|^\s*$"     （可选：从输出里滤掉的行）
 #
+# 环境变量 ZZ_REMOTE_REPO（默认 repo）：远程仓库副本放在 $ZZ_DIR 下的哪个目录。几份工作区同时开发时各用
+# 一个，互不覆盖；配音环境、字体、缓存仍是共用的 $ZZ_DIR。
+#
 # 用法：
-#   scripts/remote sync                 把仓库同步到远程 $ZZ_DIR/repo
+#   scripts/remote sync                 把仓库同步到远程 $ZZ_DIR/repo（或 $ZZ_REMOTE_REPO）
 #   scripts/remote build [参数…]        同步后在远程 zig build（默认 -Doptimize=ReleaseSafe）
 #   scripts/remote test                 同步后在远程 zig build test
 #   scripts/remote sh '命令'            在远程仓库目录里执行命令（PATH 已含 zz、zig、typst）
@@ -30,10 +33,13 @@ source "$CONF"
 ZZ_SSH_OPTS="${ZZ_SSH_OPTS:-}"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO="${ZZ_REMOTE_REPO:-repo}"
+[[ "$REPO" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "ZZ_REMOTE_REPO 只能是一个目录名：$REPO" >&2; exit 2; }
 
 # 过滤掉跳板机的登录横幅：要过滤的行写成正则 ZZ_BANNER_RE，放在 remote.env 里。
 banner_filter() {
-  grep -v -E "${ZZ_BANNER_RE:-^\s*$}" || true
+  # --line-buffered：进度逐行到达，不攒成一批（W1）。
+  grep --line-buffered -v -E "${ZZ_BANNER_RE:-^\s*$}" || true
 }
 
 rsh() {
@@ -41,19 +47,19 @@ rsh() {
   ssh $ZZ_SSH_OPTS "$ZZ_HOST" "$@" 2> >(banner_filter >&2)
 }
 
-remote_env='export ZZ_HOME='"$ZZ_DIR"'; export PATH="$ZZ_HOME/repo/zig-out/bin:$ZZ_HOME/tools/bin:$PATH"; export PLTUSERHOME="$ZZ_HOME/racket"; export ZIG_GLOBAL_CACHE_DIR=/tmp/zz-$(id -un)/zig-global; export ZIG_LOCAL_CACHE_DIR=/tmp/zz-$(id -un)/zig-local; export XDG_CACHE_HOME="$ZZ_HOME/cache"; cd "$ZZ_HOME/repo"'
+remote_env='export ZZ_HOME='"$ZZ_DIR"'; export PATH="$ZZ_HOME/'"$REPO"'/zig-out/bin:$ZZ_HOME/tools/bin:$PATH"; export PLTUSERHOME="$ZZ_HOME/racket"; export ZIG_GLOBAL_CACHE_DIR=/tmp/zz-$(id -un)/zig-global; export ZIG_LOCAL_CACHE_DIR=/tmp/zz-$(id -un)/zig-local-'"$REPO"'; export XDG_CACHE_HOME="$ZZ_HOME/cache"; cd "$ZZ_HOME/'"$REPO"'"'
 
 quote_args() {
   if [[ $# -gt 0 ]]; then printf '%q ' "$@"; fi
 }
 
 sync() {
-  rsh "mkdir -p '$ZZ_DIR/repo'"
+  rsh "mkdir -p '$ZZ_DIR/$REPO'"
   # shellcheck disable=SC2086
   rsync -az --delete \
     --exclude '.git/' --exclude '.zig-cache/' --exclude 'zig-out/' --exclude 'out/' \
     --exclude 'compiled/' --exclude '__pycache__/' --exclude '.venv/' \
-    -e "ssh $ZZ_SSH_OPTS" "$ROOT/" "$ZZ_HOST:$ZZ_DIR/repo/" 2> >(banner_filter >&2)
+    -e "ssh $ZZ_SSH_OPTS" "$ROOT/" "$ZZ_HOST:$ZZ_DIR/$REPO/" 2> >(banner_filter >&2)
 }
 
 cmd="${1:-}"

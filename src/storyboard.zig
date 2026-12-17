@@ -23,12 +23,19 @@ pub const Line = struct {
     pause: ?f64 = null,
 };
 
+/// 场间转场（Y1）：硬切、叠化、品牌红条擦过、推移。
+pub const Transition = enum { cut, dissolve, wipe, push };
+
 pub const Scene = struct {
     id: []const u8,
     template: *const catalog.Template,
     data: json.Value,
     steps: u32,
     motion: catalog.Motion,
+    /// 分镜里写了 motion；没写时程序按 Y4 轮换运镜。
+    motion_given: bool = false,
+    /// 进入这个画面的转场；null 时按前后两个画面的模板取默认值。
+    transition: ?Transition = null,
     lines: []Line,
     /// 模板最短秒数与分镜给的最短秒数中较大的。
     min_seconds: f64,
@@ -113,6 +120,12 @@ pub const Resolver = struct {
     viewExists: *const fn (ctx: *const anyopaque, view: []const u8) bool,
     placeExists: *const fn (ctx: *const anyopaque, place: []const u8) bool,
     regionExists: *const fn (ctx: *const anyopaque, view: []const u8, region: []const u8) bool,
+    /// 地图视野没有经人确认（M5、P1）时返回原因，确认过返回 null。默认一律当作没确认。
+    mapReview: *const fn (ctx: *const anyopaque, view: []const u8) ?[]const u8 = notReviewed,
+
+    fn notReviewed(_: *const anyopaque, _: []const u8) ?[]const u8 {
+        return "地图视野还没有经人与标准地图逐项比对确认";
+    }
 };
 
 pub const Options = struct {
@@ -124,10 +137,12 @@ pub const Options = struct {
     max_scene_seconds: ?f64 = null,
     /// 是否要求片头片尾（J7）。只有预览单个画面时才关掉。
     require_bookends: bool = true,
+    /// 出地图比对材料（zz map-review）时为真：不查视野是否经人确认。
+    map_review: bool = false,
 };
 
 const top_fields = [_][]const u8{ "version", "id", "title", "date", "program", "format", "voices", "chapters", "assets", "scenes", "target", "pacing", "root" };
-const scene_fields = [_][]const u8{ "id", "template", "data", "steps", "motion", "lines", "min_seconds", "priority", "item", "reserve" };
+const scene_fields = [_][]const u8{ "id", "template", "data", "steps", "motion", "transition", "lines", "min_seconds", "priority", "item", "reserve" };
 const line_fields = [_][]const u8{ "voice", "text", "speech", "step", "refs", "pause" };
 
 fn known(list: []const []const u8, key: []const u8) bool {
@@ -289,7 +304,7 @@ pub fn parseAsset(arena: Allocator, id: []const u8, v: json.Value, at: []const u
             a.view = requireString(obj, "view", at, arena, problems);
             if (a.view) |view| {
                 if (!opts.resolver.viewExists(opts.resolver.ctx, view)) {
-                    problems.add("{s}.view：没有“{s}”这个地图视野（可用：东亚、中国、日本、朝鲜半岛、东南亚、亚太、世界）", .{ at, view });
+                    problems.add("{s}.view：没有“{s}”这个地图视野（可用：东亚、中国、日本、朝鲜半岛、东南亚、中亚、亚太、世界）", .{ at, view });
                 }
             }
             a.highlight = stringArray(arena, obj, "highlight", at, problems);
@@ -467,6 +482,7 @@ pub fn load(arena: Allocator, raw: json.Value, opts: Options, problems: *Problem
             problems.add("{s}.data：缺少画面数据", .{at});
             break :blk json.Value{ .object = .empty };
         };
+        if (t.gate == .map_review and !opts.map_review) checkMapReview(data, &sb.assets, at, opts, problems);
         const check = catalog.validateData(arena, t, data, common.path(arena, at, "data"), lookup, problems);
         for (check.images.items) |img| {
             const gop = image_use.getOrPut(arena, img) catch continue;
@@ -481,6 +497,14 @@ pub fn load(arena: Allocator, raw: json.Value, opts: Options, problems: *Problem
                 break :blk t.motion;
             };
         }
+        const motion_given = common.field(so, "motion") != null;
+        var transition: ?Transition = null;
+        if (optString(so, "transition", at, arena, problems)) |tr| {
+            transition = std.meta.stringToEnum(Transition, tr) orelse blk: {
+                problems.add("{s}.transition：不认识的转场“{s}”（可用：cut、dissolve、wipe、push）", .{ at, tr });
+                break :blk null;
+            };
+        }
         const min_given = optNumber(so, "min_seconds", at, 0, 600, arena, problems);
         const priority: u32 = @intCast(optInt(so, "priority", at, 0, 100, arena, problems) orelse 0);
         const item = optString(so, "item", at, arena, problems);
@@ -489,8 +513,9 @@ pub fn load(arena: Allocator, raw: json.Value, opts: Options, problems: *Problem
         // 逐句。
         var lines: std.ArrayList(Line) = .empty;
         const line_values = common.array(so, "lines") orelse &.{};
-        if (line_values.len == 0 and min_given == null) {
-            problems.add("{s}.lines：没有配音的画面要写 min_seconds", .{at});
+        // 本来就没有配音的模板（例如段落转场 segment）用模板自带的最短秒数，不必再写。
+        if (line_values.len == 0 and min_given == null and !t.silent) {
+            problems.add("{s}.lines：没有配音的画面要写 min_seconds（segment 这类本来就没有配音的模板除外）", .{at});
         }
         var last_step: u32 = 1;
         var entered = std.bit_set.IntegerBitSet(32).initEmpty();
@@ -531,6 +556,8 @@ pub fn load(arena: Allocator, raw: json.Value, opts: Options, problems: *Problem
             .data = data,
             .steps = steps,
             .motion = motion,
+            .motion_given = motion_given,
+            .transition = transition,
             .lines = lines.items,
             .min_seconds = @max(t.min_seconds, min_given orelse 0),
             .priority = priority,
@@ -591,7 +618,7 @@ pub fn load(arena: Allocator, raw: json.Value, opts: Options, problems: *Problem
     if (sb.max_scene_seconds) |limit| if (opts.estimator) |est| {
         for (sb.scenes, 0..) |s, si| {
             var step_secs = [_]f64{0} ** 21;
-            for (s.lines) |l| step_secs[@min(l.step, 20)] += est.seconds(est.ctx, l.text, l.speech, l.voice) + opts.cfg.pauses.sentence;
+            for (s.lines) |l| step_secs[@min(l.step, 20)] += est.seconds(est.ctx, l.text, l.speech, l.voice) + opts.cfg.pauses.sentence_max;
             for (step_secs, 0..) |secs, k| {
                 if (secs > limit) problems.add("scenes[{d}]（{s}）第 {d} 步约 {d:.1} 秒，超过 {d} 秒的上限：拆成几步或换画面（J5）", .{ si, s.id, k, secs, limit });
             }
@@ -600,6 +627,18 @@ pub fn load(arena: Allocator, raw: json.Value, opts: Options, problems: *Problem
 
     if (problems.slice().len > before) return null;
     return sb;
+}
+
+/// 地图画面所用的视野要经人确认、数据未变（M5、P1）；素材缺失等另有报错。
+fn checkMapReview(data: json.Value, assets: *const std.StringArrayHashMapUnmanaged(Asset), at: []const u8, opts: Options, problems: *Problems) void {
+    const o = common.getObject(data) orelse return;
+    const id = common.str(o, "map") orelse return;
+    const a = assets.get(id) orelse return;
+    if (a.kind != .map) return;
+    const view = a.view orelse return;
+    if (opts.resolver.mapReview(opts.resolver.ctx, view)) |why| {
+        problems.add("{s}.data.map：{s}，map 模板暂不能用这个视野（M5）。{s}", .{ at, why, catalog.map_howto });
+    }
 }
 
 /// 读文件并解析成 JSON 值。
@@ -699,6 +738,57 @@ test "版本不对给出明确报错" {
     try std.testing.expect(std.mem.indexOf(u8, problems.slice()[0], "不支持的分镜版本") != null);
 }
 
+const map_storyboard =
+    \\{"version":1,"id":"t-map","title":"测试","date":"2026-12-17",
+    \\ "assets":{"m":{"kind":"map","view":"东亚","highlight":["日本"],"pins":["东京"]}},
+    \\ "scenes":[
+    \\  {"id":"s01","template":"opening","data":{"program":"晨间简报"},
+    \\   "lines":[{"voice":"anchor","text":"本节目由人工智能生成。"}]},
+    \\  {"id":"s02","template":"map","data":{"map":"m"},
+    \\   "lines":[{"voice":"anchor","text":"东京今天举行会谈。"}]},
+    \\  {"id":"s03","template":"outro","data":{"text":"感谢收看"},
+    \\   "lines":[{"voice":"anchor","text":"本节目由人工智能生成，感谢收看。"}]}
+    \\ ]}
+;
+
+const ApprovedResolver = struct {
+    fn mapReview(_: *const anyopaque, v: []const u8) ?[]const u8 {
+        return if (std.mem.eql(u8, v, "东亚")) null else "没确认";
+    }
+};
+
+test "地图画面：视野没确认时报错并说明怎么确认，确认了就通过" {
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    const v = try common.parse(arena, map_storyboard);
+    // 没有确认（默认）：报错，写明位置与确认办法。
+    var problems = Problems.init(arena);
+    try std.testing.expect(load(arena, v, testOptions(), &problems) == null);
+    var text: std.ArrayList(u8) = .empty;
+    for (problems.slice()) |p| try text.appendSlice(arena, p);
+    try std.testing.expectEqual(@as(usize, 1), problems.slice().len);
+    try std.testing.expect(std.mem.startsWith(u8, problems.slice()[0], "scenes[1].data.map："));
+    try std.testing.expect(std.mem.indexOf(u8, text.items, "zz map-review") != null);
+    try std.testing.expect(std.mem.indexOf(u8, text.items, "maps.approved") != null);
+    // 视野确认过：通过。
+    var opts = testOptions();
+    opts.resolver.mapReview = ApprovedResolver.mapReview;
+    var p2 = Problems.init(arena);
+    const sb = load(arena, v, opts, &p2);
+    for (p2.slice()) |p| std.debug.print("{s}\n", .{p});
+    try std.testing.expect(sb != null);
+    // 出比对材料时不查确认。
+    var p3 = Problems.init(arena);
+    var o3 = testOptions();
+    o3.map_review = true;
+    try std.testing.expect(load(arena, v, o3, &p3) != null);
+    // 只声明、不用的地图素材不报这一条（与原来一样）。
+    const unused = try std.mem.replaceOwned(u8, arena, map_storyboard, "\"template\":\"map\",\"data\":{\"map\":\"m\"}", "\"template\":\"anchor\",\"data\":{\"section\":\"要闻\"}");
+    var p4 = Problems.init(arena);
+    try std.testing.expect(load(arena, try common.parse(arena, unused), testOptions(), &p4) != null);
+}
+
 test "缺片尾、缺人工智能提示、图片用三次" {
     var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
     defer arena_state.deinit();
@@ -720,4 +810,27 @@ test "缺片尾、缺人工智能提示、图片用三次" {
     try std.testing.expect(std.mem.indexOf(u8, text.items, "片尾 outro") != null);
     try std.testing.expect(std.mem.indexOf(u8, text.items, "人工智能生成") != null);
     try std.testing.expect(std.mem.indexOf(u8, text.items, "最多用两次") != null);
+}
+
+test "没有配音的段落转场不必写 min_seconds" {
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    const with_segment = try std.mem.replaceOwned(u8, arena, good, "  {\"id\":\"s02\"",
+        \\  {"id":"seg","template":"segment","data":{"name":"要闻","headlines":["日本拟提高自付比例"]}},
+        \\  {"id":"s02"
+    );
+    var problems = Problems.init(arena);
+    const sb = load(arena, try common.parse(arena, with_segment), testOptions(), &problems);
+    try std.testing.expect(problems.ok());
+    try std.testing.expectEqual(@as(f64, 2.5), sb.?.scenes[1].min_seconds);
+
+    // 主持卡没有配音时仍要写 min_seconds。
+    const with_anchor = try std.mem.replaceOwned(u8, arena, good, "  {\"id\":\"s02\"",
+        \\  {"id":"seg","template":"anchor","data":{"section":"要闻"}},
+        \\  {"id":"s02"
+    );
+    var p2 = Problems.init(arena);
+    try std.testing.expect(load(arena, try common.parse(arena, with_anchor), testOptions(), &p2) == null);
+    try std.testing.expect(std.mem.indexOf(u8, p2.slice()[0], "min_seconds") != null);
 }

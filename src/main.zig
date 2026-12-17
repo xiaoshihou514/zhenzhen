@@ -11,6 +11,8 @@ const app_mod = @import("app.zig");
 const commands = @import("commands.zig");
 const render = @import("render.zig");
 const images = @import("images.zig");
+const sheet = @import("sheet.zig");
+const mapreview = @import("mapreview.zig");
 const App = app_mod.App;
 const Reply = app_mod.Reply;
 const Io = std.Io;
@@ -29,6 +31,7 @@ const command_list = [_]Command{
     .{ .name = "reading", .run = commands.readingCmd, .help = "显示文字 → 配音文字" },
     .{ .name = "numbers", .run = commands.numbersCmd, .help = "文中数字换算（调试用）" },
     .{ .name = "locate", .run = commands.locateCmd, .help = "查地名库" },
+    .{ .name = "map-review", .run = mapreview.mapReviewCmd, .help = "地图比对材料：每个视野一张图与比对清单（人确认用）" },
     .{ .name = "find-images", .run = images.findImagesCmd, .help = "从网页里找图" },
     .{ .name = "make-chart", .run = commands.makeChartCmd, .help = "做图表并核对出处" },
     .{ .name = "evidence", .run = commands.evidenceCmd, .help = "出处检查" },
@@ -38,6 +41,7 @@ const command_list = [_]Command{
     .{ .name = "import-speech", .run = render.importSpeechCmd, .help = "收下调用方合成的配音（external 后端）" },
     .{ .name = "render", .run = render.renderCmd, .help = "出片" },
     .{ .name = "check", .run = render.checkCmd, .help = "成片检查" },
+    .{ .name = "sheet", .run = sheet.sheetCmd, .help = "联络表：每个画面每一步一张缩略图" },
 };
 
 fn usage() void {
@@ -165,13 +169,20 @@ test {
     _ = @import("evidence.zig");
     _ = @import("reading.zig");
     _ = @import("mapview.zig");
+    _ = @import("mapreview.zig");
     _ = @import("frames.zig");
     _ = @import("compose.zig");
+    _ = @import("shots.zig");
+    _ = @import("follow.zig");
     _ = @import("encode.zig");
+    _ = @import("audio.zig");
     _ = @import("check.zig");
     _ = @import("images.zig");
     _ = @import("tools.zig");
     _ = @import("commands.zig");
     _ = @import("render.zig");
     _ = @import("app.zig");
+    _ = @import("lint.zig");
+    _ = @import("metrics.zig");
+    _ = @import("sheet.zig");
 }

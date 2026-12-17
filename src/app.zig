@@ -142,6 +142,11 @@ pub const App = struct {
         const v = app.places().view(view) orelse return false;
         return v.hasRegion(region);
     }
+    fn resolverMapReview(ctx: *const anyopaque, view: []const u8) ?[]const u8 {
+        const app: *App = @ptrCast(@alignCast(@constCast(ctx)));
+        const v = app.places().view(view) orelse return null; // 视野不存在另有报错
+        return mapview.reviewProblem(app.arena, &app.cfg, v);
+    }
     fn estimatorSeconds(ctx: *const anyopaque, text: []const u8, speech: ?[]const u8, role: []const u8) f64 {
         const app: *App = @ptrCast(@alignCast(@constCast(ctx)));
         return app.estimate(text, speech, role);
@@ -157,6 +162,7 @@ pub const App = struct {
                 .viewExists = resolverViewExists,
                 .placeExists = resolverPlaceExists,
                 .regionExists = resolverRegionExists,
+                .mapReview = resolverMapReview,
             },
             .estimator = .{ .ctx = app, .seconds = estimatorSeconds },
             .max_scene_seconds = if (common.num(app.req, "max_scene_seconds")) |n| n else null,

@@ -1,7 +1,8 @@
 //! 出片（L1、L4、N3）：
-//!   分镜 → 校验 → 读法处理 → 配音（缓存，另一个线程） ‖ 画面（Typst，并行）
-//!   → 时间线（按优先级删减或补候补） → 整条声音（两遍响度） → 分段编码（并行） → 拼接
-//!   → 封装（元数据、章节） → 字幕、封面、章节清单 → 成片检查
+//!   分镜 → 校验 → 跟读（B4） → 读法处理 → 配音（缓存，另一个线程） ‖ 画面（Typst，并行）
+//!   → 时间线（按优先级删减或补候补） → 整条声音（音乐、人声处理、响度） → 字幕（烧进画面的字幕页）
+//!   → 运镜与转场（Y1、Y4、Y5） → 分段合成与编码（并行） → 拼接
+//!   → 封装（元数据、章节） → 外挂字幕、封面、章节清单 → 成片检查（含版式，R1）
 //! 每一步的产物都按输入的散列缓存，重跑时只重做变了的部分。另有预览画面、合成一句与健康检查。
 
 const std = @import("std");
@@ -16,10 +17,15 @@ const subtitle = @import("subtitle.zig");
 const speech = @import("speech.zig");
 const frames = @import("frames.zig");
 const compose = @import("compose.zig");
+const shots = @import("shots.zig");
+const follow = @import("follow.zig");
 const encode = @import("encode.zig");
+const audio = @import("audio.zig");
 const check = @import("check.zig");
 const sys = @import("sys.zig");
 const commands = @import("commands.zig");
+const lint = @import("lint.zig");
+const sheet = @import("sheet.zig");
 const app_mod = @import("app.zig");
 const App = app_mod.App;
 const Reply = app_mod.Reply;
@@ -140,6 +146,59 @@ fn renderFrames(app: *App, ctx: *const frames.Context, sb: storyboard.Storyboard
     return .{ .results = results, .errors = errors, .overflow = overflow.items };
 }
 
+/// 片尾说明里由程序给出的几条（Z3）：配音模型、音乐（选曲的署名，H1）、图片来源。
+fn creditsOf(app: *App, sb: *const storyboard.Storyboard, music: []const []const u8) ![]const []const u8 {
+    const a = app.arena;
+    var out: std.ArrayList([]const u8) = .empty;
+    const model = app.cfg.speech.model;
+    try out.append(a, if (model.len > 0) try std.fmt.allocPrint(a, "配音：{s}（开源语音合成）", .{model}) else "配音：开源语音合成模型");
+    try out.appendSlice(a, music);
+    var n: usize = 0;
+    var names: std.ArrayList([]const u8) = .empty;
+    var it = sb.assets.iterator();
+    outer: while (it.next()) |e| {
+        const x = e.value_ptr.*;
+        if (x.kind != .image) continue;
+        n += 1;
+        const c = std.mem.trim(u8, x.credit orelse "", " ");
+        if (c.len == 0) continue;
+        for (names.items) |y| if (std.mem.eql(u8, y, c)) continue :outer;
+        try names.append(a, c);
+    }
+    if (n > 0) {
+        const shown = names.items[0..@min(names.items.len, 4)];
+        try out.append(a, if (shown.len == 0)
+            try std.fmt.allocPrint(a, "图片：{d} 张，来自原文网页与报纸版面", .{n})
+        else
+            try std.fmt.allocPrint(a, "图片：{d} 张，来自{s}{s}", .{ n, try std.mem.join(a, "、", shown), if (names.items.len > shown.len) "等" else "" }));
+    }
+    return out.items;
+}
+
+fn isPortrait(ctx: *const frames.Context, file: ?[]const u8) bool {
+    const path = file orelse return false;
+    const info = frames.prepareImage(ctx, path) catch return false;
+    return info.height > info.width;
+}
+
+/// 版式问题（R1）：数字与单位断开、孤字成行、截断，每条写明画面与字段。
+fn layoutIssues(a: Allocator, sb: *const storyboard.Storyboard, f: FrameSet, kept: []const usize) !struct { issues: []const []const u8, boxes: usize } {
+    var out: std.ArrayList([]const u8) = .empty;
+    var boxes: usize = 0;
+    for (kept) |oi| {
+        const r = f.results[oi] orelse continue;
+        const s = sb.scenes[oi];
+        for (r.layout) |m| {
+            boxes += 1;
+            const what: ?[]const u8 = if (m.truncated) "截断" else if (m.broken) "数字与单位断开" else if (m.orphan()) "孤字成行" else null;
+            if (what) |w| try out.append(a, try std.fmt.allocPrint(a, "{s}（{s}）.{s} {s}", .{ s.id, s.template.name, m.field, w }));
+        }
+        // 老模板没有版式元数据时，至少把截断算上。
+        if (r.layout.len == 0) for (r.overflow) |o| try out.append(a, try std.fmt.allocPrint(a, "{s}（{s}）.{s} 截断", .{ s.id, s.template.name, o }));
+    }
+    return .{ .issues = out.items, .boxes = boxes };
+}
+
 // ───────────────────────────── 分段编码 ─────────────────────────────
 
 const ClipJob = struct {
@@ -204,7 +263,7 @@ pub fn renderCmd(app: *App) !Reply {
     const io = app.io;
     var st: RenderState = .{ .last = sys.now() };
     const lr = try app.loadStoryboard();
-    const sb = lr.sb;
+    var sb = lr.sb;
     const loaded = lr.loaded;
     const out_dir = sys.absolute(io, a, app.expand(try app.need("out", "输出目录")));
     const draft = app.flag("draft");
@@ -214,6 +273,7 @@ pub fn renderCmd(app: *App) !Reply {
     const work = join(a, &.{ out_dir, "work" });
     try sys.mkdirp(io, work);
     sys.log("出片", "{s}：{d} 个画面，{s}，配音后端 {s}", .{ sb.id, sb.scenes.len, if (draft) "草稿" else "正式", @tagName(backend) });
+    const burn = common.boolean(app.req, "subtitles") orelse app.cfg.video.subtitles;
 
     // 保存分镜，之后可以原样重跑（S11、L4）。相对路径的根目录写进去。
     {
@@ -246,6 +306,10 @@ pub fn renderCmd(app: *App) !Reply {
         try st.warnings.append(a, "没有给原文（sources 或 sources_dir），没有做出处检查");
     }
 
+    // 主持卡太长时改成跟读（B4）：每句一步。
+    const followed = try follow.apply(a, &app.cfg, sb.scenes);
+    if (followed > 0) sys.log("出片", "{d} 张主持卡估计超过 {d:.0} 秒，改成跟读", .{ followed, app.cfg.video.follow_after });
+
     // 读法处理（S14）。
     st.mark(a, "配音与画面");
     const plans = try planLines(app, sb);
@@ -265,6 +329,10 @@ pub fn renderCmd(app: *App) !Reply {
         if (thread == null) job.run();
     }
 
+    // 选曲（H1）：片尾说明要列出用到的曲目（music.credits），所以在画面之前选好；声音那一步按它混音。
+    const music = try audio.select(a, io, &app.cfg, app.env, sb.date, sb.program orelse sb.title, sb.scenes);
+    for (music.warnings) |w| try st.warnings.append(a, w);
+
     const size: frames.Size = if (draft) .{ .width = 640, .height = 360 } else .{ .width = sb.width, .height = sb.height };
     const tdir = app.expand(app.cfg.paths.templates);
     const ctx: frames.Context = .{
@@ -277,6 +345,8 @@ pub fn renderCmd(app: *App) !Reply {
         .size = size,
         .templates_hash = frames.templatesHash(a, io, tdir),
         .places = app.places(),
+        .subtitles = burn,
+        .credits = try creditsOf(app, &sb, music.credits),
     };
     var fs: ?FrameSet = null;
     if (do_frames) {
@@ -333,7 +403,7 @@ pub fn renderCmd(app: *App) !Reply {
         const hi = t.seconds * (1 + t.tolerance);
         const all = try a.alloc(bool, sb.scenes.len);
         @memset(all, true);
-        const full = try timeline.build(a, try commands.sceneInputs(a, sb, durations, all), app.cfg.pauses, sb.fps);
+        const full = try timeline.build(a, try commands.sceneInputs(a, app.cfg, sb, durations, all), app.cfg.pauses, sb.fps);
         const items = try a.alloc(timeline.FitIn, sb.scenes.len);
         for (sb.scenes, 0..) |s, i| items[i] = .{ .seconds = full.scenes[i].duration, .priority = s.priority, .reserve = s.reserve };
         const fit = try timeline.fit(a, items, lo, hi);
@@ -379,7 +449,7 @@ pub fn renderCmd(app: *App) !Reply {
     var kept_idx: std.ArrayList(usize) = .empty;
     for (keep, 0..) |k, i| if (k) try kept_idx.append(a, i);
     if (kept_idx.items.len == 0) return app.fail("删减之后没有画面了", .{});
-    const tl = try timeline.build(a, try commands.sceneInputs(a, sb, durations, keep), app.cfg.pauses, sb.fps);
+    const tl = try timeline.build(a, try commands.sceneInputs(a, app.cfg, sb, durations, keep), app.cfg.pauses, sb.fps);
     sys.log("出片", "时间线：{d} 个画面，总长 {s}（{d:.1} 秒）", .{ kept_idx.items.len, common.clock(a, tl.total), tl.total });
 
     // 章节（T3、C4）：被删的画面开的章挪到下一个保留的画面。
@@ -399,41 +469,90 @@ pub fn renderCmd(app: *App) !Reply {
     chapters.items[0].start = 0;
     for (chapters.items[0 .. chapters.items.len - 1], 1..) |*c, i| c.end = chapters.items[i].start;
 
-    // 整条声音（C2）。
+    // 整条声音（C2、H1～H5）：人声处理、按时间线铺句子、音乐（侧链闪避）与底噪、响度（先量后加增益）。
     st.mark(a, "声音");
-    var track_lines: std.ArrayList(encode.TrackLine) = .empty;
-    var key_parts: std.ArrayList([]const u8) = .empty;
-    for (tl.lines) |l| {
-        const c = line_clip[kept_idx.items[l.scene]][l.index];
-        try track_lines.append(a, .{ .path = c.path, .start = l.start });
-        try key_parts.append(a, c.path);
-        try key_parts.append(a, try std.fmt.allocPrint(a, "{d:.4}", .{l.start}));
-    }
     const silent_audio = backend == .draft and engine.draft_kind == .silence;
-    try key_parts.append(a, try std.fmt.allocPrint(a, "{d:.4}|{d:.1}|{d:.1}|{s}|{s}|{any}", .{ tl.total, app.cfg.video.loudness, app.cfg.video.true_peak, app.cfg.video.audio_bitrate, app.cfg.video.music, silent_audio }));
-    const audio_dir = join(a, &.{ work, "audio" });
-    const audio_path = try std.fmt.allocPrint(a, "{s}/{s}.m4a", .{ audio_dir, common.hashHex(a, key_parts.items) });
-    var loud: ?encode.Loudness = null;
-    if (!sys.exists(io, audio_path)) {
-        const track = join(a, &.{ audio_dir, "track.wav" });
-        try encode.buildTrack(io, track, track_lines.items, tl.total, speech.track_rate);
-        loud = encode.finishAudio(a, io, app.cfg.paths.ffmpeg, .{
-            .track = track,
-            .out = audio_path,
-            .loudness = app.cfg.video.loudness,
-            .true_peak = app.cfg.video.true_peak,
-            .bitrate = app.cfg.video.audio_bitrate,
-            .music = if (app.cfg.video.music.len > 0) app.expand(app.cfg.video.music) else "",
-            .music_gain_db = app.cfg.video.music_gain_db,
-            .plain = silent_audio,
-        }) catch |e| {
-            app.problems.add("声音处理失败：{s}", .{@errorName(e)});
-            return stopped(app, work, &st, &engine, false);
-        };
-        sys.deleteFile(io, track);
-    } else sys.log("声音", "命中缓存", .{});
+    var voice_lines: std.ArrayList(audio.VoiceLine) = .empty;
+    for (tl.lines) |l| {
+        const oi = kept_idx.items[l.scene];
+        try voice_lines.append(a, .{ .path = line_clip[oi][l.index].path, .role = sb.scenes[oi].lines[l.index].voice, .start = l.start, .end = l.end });
+    }
+    var scene_cues: std.ArrayList(audio.SceneCue) = .empty;
+    for (tl.scenes, 0..) |x, k| {
+        const s = sb.scenes[kept_idx.items[k]];
+        try scene_cues.append(a, .{ .start = x.start, .duration = x.duration, .template = s.template.name, .has_text = audio.hasText(s.data), .voice_start = if (x.lines_end > x.lines_start) tl.lines[x.lines_start].start else null });
+    }
+    const mixed = audio.mix(a, io, &app.cfg, app.env, .{
+        .lines = voice_lines.items,
+        .cues = scene_cues.items,
+        .total = tl.total,
+        .selection = music,
+        .dir = join(a, &.{ work, "audio" }),
+        .voice_fx = !draft and app.cfg.audio.voice_fx,
+        .plain = silent_audio,
+        .rate = speech.track_rate,
+    }) catch |e| {
+        app.problems.add("声音处理失败：{s}", .{@errorName(e)});
+        return stopped(app, work, &st, &engine, false);
+    };
+    for (mixed.warnings) |w| try st.warnings.append(a, w);
+    const audio_path = mixed.path;
+    const loud = mixed.loudness;
 
-    // 分段编码（C1）。
+    // 字幕（U1～U3）：先切好字幕，烧进画面（Z1）与外挂 SRT 用同一套。
+    st.mark(a, "字幕");
+    var sub_lines: std.ArrayList(subtitle.LineIn) = .empty;
+    for (tl.lines) |l| {
+        const oi = kept_idx.items[l.scene];
+        const line = sb.scenes[oi].lines[l.index];
+        const plan = blk: {
+            for (plans) |p| if (p.scene == oi and p.index == l.index) break :blk p;
+            unreachable;
+        };
+        const segs = try a.alloc(subtitle.Segment, plan.speech.segments.len);
+        for (plan.speech.segments, segs) |x, *y| y.* = .{ .text_start = x.text_start, .text_end = x.text_end, .speech_start = x.speech_start, .speech_end = x.speech_end };
+        try sub_lines.append(a, .{ .text = line.text, .speech = plan.speech.text, .segments = segs, .start = l.start, .end = l.end, .chars = line_clip[oi][l.index].chars });
+    }
+    const cues = try subtitle.build(a, sub_lines.items, .{ .max_chars = @floatFromInt(app.cfg.check.max_subtitle_chars), .min_seconds = app.cfg.check.min_subtitle_seconds });
+    var cue_pages: []const []const u8 = &.{};
+    if (burn and cues.len > 0) {
+        const texts = try a.alloc([]const u8, cues.len);
+        for (cues, texts) |c, *t| t.* = c.text;
+        cue_pages = frames.renderCues(&ctx, texts) catch |e| blk: {
+            try st.warnings.append(a, try std.fmt.allocPrint(a, "字幕没能烧进画面（{s}），只出外挂字幕", .{@errorName(e)}));
+            break :blk &.{};
+        };
+    }
+
+    // 运镜与转场（Y1、Y4、Y5、P4）。
+    const shot_in = try a.alloc(shots.In, kept_idx.items.len);
+    for (kept_idx.items, 0..) |oi, k| {
+        const s = sb.scenes[oi];
+        const o = common.getObject(s.data);
+        const img_id = if (o) |x| common.str(x, "image") else null;
+        const img = if (img_id) |id| (if (sb.assets.get(id)) |asset| asset.file else null) else null;
+        const portrait = isPortrait(&ctx, img);
+        shot_in[k] = .{
+            .template = s.template.name,
+            .motion = s.motion,
+            .motion_given = s.motion_given,
+            .transition = s.transition,
+            .duration = tl.scenes[k].duration,
+            .image = img,
+            .has_text = if (o) |x| (common.str(x, "text") orelse @as([]const u8, "")).len > 0 or common.field(x, "follow") != null else false,
+            .portrait = portrait,
+        };
+    }
+    const shot_plan = try shots.plan(a, shot_in, app.cfg.video.zoom);
+    if (!app.cfg.video.transitions) for (shot_plan) |*x| {
+        x.transition = .{};
+    };
+    var n_transitions: usize = 0;
+    for (shot_plan) |x| {
+        if (x.transition.kind != .cut) n_transitions += 1;
+    }
+
+    // 分段合成与编码（C1）。
     st.mark(a, "编码");
     const encoder = compose.pickEncoder(a, io, &app.cfg, draft);
     const conc: usize = @max(1, app.cfg.video.concurrency);
@@ -445,19 +564,58 @@ pub fn renderCmd(app: *App) !Reply {
         .vaapi_device = app.cfg.video.vaapi_device,
         .threads = @intCast(@max(2, cpuCount() / conc)),
     };
-    sys.log("编码", "编码器 {s}，并发 {d}", .{ @tagName(encoder), conc });
+    sys.log("编码", "编码器 {s}，并发 {d}，转场 {d} 处，字幕 {s}", .{ @tagName(encoder), conc, n_transitions, if (cue_pages.len > 0) "烧进画面" else "外挂" });
     const clip_dir = join(a, &.{ work, "clips" });
     try sys.mkdirp(io, clip_dir);
     var clip_paths = try a.alloc([]const u8, kept_idx.items.len);
     var specs: std.ArrayList(compose.ClipSpec) = .empty;
+    const scene_specs = try a.alloc(compose.Scene, kept_idx.items.len);
+    const scene_keys = try a.alloc([]const u8, kept_idx.items.len);
     for (kept_idx.items, 0..) |oi, k| {
-        const s = sb.scenes[oi];
         const r = f.results[oi].?;
         const so = tl.scenes[k];
+        const animate = app.cfg.video.animate;
+        scene_specs[k] = .{
+            .bases = r.bases,
+            .base_width = r.base_width,
+            .base_height = r.base_height,
+            // 不做逐元素入场时，固定层就是完整的文字层（按步整页淡入）。
+            .fixed = if (animate) r.fixed else r.overlays,
+            .elements = if (animate) r.elements else &.{},
+            .step_starts = so.step_starts,
+            .frames = so.frames,
+            .shot = shot_plan[k].shot,
+        };
         var kp: std.ArrayList([]const u8) = .empty;
-        try kp.appendSlice(a, &.{ r.key, @tagName(s.motion), @tagName(encoder) });
-        try kp.append(a, try std.fmt.allocPrint(a, "{d}|{d}x{d}|{d}|{d}|{d:.3}|{d:.3}|{any}", .{ so.frames, size.width, size.height, sb.fps, settings.crf, app.cfg.video.zoom, app.cfg.video.crossfade, draft }));
+        const sh = shot_plan[k].shot;
+        try kp.appendSlice(a, &.{ r.key, @tagName(sh.kind), @tagName(encoder), if (animate) "anim" else "flat" });
+        try kp.append(a, try std.fmt.allocPrint(a, "{d}|{d}x{d}|{d}|{d}|{d:.4}|{d:.4}|{any}|{d:.3}|{any}", .{ so.frames, size.width, size.height, sb.fps, settings.crf, sh.amount, sh.zoom, sh.auto_focus, app.cfg.video.crossfade, draft }));
+        if (sh.focus) |fc| try kp.append(a, try std.fmt.allocPrint(a, "{d:.4},{d:.4}", .{ fc[0], fc[1] }));
         for (so.step_starts) |x| try kp.append(a, try std.fmt.allocPrint(a, "{d:.3}", .{x}));
+        scene_keys[k] = common.hashHex(a, kp.items);
+    }
+    for (kept_idx.items, 0..) |oi, k| {
+        const s = sb.scenes[oi];
+        const so = tl.scenes[k];
+        const tr = shot_plan[k].transition;
+        // 这个画面里的字幕（相对画面开头）。
+        var scue: std.ArrayList(compose.Cue) = .empty;
+        if (cue_pages.len == cues.len) {
+            for (cues, 0..) |c, ci| {
+                if (c.end <= so.start or c.start >= so.start + so.duration) continue;
+                try scue.append(a, .{ .start = @max(0, c.start - so.start), .end = @min(so.duration, c.end - so.start), .page = cue_pages[ci] });
+            }
+        }
+        var kp: std.ArrayList([]const u8) = .empty;
+        try kp.append(a, scene_keys[k]);
+        // 转场画进这一段的开头：缓存键要包含前一个画面（Y1、W3）。
+        try kp.append(a, try std.fmt.allocPrint(a, "{s}|{d:.3}", .{ @tagName(tr.kind), tr.seconds }));
+        if (tr.kind != .cut and k > 0) try kp.append(a, scene_keys[k - 1]);
+        // 字幕页按它在 work 里的相对路径记（路径里的散列已含字幕文字）：出片目录换了位置也能命中缓存。
+        for (scue.items) |c| {
+            const rel = if (std.mem.startsWith(u8, c.page, work)) c.page[work.len..] else c.page;
+            try kp.append(a, try std.fmt.allocPrint(a, "{d:.3}-{d:.3}:{s}", .{ c.start, c.end, rel }));
+        }
         const path = try std.fmt.allocPrint(a, "{s}/{s}-{s}.mp4", .{ clip_dir, s.id, common.hashHex(a, kp.items) });
         clip_paths[k] = path;
         if (sys.exists(io, path)) continue;
@@ -465,15 +623,11 @@ pub fn renderCmd(app: *App) !Reply {
             .out = path,
             .width = size.width,
             .height = size.height,
-            .frames = so.frames,
-            .motion = s.motion,
-            .zoom = app.cfg.video.zoom,
-            .crossfade = app.cfg.video.crossfade,
-            .bases = r.bases,
-            .base_width = r.base_width,
-            .base_height = r.base_height,
-            .overlays = r.overlays,
-            .step_starts = so.step_starts,
+            .scene = scene_specs[k],
+            .prev = if (k > 0 and tr.kind != .cut) scene_specs[k - 1] else null,
+            .transition = tr,
+            .subtitles = scue.items,
+            .look = .{ .crossfade = app.cfg.video.crossfade },
             .settings = settings,
             .ffmpeg = app.cfg.paths.ffmpeg,
             .log_path = try std.fmt.allocPrint(a, "{s}.log", .{path}),
@@ -506,21 +660,8 @@ pub fn renderCmd(app: *App) !Reply {
         return stopped(app, work, &st, &engine, false);
     };
 
-    // 字幕（U1～U3）。
+    // 外挂字幕、章节清单、封面。
     st.mark(a, "字幕与封面");
-    var sub_lines: std.ArrayList(subtitle.LineIn) = .empty;
-    for (tl.lines) |l| {
-        const oi = kept_idx.items[l.scene];
-        const line = sb.scenes[oi].lines[l.index];
-        const plan = blk: {
-            for (plans) |p| if (p.scene == oi and p.index == l.index) break :blk p;
-            unreachable;
-        };
-        const segs = try a.alloc(subtitle.Segment, plan.speech.segments.len);
-        for (plan.speech.segments, segs) |x, *y| y.* = .{ .text_start = x.text_start, .text_end = x.text_end, .speech_start = x.speech_start, .speech_end = x.speech_end };
-        try sub_lines.append(a, .{ .text = line.text, .speech = plan.speech.text, .segments = segs, .start = l.start, .end = l.end, .chars = line_clip[oi][l.index].chars });
-    }
-    const cues = try subtitle.build(a, sub_lines.items, .{ .max_chars = @floatFromInt(app.cfg.check.max_subtitle_chars), .min_seconds = app.cfg.check.min_subtitle_seconds });
     const srt_path = try std.fmt.allocPrint(a, "{s}/{s}.srt", .{ out_dir, sb.id });
     {
         var aw: std.Io.Writer.Allocating = .init(a);
@@ -529,9 +670,17 @@ pub fn renderCmd(app: *App) !Reply {
     }
     const chapters_path = try std.fmt.allocPrint(a, "{s}/{s}.chapters.txt", .{ out_dir, sb.id });
     try sys.writeAtomic(io, a, chapters_path, try encode.chaptersText(a, chapters.items));
-    // 封面：片头画面（C4）。
+    // 封面（B9）：本期片名最醒目，配主图；另出一张 1280×720 的。做不出来时退回片头画面（C4）。
     const cover_path = try std.fmt.allocPrint(a, "{s}/{s}.jpg", .{ out_dir, sb.id });
-    {
+    const cover_small = try std.fmt.allocPrint(a, "{s}/{s}-720.jpg", .{ out_dir, sb.id });
+    cover: {
+        const png = join(a, &.{ work, "cover", "cover.png" });
+        var tmp_problems = common.Problems.init(a);
+        if (frames.renderCover(&ctx, frames.mainImage(&ctx, &tmp_problems), png)) {
+            const r1 = sys.run(a, io, &.{ app.cfg.paths.ffmpeg, "-nostdin", "-loglevel", "error", "-y", "-i", png, "-vf", try std.fmt.allocPrint(a, "scale={d}:{d}:flags=lanczos", .{ size.width, size.height }), "-q:v", "2", cover_path }, .{ .timeout_s = 60 });
+            const r2 = sys.run(a, io, &.{ app.cfg.paths.ffmpeg, "-nostdin", "-loglevel", "error", "-y", "-i", png, "-vf", "scale=1280:720:flags=lanczos", "-q:v", "2", cover_small }, .{ .timeout_s = 60 });
+            if (r1.ok and r2.ok) break :cover;
+        } else |_| {}
         const r0 = f.results[kept_idx.items[0]].?;
         var cover_arena = std.heap.ArenaAllocator.init(std.heap.page_allocator);
         defer cover_arena.deinit();
@@ -542,12 +691,12 @@ pub fn renderCmd(app: *App) !Reply {
 
     // 时间线记录（T3）。
     {
-        const SO = struct { id: []const u8, template: []const u8, start: f64, duration: f64, frames: u64, step_starts: []const f64 };
+        const SO = struct { id: []const u8, template: []const u8, start: f64, duration: f64, frames: u64, step_starts: []const f64, transition: []const u8, motion: []const u8 };
         const LO = struct { scene: []const u8, line: usize, start: f64, end: f64, voice: []const u8, text: []const u8, speech: []const u8, audio: []const u8 };
         var so: std.ArrayList(SO) = .empty;
         for (tl.scenes, 0..) |x, k| {
             const s = sb.scenes[kept_idx.items[k]];
-            try so.append(a, .{ .id = s.id, .template = s.template.name, .start = x.start, .duration = x.duration, .frames = x.frames, .step_starts = x.step_starts });
+            try so.append(a, .{ .id = s.id, .template = s.template.name, .start = x.start, .duration = x.duration, .frames = x.frames, .step_starts = x.step_starts, .transition = @tagName(shot_plan[k].transition.kind), .motion = @tagName(shot_plan[k].shot.kind) });
         }
         var lo: std.ArrayList(LO) = .empty;
         for (tl.lines) |l| {
@@ -560,9 +709,15 @@ pub fn renderCmd(app: *App) !Reply {
         }
         try sys.writeAtomic(io, a, join(a, &.{ work, "timeline.json" }), try common.stringifyPretty(a, .{ .fps = tl.fps, .total = tl.total, .total_frames = tl.total_frames, .speed = speed, .scenes = so.items, .lines = lo.items, .chapters = chapters.items }));
     }
+    // 联络表的输入（R4：work/frames.json），以及实际时间线上的质量提示与节奏指标（R2、R3）。
+    try sheet.writeFrames(a, io, work, sb, tl, kept_idx.items, f.results);
+    const trans_names = try a.alloc([]const u8, shot_plan.len);
+    for (shot_plan, trans_names) |x, *n| n.* = @tagName(x.transition.kind);
+    const quality = try lint.review(a, io, &app.cfg, sb, tl, keep, trans_names, false);
 
-    // 成片检查（Q1）。
+    // 成片检查（Q1、R1）。
     st.mark(a, "成片检查");
+    const layout = try layoutIssues(a, &sb, f, kept_idx.items);
     const target: ?[2]f64 = if (sb.target) |t| .{ t.seconds * (1 - t.tolerance), t.seconds * (1 + t.tolerance) } else null;
     const report = try check.run(a, io, &app.cfg, .{
         .video = video,
@@ -574,9 +729,11 @@ pub fn renderCmd(app: *App) !Reply {
         .silent_audio = silent_audio,
         .expect_chapters = chapters.items.len,
         .ai_label = app.cfg.video.ai_label,
-        .intended_silences = try timeline.silences(a, tl, app.cfg.check.max_silence),
+        .intended_silences = try timeline.silences(a, tl, 0.05),
         .cues = cues,
         .overflow = f.overflow,
+        .layout = layout.issues,
+        .layout_boxes = layout.boxes,
     });
     try sys.writeAtomic(io, a, join(a, &.{ work, "check.json" }), try common.stringifyPretty(a, report));
     st.mark(a, "完成");
@@ -591,17 +748,23 @@ pub fn renderCmd(app: *App) !Reply {
         .video = video,
         .srt = srt_path,
         .cover = cover_path,
+        .cover_720 = cover_small,
         .chapters = chapters_path,
         .duration = tl.total,
+        .transitions = n_transitions,
+        .subtitles_burned = cue_pages.len > 0,
         .scenes = kept_idx.items.len,
         .dropped = dropped.items,
         .added = added.items,
         .speed = speed,
         .encoder = @tagName(encoder),
         .loudness = loud,
+        .music = music.credits,
         .speech = engine.stats,
         .evidence = .{ .checked = evidence_checked, .unknown = evidence_unknown },
         .warnings = st.warnings.items,
+        .hints = quality.hints,
+        .metrics = quality.metrics,
         .timings = st.timings.items,
         .check = report,
         .render_json = join(a, &.{ work, "render.json" }),
@@ -637,10 +800,10 @@ pub fn checkCmd(app: *App) !Reply {
             const lo = common.getObject(lv) orelse continue;
             const s = common.num(lo, "start") orelse continue;
             const e = common.num(lo, "end") orelse continue;
-            if (s - cursor >= app.cfg.check.max_silence) try intended.append(a, .{ cursor, s });
+            if (s - cursor > 0.05) try intended.append(a, .{ cursor, s });
             cursor = @max(cursor, e);
         };
-        if (total - cursor >= app.cfg.check.max_silence) try intended.append(a, .{ cursor, total });
+        if (total - cursor > 0.05) try intended.append(a, .{ cursor, total });
         if (common.array(o, "chapters")) |cs| expect_chapters = cs.len;
     } else |_| sys.warn("检查", "没有时间线 {s}：停顿以外的静音按全片判断", .{tl_path});
     const cues = if (sys.readFile(app.io, a, srt_path, 16 << 20)) |bytes| try check.parseSrt(a, bytes) else |_| &[_]subtitle.Cue{};
