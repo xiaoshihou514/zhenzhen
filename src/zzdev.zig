@@ -17,7 +17,12 @@ const Sub = struct {
 
 /// 每个子命令一行，按名字排，例如：
 /// .{ .name = "make-music", .run = @import("dev/music.zig").run, .help = "合成示例曲库" },
-const subs = [_]Sub{};
+const subs = [_]Sub{
+    .{ .name = "e2e-check", .run = @import("dev/e2e.zig").run, .help = "核对端到端测试的结果（scripts/e2e.sh 用）" },
+    .{ .name = "json", .run = @import("dev/json.zig").run, .help = "拼、比、查 JSON（给 shell 脚本用）" },
+    .{ .name = "map-places", .run = @import("dev/map/places.zig").run, .help = "生成地名库 data/places.json（Natural Earth 居民点与人工核对的中文名）" },
+    .{ .name = "make-music", .run = @import("dev/music.zig").run, .help = "合成示例曲库（片头曲、转场音效、铺底、片尾曲）" },
+};
 
 fn usage() void {
     std.debug.print("用法：zzdev <子命令> [参数…]（zzdev <子命令> --help 看各自的参数）\n\n子命令：\n", .{});
@@ -49,4 +54,8 @@ pub fn main(init: std.process.Init) !void {
 test {
     _ = @import("dev/ctx.zig");
     // 各子命令的文件在这里各引用一次：_ = @import("dev/music.zig");
+    _ = @import("dev/map/places.zig");
+    _ = @import("dev/e2e.zig");
+    _ = @import("dev/json.zig");
+    _ = @import("dev/music.zig");
 }
