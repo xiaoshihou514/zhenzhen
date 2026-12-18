@@ -209,7 +209,7 @@ pub fn numbersCmd(app: *App) !Reply {
 pub fn locateCmd(app: *App) !Reply {
     const q = try app.need("place", "地名");
     const places = app.places();
-    if (places.list.len == 0) return app.fail("地名库是空的：请先生成 data/places.json（data/map/prep/build_places.py）", .{});
+    if (places.list.len == 0) return app.fail("地名库是空的：请先生成 data/places.json（zzdev map-places，见 data/map/说明.md）", .{});
     if (places.locate(q)) |p| {
         const vname = app.str("view") orelse return app.ok(.{ .ok = true, .id = p.id, .name = p.name, .country = p.country, .kind = p.kind, .lon = p.lon, .lat = p.lat });
         const v = places.view(vname) orelse {
