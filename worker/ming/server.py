@@ -387,7 +387,7 @@ def stdio(args):
     s = Session(svc, sys.stdin.buffer, sys.stdout.buffer, "stdio")
     try:
         s.serve()
-        # 标准输入关了：等在途的请求做完（最多 --drain 秒）再退出。
+        # 标准输入关了：等在途的请求做完（最多 600 秒）再退出。
         deadline = time.time() + 600
         while s.inflight > 0 and time.time() < deadline and not s.closed:
             time.sleep(0.1)

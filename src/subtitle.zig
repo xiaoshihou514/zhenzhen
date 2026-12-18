@@ -204,6 +204,8 @@ fn toSpeech(segments: []const Segment, text_len: usize, speech_len: usize, x: us
 }
 
 /// 读音分量：汉字 1，拉丁字母 0.4，停顿标点 0.5～0.8，其余 0。
+/// 拼音标注 `[行](hang2)` 的记号（方括号、圆括号与拼音字母）不算：speechTime 按 utf8.markMask 跳过它们，
+/// 整个标注只算方括号里的字。
 fn weight(cp: u21) f64 {
     if (utf8.isHan(cp)) return 1.0;
     if (cp < 0x80 and std.ascii.isAlphanumeric(@intCast(cp))) return 0.4;
@@ -215,7 +217,9 @@ fn weight(cp: u21) f64 {
 }
 
 /// 配音文字字节位置 → 相对本句开头的时间。
-fn speechTime(line: LineIn, pos: f64, is_end: bool) f64 {
+/// `marks` 是配音文字的标注记号掩码（utf8.markMask）：没有逐字时间戳时按读音分量分配，记号不占时间；
+/// 有逐字时间戳时给 null。
+fn speechTime(line: LineIn, pos: f64, is_end: bool, marks: ?[]const bool) f64 {
     const dur = line.end - line.start;
     const p: usize = @intFromFloat(@max(0, @min(@as(f64, @floatFromInt(line.speech.len)), @round(pos))));
     if (line.chars.len > 0) {
@@ -236,6 +240,7 @@ fn speechTime(line: LineIn, pos: f64, is_end: bool) f64 {
     var before: f64 = 0;
     var it = utf8.iter(line.speech);
     while (it.next()) |c| {
+        if (marks) |m| if (m[c.start]) continue;
         const w = weight(c.cp);
         if (c.end <= p) before += w;
         total += w;
@@ -247,12 +252,14 @@ fn speechTime(line: LineIn, pos: f64, is_end: bool) f64 {
 /// 生成一句的字幕条。
 pub fn cuesForLine(arena: Allocator, line: LineIn, opts: Options) ![]Cue {
     const chunks = try split(arena, line.text, opts.max_chars);
+    // 没有逐字时间戳时按读音分量分配：先标出拼音标注的记号，它们不占时间。
+    const marks: ?[]const bool = if (line.chars.len == 0) try utf8.markMask(arena, line.speech) else null;
     var cues: std.ArrayList(Cue) = .empty;
     for (chunks) |ch| {
         const shown = tidy(line.text[ch[0]..ch[1]]);
         if (shown.len == 0) continue;
-        const a = speechTime(line, toSpeech(line.segments, line.text.len, line.speech.len, ch[0]), false);
-        const b = speechTime(line, toSpeech(line.segments, line.text.len, line.speech.len, ch[1]), true);
+        const a = speechTime(line, toSpeech(line.segments, line.text.len, line.speech.len, ch[0]), false, marks);
+        const b = speechTime(line, toSpeech(line.segments, line.text.len, line.speech.len, ch[1]), true, marks);
         try cues.append(arena, .{ .start = line.start + a, .end = line.start + @max(a, b), .text = shown });
     }
     if (cues.items.len > 0) {
@@ -426,6 +433,48 @@ test "没有时间戳时按读音分量分配，配音文字更长时按段映�
     try std.testing.expectEqual(@as(usize, 2), cues.len);
     // 前半：共有一千二百人，= 7 字 + 逗号 0.5；后半 4 字 + 句号 0.8；共 12.3。
     try std.testing.expectApproxEqAbs(@as(f64, 7.5 / 12.3 * 4.0), cues[1].start, 1e-6);
+}
+
+/// 测试用：显示文字 plain 与配音文字 marked（去掉拼音标注就是 plain）逐字对应的段，每个字一段，
+/// 标注的记号归它标的那个字。
+fn perCharSegments(arena: Allocator, plain: []const u8, marked: []const u8) ![]Segment {
+    const mask = try utf8.markMask(arena, marked);
+    var out: std.ArrayList(Segment) = .empty;
+    var s: usize = 0;
+    var t: usize = 0;
+    while (t < plain.len) {
+        const start = s;
+        while (mask[s]) s += 1;
+        var it = utf8.Iter{ .s = marked, .i = s };
+        s = it.next().?.end;
+        while (s < marked.len and mask[s]) s += 1;
+        it = .{ .s = plain, .i = t };
+        const te = it.next().?.end;
+        try out.append(arena, .{ .text_start = t, .text_end = te, .speech_start = start, .speech_end = s });
+        t = te;
+    }
+    return out.items;
+}
+
+test "拼音标注只算方括号里的字：带标注与不带标注，字幕条的起止一致" {
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    const text = "这家银行的行长表示，需要重新调整利率。";
+    const marked = "这家银[行](hang2)的[行](hang2)长表示，需要[重](chong2)新[调](tiao2)整利率。";
+    const plain_line: LineIn = .{ .text = text, .speech = text, .start = 10, .end = 20 };
+    const marked_line: LineIn = .{ .text = text, .speech = marked, .segments = try perCharSegments(arena, text, marked), .start = 10, .end = 20 };
+    const a = try cuesForLine(arena, plain_line, .{});
+    const b = try cuesForLine(arena, marked_line, .{});
+    // 两个小句合起来超过 18 字，分两条；分界处按分量算：前半 9 字加逗号 0.5，后半 8 字加句号 0.8，共 18.3。
+    try std.testing.expectEqual(@as(usize, 2), a.len);
+    try std.testing.expectEqual(a.len, b.len);
+    for (a, b) |x, y| {
+        try std.testing.expectEqualStrings(x.text, y.text);
+        try std.testing.expectApproxEqAbs(x.start, y.start, 1e-9);
+        try std.testing.expectApproxEqAbs(x.end, y.end, 1e-9);
+    }
+    try std.testing.expectApproxEqAbs(@as(f64, 10 + 9.5 / 18.3 * 10), b[1].start, 1e-9);
 }
 
 test "太短的条合并，SRT 格式" {

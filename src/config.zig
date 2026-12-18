@@ -63,6 +63,7 @@ pub const Speech = struct {
     ready_timeout: u32 = 600,
     /// 后备配音（H7）：主配音（local 或 command 后端）起不来或有句子合成不了时，整部节目改用它重配，
     /// 不混用两种声音，并记一条警告。只写要换的项；没写的（例如 seed、超时）沿用上面的。
+    /// backend 不能是 draft（否则绕过 S11，读配置时就报错）。
     fallback: ?Fallback = null,
 };
 
@@ -381,10 +382,12 @@ pub fn load(arena: Allocator, io: Io, env: Env, environ: *const std.process.Envi
     }
     if (override) |o| merged = try merge(arena, merged, o);
     try checkRemoved(merged, problems);
-    return json.parseFromValueLeaky(Config, arena, merged, .{ .ignore_unknown_fields = false }) catch |e| {
+    const cfg = json.parseFromValueLeaky(Config, arena, merged, .{ .ignore_unknown_fields = false }) catch |e| {
         problems.add("配置有误（{s}）：请对照 config/zhenzhen.json 检查键名与类型", .{@errorName(e)});
         return error.BadConfig;
     };
+    try checkValues(cfg, problems);
+    return cfg;
 }
 
 /// 去掉了的配置项给出明白的说法（否则只会报 UnknownField）。
@@ -423,6 +426,15 @@ fn checkRemoved(merged: json.Value, problems: *common.Problems) LoadError!void {
     };
 }
 
+/// 取值上的检查：键名与类型都对，但这么配不能用。
+fn checkValues(c: Config, problems: *common.Problems) LoadError!void {
+    // 后备配音不能是草稿：草稿只是占位，不算配好音。主配音一出错就退到草稿，等于绕过了“配音没做完就不出片”（S11）。
+    if (c.speech.fallback) |f| if (f.backend == .draft) {
+        problems.add("speech.fallback.backend 不能是 draft：后备配音要是真能出声的后端（local 或 command），草稿只是占位，主配音一出错就退到草稿会绕过“配音没做完就不出片”的规则（S11）", .{});
+        return error.BadConfig;
+    };
+}
+
 test "合并与展开" {
     var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
     defer arena_state.deinit();
@@ -446,6 +458,26 @@ test "合并与展开" {
     const env: Env = .{ .root = "/r", .home = "/h", .user_home = "/u" };
     try std.testing.expectEqualStrings("/h/tts", expand(arena, env, "$ZZ_HOME/tts"));
     try std.testing.expectEqualStrings("/u/x", expand(arena, env, "~/x"));
+}
+
+test "后备配音不能是草稿" {
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    var problems = common.Problems.init(arena);
+    const bad = try json.parseFromValueLeaky(Config, arena, try common.parse(arena, "{\"speech\":{\"fallback\":{\"backend\":\"draft\"}}}"), .{});
+    try std.testing.expectError(error.BadConfig, checkValues(bad, &problems));
+    try std.testing.expect(std.mem.indexOf(u8, problems.slice()[0], "speech.fallback.backend 不能是 draft") != null);
+    // 没有后备、主配音用草稿、后备用别的后端，都行。
+    for ([_][]const u8{
+        "{}",
+        "{\"speech\":{\"backend\":\"draft\",\"fallback\":{\"backend\":\"local\"}}}",
+        "{\"speech\":{\"fallback\":{\"backend\":\"command\",\"command\":[\"x\"]}}}",
+    }) |s| {
+        problems = common.Problems.init(arena);
+        try checkValues(try json.parseFromValueLeaky(Config, arena, try common.parse(arena, s), .{}), &problems);
+        try std.testing.expect(problems.ok());
+    }
 }
 
 test "地图确认：视野名 → 散列，逐层合并" {

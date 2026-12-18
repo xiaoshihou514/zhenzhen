@@ -222,10 +222,46 @@ const ClipJob = struct {
 
 const Timing = struct { stage: []const u8, seconds: f64 };
 
+/// 用了后备配音（H7）：为什么换，以及主配音的完整问题清单。
+const FallbackUsed = struct { reason: []const u8, primary_problems: []const []const u8 };
+
+/// 结果里的 speech：引擎的统计，加 fallback_used；用了后备配音时另有 fallback_reason 与主配音的完整问题清单
+/// primary_problems（警告里只提第一条）。统计里空的可选项与别处一样不写。
+const SpeechReport = struct {
+    stats: speech.Stats,
+    fallback: ?FallbackUsed,
+
+    pub fn jsonStringify(self: SpeechReport, jw: *std.json.Stringify) !void {
+        try jw.beginObject();
+        inline for (std.meta.fields(speech.Stats)) |f| {
+            const v = @field(self.stats, f.name);
+            var emit = true;
+            if (comptime @typeInfo(f.type) == .optional) {
+                emit = jw.options.emit_null_optional_fields or v != null;
+            }
+            if (emit) {
+                try jw.objectField(f.name);
+                try jw.write(v);
+            }
+        }
+        try jw.objectField("fallback_used");
+        try jw.write(self.fallback != null);
+        if (self.fallback) |fb| {
+            try jw.objectField("fallback_reason");
+            try jw.write(fb.reason);
+            try jw.objectField("primary_problems");
+            try jw.write(fb.primary_problems);
+        }
+        try jw.endObject();
+    }
+};
+
 const RenderState = struct {
     stage: []const u8 = "校验",
     timings: std.ArrayList(Timing) = .empty,
     warnings: std.ArrayList([]const u8) = .empty,
+    /// 用了后备配音时记下的原因与主配音的问题清单（H7）。
+    fallback: ?FallbackUsed = null,
     last: f64,
 
     fn mark(st: *RenderState, a: Allocator, stage: []const u8) void {
@@ -250,7 +286,7 @@ fn stopped(app: *App, work: []const u8, st: *RenderState, engine: ?*const speech
         .warnings = st.warnings.items,
         // external 后端：等调用方合成的句子（交回 import-speech 后原样重跑）。
         .pending = if (engine) |e| e.pending.items else &[_]speech.Pending{},
-        .speech = if (engine) |e| e.stats else speech.Stats{},
+        .speech = SpeechReport{ .stats = if (engine) |e| e.stats else speech.Stats{}, .fallback = st.fallback },
         .timings = st.timings.items,
         .render_json = join(app.arena, &.{ work, "render.json" }),
     };
@@ -359,11 +395,14 @@ pub fn renderCmd(app: *App) !Reply {
     // 主配音起不来或有句子合成不了：整部节目改用后备配音重配（H7，不混用两种声音）。片尾说明里写着配音模型，
     // 所以画面再过一遍（只有片尾说明那一张会重画，其余命中缓存）。
     if (do_speech and job.failed and (backend == .local or backend == .command)) if (config.withFallback(app.cfg.speech)) |fb| {
+        // 主配音的问题清单整份留着（日志与结果里都有），警告里只提第一条。
         const probs = job.problems.slice();
         const why = if (probs.len > 0) probs[0] else "没有说明";
         const primary = app.cfg.speech.model;
+        for (probs) |p| sys.warn("配音", "主配音：{s}", .{p});
         sys.warn("配音", "主配音 {s} 没有完成（{s}），整部节目改用后备配音 {s} 重配", .{ primary, why, fb.model });
         try st.warnings.append(a, try std.fmt.allocPrint(a, "主配音 {s} 没有完成（{s}；共 {d} 条问题），整部节目改用后备配音 {s}（不混用两种声音）；主配音恢复后原样重跑即换回", .{ primary, why, probs.len, fb.model }));
+        st.fallback = .{ .reason = why, .primary_problems = probs };
         app.cfg.speech = fb;
         plans = try planLines(app, sb);
         reqs = try requests(app, sb, plans, 1.0, null);
@@ -785,7 +824,7 @@ pub fn renderCmd(app: *App) !Reply {
         .encoder = @tagName(encoder),
         .loudness = loud,
         .music = music.credits,
-        .speech = engine.stats,
+        .speech = SpeechReport{ .stats = engine.stats, .fallback = st.fallback },
         .evidence = .{ .checked = evidence_checked, .unknown = evidence_unknown },
         .warnings = st.warnings.items,
         .hints = quality.hints,
@@ -1019,4 +1058,25 @@ pub fn importSpeechCmd(app: *App) !Reply {
     }
     sys.log("配音", "收下调用方的配音 {d} 句，不合格 {d} 句", .{ done.items.len, items.len - done.items.len });
     return .{ .ok = app.problems.ok(), .body = try common.stringify(a, .{ .ok = app.problems.ok(), .imported = done.items, .problems = app.problems.slice(), .warnings = warnings.items }) };
+}
+
+// ───────────────────────────── 测试 ─────────────────────────────
+
+test "结果的 speech：统计照写，用了后备配音时多出原因与主配音的问题清单" {
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    const stats: speech.Stats = .{ .requested = 3, .cached = 1, .synthesized = 2, .backend = "local", .model = "Kokoro-82M-v1.1-zh" };
+    try std.testing.expectEqualStrings(
+        "{\"requested\":3,\"cached\":1,\"synthesized\":2,\"backend\":\"local\",\"model\":\"Kokoro-82M-v1.1-zh\",\"seconds\":0,\"fallback_used\":false}",
+        try common.stringify(arena, SpeechReport{ .stats = stats, .fallback = null }),
+    );
+    try std.testing.expectEqualStrings(
+        "{\"requested\":3,\"cached\":1,\"synthesized\":2,\"backend\":\"local\",\"model\":\"Kokoro-82M-v1.1-zh\",\"seconds\":0," ++
+            "\"fallback_used\":true,\"fallback_reason\":\"配音工作进程（command）启动失败：连不上\",\"primary_problems\":[\"配音工作进程（command）启动失败：连不上\",\"配音“s03-1”合成失败：超时\"]}",
+        try common.stringify(arena, SpeechReport{ .stats = stats, .fallback = .{
+            .reason = "配音工作进程（command）启动失败：连不上",
+            .primary_problems = &.{ "配音工作进程（command）启动失败：连不上", "配音“s03-1”合成失败：超时" },
+        } }),
+    );
 }
