@@ -21,5 +21,18 @@ pub fn build(b: *std.Build) void {
 
     const tests = b.addTest(.{ .root_module = root });
     const run_tests = b.addRunArtifact(tests);
-    b.step("test", "运行单元测试").dependOn(&run_tests.step);
+    const test_step = b.step("test", "运行单元测试");
+    test_step.dependOn(&run_tests.step);
+
+    // zzdev：维护用的命令行工具（示例曲库、地图预处理、样张、配音自检等），不给智能体用。
+    const dev_root = b.createModule(.{
+        .root_source_file = b.path("src/zzdev.zig"),
+        .target = target,
+        .optimize = optimize,
+        .link_libc = true,
+    });
+    const dev = b.addExecutable(.{ .name = "zzdev", .root_module = dev_root });
+    b.installArtifact(dev);
+    const dev_tests = b.addTest(.{ .root_module = dev_root });
+    test_step.dependOn(&b.addRunArtifact(dev_tests).step);
 }
