@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><radialGradient id="bg" cx="50%" cy="38%" r="78%"><stop offset="0" stop-color="#fbf8f1"/><stop offset="1" stop-color="#e3d7c0"/></radialGradient><radialGradient id="soft"><stop offset="0" stop-color="#2b2119" stop-opacity="0.30"/><stop offset="1" stop-color="#2b2119" stop-opacity="0"/></radialGradient></defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect x="96" y="54" width="303" height="46" rx="3" fill="#a3141c"/>
+<text x="112.0" y="87.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#ffffff" text-anchor="start">第一部分 · 消失的海</text>
+<text x="1824.0" y="86.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#6b6359" text-anchor="end">纸模沙盘 · 风格样张</text>
+<text x="96.0" y="196.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="58" font-weight="700" fill="#1d1a17" text-anchor="start">海是怎么干的</text>
+<rect x="137.5" y="321.5" width="555.0" height="465.0" rx="35.5" fill="#2b2119" fill-opacity="0.032"/>
+<rect x="142.8" y="326.8" width="544.5" height="454.5" rx="30.2" fill="#2b2119" fill-opacity="0.032"/>
+<rect x="148.0" y="332.0" width="534.0" height="444.0" rx="25.0" fill="#2b2119" fill-opacity="0.032"/>
+<rect x="153.2" y="337.2" width="523.5" height="433.5" rx="19.8" fill="#2b2119" fill-opacity="0.032"/>
+<rect x="158.5" y="342.5" width="513.0" height="423.0" rx="14.5" fill="#2b2119" fill-opacity="0.032"/>
+<rect x="163.8" y="347.8" width="502.5" height="412.5" rx="9.2" fill="#2b2119" fill-opacity="0.032"/>
+<rect x="169.0" y="353.0" width="492.0" height="402.0" rx="4.0" fill="#2b2119" fill-opacity="0.032"/>
+<polygon points="130.0,300.0 630.0,300.0 645.6,291.0 145.6,291.0" fill="#fdfcf9" stroke="#b2ada5" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="630.0,300.0 645.6,291.0 645.6,701.0 630.0,710.0" fill="#d1cdc6" stroke="#b2ada5" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="130.0,300.0 630.0,300.0 630.0,710.0 130.0,710.0" fill="#fbf8f1" stroke="#bdb8b0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="184.4" y="444.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#591c1a" text-anchor="start"><tspan font-size="130">1</tspan></text>
+<text x="183.4" y="444.6" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">1</tspan></text>
+<text x="182.3" y="445.2" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">1</tspan></text>
+<text x="181.3" y="445.8" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">1</tspan></text>
+<text x="180.2" y="446.4" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">1</tspan></text>
+<text x="179.2" y="447.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">1</tspan></text>
+<text x="178.2" y="447.6" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">1</tspan></text>
+<text x="177.1" y="448.2" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">1</tspan></text>
+<text x="176.1" y="448.8" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">1</tspan></text>
+<text x="175.0" y="449.4" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">1</tspan></text>
+<text x="174.0" y="450.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#a3141c" text-anchor="start"><tspan font-size="130">1</tspan></text>
+<text x="280.0" y="428.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="52" font-weight="700" fill="#1d1a17" text-anchor="start">上游引水</text>
+<rect x="174" y="490" width="412" height="2" fill="#b9ae9b"/>
+<text x="174.0" y="560.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="400" fill="#6b6359" text-anchor="start">两条河的水大量</text>
+<text x="174.0" y="612.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="400" fill="#6b6359" text-anchor="start">引去浇棉花和稻田</text>
+<rect x="716.2" y="385.2" width="532.5" height="442.5" rx="24.2" fill="#2b2119" fill-opacity="0.034"/>
+<rect x="719.6" y="388.6" width="525.8" height="435.8" rx="20.9" fill="#2b2119" fill-opacity="0.034"/>
+<rect x="723.0" y="392.0" width="519.0" height="429.0" rx="17.5" fill="#2b2119" fill-opacity="0.034"/>
+<rect x="726.4" y="395.4" width="512.2" height="422.2" rx="14.1" fill="#2b2119" fill-opacity="0.034"/>
+<rect x="729.8" y="398.8" width="505.5" height="415.5" rx="10.8" fill="#2b2119" fill-opacity="0.034"/>
+<rect x="733.1" y="402.1" width="498.8" height="408.8" rx="7.4" fill="#2b2119" fill-opacity="0.034"/>
+<rect x="736.5" y="405.5" width="492.0" height="402.0" rx="4.0" fill="#2b2119" fill-opacity="0.034"/>
+<polygon points="710.0,370.0 1210.0,370.0 1225.6,361.0 725.6,361.0" fill="#fdfcf9" stroke="#b2ada5" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1210.0,370.0 1225.6,361.0 1225.6,771.0 1210.0,780.0" fill="#d1cdc6" stroke="#b2ada5" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="710.0,370.0 1210.0,370.0 1210.0,780.0 710.0,780.0" fill="#fbf8f1" stroke="#bdb8b0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="764.4" y="514.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#591c1a" text-anchor="start"><tspan font-size="130">2</tspan></text>
+<text x="763.4" y="514.6" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">2</tspan></text>
+<text x="762.3" y="515.2" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">2</tspan></text>
+<text x="761.3" y="515.8" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">2</tspan></text>
+<text x="760.2" y="516.4" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">2</tspan></text>
+<text x="759.2" y="517.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">2</tspan></text>
+<text x="758.2" y="517.6" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">2</tspan></text>
+<text x="757.1" y="518.2" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">2</tspan></text>
+<text x="756.1" y="518.8" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">2</tspan></text>
+<text x="755.0" y="519.4" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">2</tspan></text>
+<text x="754.0" y="520.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#a3141c" text-anchor="start"><tspan font-size="130">2</tspan></text>
+<text x="860.0" y="498.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="52" font-weight="700" fill="#1d1a17" text-anchor="start">入湖锐减</text>
+<rect x="754" y="560" width="412" height="2" fill="#b9ae9b"/>
+<text x="754.0" y="630.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="400" fill="#6b6359" text-anchor="start">流到湖里的水</text>
+<text x="754.0" y="682.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="400" fill="#6b6359" text-anchor="start">一年比一年少</text>
+<rect x="1295.1" y="449.5" width="511.8" height="421.8" rx="13.9" fill="#2b2119" fill-opacity="0.039"/>
+<rect x="1296.8" y="451.1" width="508.5" height="418.5" rx="12.2" fill="#2b2119" fill-opacity="0.039"/>
+<rect x="1298.4" y="452.8" width="505.2" height="415.2" rx="10.6" fill="#2b2119" fill-opacity="0.039"/>
+<rect x="1300.0" y="454.4" width="501.9" height="411.9" rx="8.9" fill="#2b2119" fill-opacity="0.039"/>
+<rect x="1301.7" y="456.1" width="498.6" height="408.6" rx="7.3" fill="#2b2119" fill-opacity="0.039"/>
+<rect x="1303.3" y="457.8" width="495.3" height="405.3" rx="5.7" fill="#2b2119" fill-opacity="0.039"/>
+<rect x="1305.0" y="459.4" width="492.0" height="402.0" rx="4.0" fill="#2b2119" fill-opacity="0.039"/>
+<polygon points="1290.0,440.0 1790.0,440.0 1805.6,431.0 1305.6,431.0" fill="#fdfcf9" stroke="#b2ada5" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1790.0,440.0 1805.6,431.0 1805.6,841.0 1790.0,850.0" fill="#d1cdc6" stroke="#b2ada5" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1290.0,440.0 1790.0,440.0 1790.0,850.0 1290.0,850.0" fill="#fbf8f1" stroke="#bdb8b0" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="1344.4" y="584.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#591c1a" text-anchor="start"><tspan font-size="130">3</tspan></text>
+<text x="1343.4" y="584.6" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">3</tspan></text>
+<text x="1342.3" y="585.2" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">3</tspan></text>
+<text x="1341.3" y="585.8" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">3</tspan></text>
+<text x="1340.2" y="586.4" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">3</tspan></text>
+<text x="1339.2" y="587.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">3</tspan></text>
+<text x="1338.2" y="587.6" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">3</tspan></text>
+<text x="1337.1" y="588.2" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">3</tspan></text>
+<text x="1336.1" y="588.8" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">3</tspan></text>
+<text x="1335.0" y="589.4" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#6d1a1b" text-anchor="start"><tspan font-size="130">3</tspan></text>
+<text x="1334.0" y="590.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="130" font-weight="900" fill="#a3141c" text-anchor="start"><tspan font-size="130">3</tspan></text>
+<text x="1440.0" y="568.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="52" font-weight="700" fill="#1d1a17" text-anchor="start">越干越咸</text>
+<rect x="1334" y="630" width="412" height="2" fill="#b9ae9b"/>
+<text x="1334.0" y="700.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="400" fill="#6b6359" text-anchor="start">蒸发多于补给</text>
+<text x="1334.0" y="752.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="400" fill="#6b6359" text-anchor="start">湖面退缩、盐分变浓</text>
+<text x="96.0" y="900.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#6b6359" text-anchor="start">卡片离桌面越高，影子越远越淡；镜头平移时高的卡片移得多（视差）</text>
+<rect x="668" y="968" width="584" height="66" rx="6" fill="#1d1a17" fill-opacity="0.7"/>
+<text x="960.0" y="1014.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="40" font-weight="500" fill="#ffffff" text-anchor="middle">棉田越开越多，湖就越来越小</text>
+</svg>

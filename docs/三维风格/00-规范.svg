@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><radialGradient id="bg" cx="50%" cy="38%" r="78%"><stop offset="0" stop-color="#fbf8f1"/><stop offset="1" stop-color="#e3d7c0"/></radialGradient><radialGradient id="soft"><stop offset="0" stop-color="#2b2119" stop-opacity="0.30"/><stop offset="1" stop-color="#2b2119" stop-opacity="0"/></radialGradient></defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<text x="96.0" y="120.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="60" font-weight="900" fill="#1d1a17" text-anchor="start">纸模沙盘 · 风格规范</text>
+<text x="100.0" y="172.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="400" fill="#6b6359" text-anchor="start">所有物件像桌上的纸板模型；同一台轴测相机、同一盏灯；字留在屏幕平面。</text>
+<rect x="96" y="220" width="860" height="380" rx="10" fill="#fbf8f1" fill-opacity="0.55" stroke="#b9ae9b" stroke-width="1.2"/>
+<text x="124.0" y="270.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="34" font-weight="700" fill="#1d1a17" text-anchor="start">① 相机与光</text>
+<polygon points="330.0,440.0 413.1,488.0 449.7,526.4 366.6,574.4 283.4,526.4 246.9,488.0" fill="#2b2119" fill-opacity="0.16"/>
+<polygon points="413.1,488.0 330.0,536.0 330.0,440.0 413.1,392.0" fill="#88171b" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="246.9,488.0 330.0,536.0 330.0,440.0 246.9,392.0" fill="#9b151c" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="330.0,344.0 413.1,392.0 330.0,440.0 246.9,392.0" fill="#a3141c" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="246.9" y1="392.0" x2="330.0" y2="440.0" stroke="#d18a8e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="413.1" y1="392.0" x2="330.0" y2="440.0" stroke="#d18a8e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="470.0" y1="540.0" x2="518.5" y2="568.0" stroke="#5d6b74" stroke-width="2.4" stroke-linecap="round"/>
+<text x="528.5" y="578.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#5d6b74" text-anchor="start">x</text>
+<line x1="470.0" y1="540.0" x2="421.5" y2="568.0" stroke="#5d6b74" stroke-width="2.4" stroke-linecap="round"/>
+<text x="397.5" y="578.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#5d6b74" text-anchor="start">y</text>
+<line x1="470.0" y1="540.0" x2="470.0" y2="484.0" stroke="#5d6b74" stroke-width="2.4" stroke-linecap="round"/>
+<text x="462.0" y="474.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#5d6b74" text-anchor="start">z</text>
+<line x1="150.0" y1="300.0" x2="205.0" y2="345.0" stroke="#c8923a" stroke-width="4" stroke-linecap="round"/>
+<polygon points="212,351 194,346 203,333" fill="#c8923a"/>
+<text x="128.0" y="310.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#c8923a" text-anchor="start">光</text>
+<rect x="560" y="292" width="34" height="34" rx="4" fill="#a3141c"/>
+<text x="610.0" y="320.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#1d1a17" text-anchor="start">顶面</text>
+<text x="720.0" y="320.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#6b6359" text-anchor="start">本色</text>
+<rect x="560" y="350" width="34" height="34" rx="4" fill="#9b151c"/>
+<text x="610.0" y="378.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#1d1a17" text-anchor="start">左前面</text>
+<text x="720.0" y="378.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#6b6359" text-anchor="start">混 6% 深褐</text>
+<rect x="560" y="408" width="34" height="34" rx="4" fill="#88171b"/>
+<text x="610.0" y="436.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#1d1a17" text-anchor="start">右前面</text>
+<text x="720.0" y="436.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#6b6359" text-anchor="start">混 22% 深褐</text>
+<rect x="560" y="466" width="34" height="34" rx="4" fill="#2b2119" fill-opacity="0.3"/>
+<text x="610.0" y="494.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#1d1a17" text-anchor="start">影子</text>
+<text x="720.0" y="494.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#6b6359" text-anchor="start">深褐 15%，落右下</text>
+<text x="560.0" y="565.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#6b6359" text-anchor="start">等轴测，x、y 轴各偏 30°，无透视</text>
+<rect x="980" y="220" width="844" height="380" rx="10" fill="#fbf8f1" fill-opacity="0.55" stroke="#b9ae9b" stroke-width="1.2"/>
+<text x="1008.0" y="270.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="34" font-weight="700" fill="#1d1a17" text-anchor="start">② 色板（沿用报纸配色）</text>
+<polygon points="1109.8,353.0 1070.0,376.0 1070.0,320.8 1109.8,297.8" fill="#88171b" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1030.2,353.0 1070.0,376.0 1070.0,320.8 1030.2,297.8" fill="#9b151c" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1070.0,274.8 1109.8,297.8 1070.0,320.8 1030.2,297.8" fill="#a3141c" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="1030.2" y1="297.8" x2="1070.0" y2="320.8" stroke="#d18a8e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1109.8" y1="297.8" x2="1070.0" y2="320.8" stroke="#d18a8e" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1070.0" y="450.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1d1a17" text-anchor="middle">报纸红</text>
+<text x="1070.0" y="480.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#6b6359" text-anchor="middle">#a3141c</text>
+<polygon points="1217.8,353.0 1178.0,376.0 1178.0,320.8 1217.8,297.8" fill="#c9c3b9" stroke="#908980" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1138.2,353.0 1178.0,376.0 1178.0,320.8 1138.2,297.8" fill="#e9e4d9" stroke="#908980" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1178.0,274.8 1217.8,297.8 1178.0,320.8 1138.2,297.8" fill="#f6f1e6" stroke="#908980" stroke-width="1" stroke-linejoin="round"/>
+<line x1="1138.2" y1="297.8" x2="1178.0" y2="320.8" stroke="#faf8f2" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1217.8" y1="297.8" x2="1178.0" y2="320.8" stroke="#faf8f2" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1178.0" y="450.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1d1a17" text-anchor="middle">纸</text>
+<text x="1178.0" y="480.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#6b6359" text-anchor="middle">#f6f1e6</text>
+<polygon points="1325.8,353.0 1286.0,376.0 1286.0,320.8 1325.8,297.8" fill="#c0b5a1" stroke="#8a8070" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1246.2,353.0 1286.0,376.0 1286.0,320.8 1246.2,297.8" fill="#ded3bd" stroke="#8a8070" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1286.0,274.8 1325.8,297.8 1286.0,320.8 1246.2,297.8" fill="#eadfc8" stroke="#8a8070" stroke-width="1" stroke-linejoin="round"/>
+<line x1="1246.2" y1="297.8" x2="1286.0" y2="320.8" stroke="#f4efe4" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1325.8" y1="297.8" x2="1286.0" y2="320.8" stroke="#f4efe4" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1286.0" y="450.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1d1a17" text-anchor="middle">底板</text>
+<text x="1286.0" y="480.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#6b6359" text-anchor="middle">#eadfc8</text>
+<polygon points="1433.8,353.0 1394.0,376.0 1394.0,320.8 1433.8,297.8" fill="#6c8b96" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1354.2,353.0 1394.0,376.0 1394.0,320.8 1354.2,297.8" fill="#7aa0b0" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1394.0,274.8 1433.8,297.8 1394.0,320.8 1354.2,297.8" fill="#7fa9ba" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="1354.2" y1="297.8" x2="1394.0" y2="320.8" stroke="#bfd4dc" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1433.8" y1="297.8" x2="1394.0" y2="320.8" stroke="#bfd4dc" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1394.0" y="450.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1d1a17" text-anchor="middle">水</text>
+<text x="1394.0" y="480.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#6b6359" text-anchor="middle">#7fa9ba</text>
+<polygon points="1541.8,353.0 1502.0,376.0 1502.0,320.8 1541.8,297.8" fill="#a57933" stroke="#7a5a2a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1462.2,353.0 1502.0,376.0 1502.0,320.8 1462.2,297.8" fill="#be8b38" stroke="#7a5a2a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1502.0,274.8 1541.8,297.8 1502.0,320.8 1462.2,297.8" fill="#c8923a" stroke="#7a5a2a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="1462.2" y1="297.8" x2="1502.0" y2="320.8" stroke="#e4c89c" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1541.8" y1="297.8" x2="1502.0" y2="320.8" stroke="#e4c89c" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1502.0" y="450.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1d1a17" text-anchor="middle">赭</text>
+<text x="1502.0" y="480.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#6b6359" text-anchor="middle">#c8923a</text>
+<polygon points="1649.8,353.0 1610.0,376.0 1610.0,320.8 1649.8,297.8" fill="#525b60" stroke="#444646" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1570.2,353.0 1610.0,376.0 1610.0,320.8 1570.2,297.8" fill="#5a666e" stroke="#444646" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1610.0,274.8 1649.8,297.8 1610.0,320.8 1570.2,297.8" fill="#5d6b74" stroke="#444646" stroke-width="1" stroke-linejoin="round"/>
+<line x1="1570.2" y1="297.8" x2="1610.0" y2="320.8" stroke="#aeb5ba" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1649.8" y1="297.8" x2="1610.0" y2="320.8" stroke="#aeb5ba" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1610.0" y="450.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1d1a17" text-anchor="middle">石板</text>
+<text x="1610.0" y="480.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#6b6359" text-anchor="middle">#5d6b74</text>
+<polygon points="1757.8,353.0 1718.0,376.0 1718.0,320.8 1757.8,297.8" fill="#797f52" stroke="#5d5e3e" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1678.2,353.0 1718.0,376.0 1718.0,320.8 1678.2,297.8" fill="#89925d" stroke="#5d5e3e" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1718.0,274.8 1757.8,297.8 1718.0,320.8 1678.2,297.8" fill="#8f9a62" stroke="#5d5e3e" stroke-width="1" stroke-linejoin="round"/>
+<line x1="1678.2" y1="297.8" x2="1718.0" y2="320.8" stroke="#c7ccb0" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1757.8" y1="297.8" x2="1718.0" y2="320.8" stroke="#c7ccb0" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1718.0" y="450.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1d1a17" text-anchor="middle">橄榄</text>
+<text x="1718.0" y="480.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#6b6359" text-anchor="middle">#8f9a62</text>
+<text x="1008.0" y="560.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#6b6359" text-anchor="start">暗面不加黑，往深褐 #2b2119 里混；高光只给顶面两条前棱。</text>
+<rect x="96" y="630" width="860" height="300" rx="10" fill="#fbf8f1" fill-opacity="0.55" stroke="#b9ae9b" stroke-width="1.2"/>
+<text x="124.0" y="680.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="34" font-weight="700" fill="#1d1a17" text-anchor="start">③ 字留在屏幕平面</text>
+<polygon points="250.0,770.0 319.3,810.0 346.0,838.0 276.7,878.0 207.4,838.0 180.7,810.0" fill="#2b2119" fill-opacity="0.15"/>
+<polygon points="319.3,810.0 250.0,850.0 250.0,780.0 319.3,740.0" fill="#6c8b96" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="180.7,810.0 250.0,850.0 250.0,780.0 180.7,740.0" fill="#7aa0b0" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="250.0,700.0 319.3,740.0 250.0,780.0 180.7,740.0" fill="#7fa9ba" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="180.7" y1="740.0" x2="250.0" y2="780.0" stroke="#bfd4dc" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="319.3" y1="740.0" x2="250.0" y2="780.0" stroke="#bfd4dc" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="250.0" y1="740.0" x2="380.0" y2="705.0" stroke="#1d1a17" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="250.0" cy="740.0" r="5" fill="#fbf8f1" stroke="#1d1a17" stroke-width="2"/>
+<text x="390.0" y="714.1" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#1d1a17" text-anchor="start" stroke="#f6f1e6" stroke-width="5.2" stroke-linejoin="round" paint-order="stroke">平放，引线连过去</text>
+<text x="110.0" y="905.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#2f6b3a" text-anchor="start">✓ 读得清，版式检查照旧</text>
+<polygon points="829.3,810.0 760.0,850.0 760.0,780.0 829.3,740.0" fill="#6c8b96" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="690.7,810.0 760.0,850.0 760.0,780.0 690.7,740.0" fill="#7aa0b0" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="760.0,700.0 829.3,740.0 760.0,780.0 690.7,740.0" fill="#7fa9ba" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="690.7" y1="740.0" x2="760.0" y2="780.0" stroke="#bfd4dc" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="829.3" y1="740.0" x2="760.0" y2="780.0" stroke="#bfd4dc" stroke-width="1.6" stroke-linecap="round"/>
+<text font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1d1a17" transform="matrix(0.866,0.5,0,1,697.2,776.2)">贴斜面</text>
+<text x="660.0" y="905.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#a3141c" text-anchor="start">✗ 歪斜难读</text>
+<rect x="980" y="630" width="844" height="300" rx="10" fill="#fbf8f1" fill-opacity="0.55" stroke="#b9ae9b" stroke-width="1.2"/>
+<text x="1008.0" y="680.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="34" font-weight="700" fill="#1d1a17" text-anchor="start">④ 动作</text>
+<polygon points="1110.0,770.0 1153.3,795.0 1110.0,820.0 1066.7,795.0" fill="#2b2119" fill-opacity="0.1"/>
+<polygon points="1153.3,795.0 1110.0,820.0 1110.0,775.0 1153.3,750.0" fill="#88171b" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1066.7,795.0 1110.0,820.0 1110.0,775.0 1066.7,750.0" fill="#9b151c" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1110.0,725.0 1153.3,750.0 1110.0,775.0 1066.7,750.0" fill="#a3141c" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="1066.7" y1="750.0" x2="1110.0" y2="775.0" stroke="#d18a8e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1153.3" y1="750.0" x2="1110.0" y2="775.0" stroke="#d18a8e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1066.7" y1="750.0" x2="1066.7" y2="695.0" stroke="#a3141c" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 6"/>
+<line x1="1110.0" y1="775.0" x2="1110.0" y2="720.0" stroke="#a3141c" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 6"/>
+<line x1="1153.3" y1="750.0" x2="1153.3" y2="695.0" stroke="#a3141c" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 6"/>
+<polyline points="1066.7,695.0 1110.0,720.0 1153.3,695.0 1110.0,670.0 1066.7,695.0" fill="none" stroke="#a3141c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<text x="1110.0" y="900.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1d1a17" text-anchor="middle">长出：自下而上</text>
+<ellipse cx="1380" cy="838" rx="55" ry="20" fill="#2b2119" fill-opacity="0.16"/>
+<polygon points="1423.3,725.0 1380.0,750.0 1380.0,715.0 1423.3,690.0" fill="#a57933" stroke="#7a5a2a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1336.7,725.0 1380.0,750.0 1380.0,715.0 1336.7,690.0" fill="#be8b38" stroke="#7a5a2a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1380.0,665.0 1423.3,690.0 1380.0,715.0 1336.7,690.0" fill="#c8923a" stroke="#7a5a2a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="1336.7" y1="690.0" x2="1380.0" y2="715.0" stroke="#e4c89c" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1423.3" y1="690.0" x2="1380.0" y2="715.0" stroke="#e4c89c" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1350.0" y1="735.0" x2="1350.0" y2="790.0" stroke="#6b6359" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 6"/>
+<line x1="1380.0" y1="735.0" x2="1380.0" y2="790.0" stroke="#6b6359" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 6"/>
+<line x1="1410.0" y1="735.0" x2="1410.0" y2="790.0" stroke="#6b6359" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 6"/>
+<text x="1380.0" y="900.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1d1a17" text-anchor="middle">落下：带影子，轻弹</text>
+<rect x="1560" y="700" width="120" height="70" rx="6" fill="#5d6b74" fill-opacity="0.35"/>
+<line x1="1695.0" y1="735.0" x2="1725.0" y2="735.0" stroke="#1d1a17" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="1735,735 1723,728 1723,742" fill="#1d1a17"/>
+<text x="1620.0" y="746.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">远</text>
+<rect x="1586" y="750" width="120" height="70" rx="6" fill="#5d6b74" fill-opacity="0.6"/>
+<line x1="1721.0" y1="785.0" x2="1781.0" y2="785.0" stroke="#1d1a17" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="1791,785 1779,778 1779,792" fill="#1d1a17"/>
+<text x="1646.0" y="796.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">中</text>
+<rect x="1612" y="800" width="120" height="70" rx="6" fill="#5d6b74" fill-opacity="0.95"/>
+<line x1="1747.0" y1="835.0" x2="1842.0" y2="835.0" stroke="#1d1a17" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="1852,835 1840,828 1840,842" fill="#1d1a17"/>
+<text x="1672.0" y="846.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">近</text>
+<text x="1700.0" y="900.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1d1a17" text-anchor="middle">视差：近快远慢</text>
+<text x="96.0" y="1010.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#6b6359" text-anchor="start">只用多边形、渐变、透明度；没有模糊和滤镜，Typst 能照画。数据为示例。</text>
+</svg>

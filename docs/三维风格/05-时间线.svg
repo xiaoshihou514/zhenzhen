@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><radialGradient id="bg" cx="50%" cy="38%" r="78%"><stop offset="0" stop-color="#fbf8f1"/><stop offset="1" stop-color="#e3d7c0"/></radialGradient><radialGradient id="soft"><stop offset="0" stop-color="#2b2119" stop-opacity="0.30"/><stop offset="1" stop-color="#2b2119" stop-opacity="0"/></radialGradient></defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect x="96" y="54" width="303" height="46" rx="3" fill="#a3141c"/>
+<text x="112.0" y="87.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#ffffff" text-anchor="start">第一部分 · 消失的海</text>
+<text x="1824.0" y="86.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#6b6359" text-anchor="end">纸模沙盘 · 风格样张</text>
+<text x="96.0" y="196.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="58" font-weight="700" fill="#1d1a17" text-anchor="start">咸海的半个世纪</text>
+<ellipse cx="1040" cy="930" rx="560" ry="50" fill="url(#soft)"/>
+<polygon points="1378.6,771.2 1228.2,858.0 1228.2,836.3 1378.6,749.5" fill="#c0b5a1" stroke="#8a8070" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="449.7,408.5 1228.2,858.0 1228.2,836.3 449.7,386.8" fill="#ded3bd" stroke="#8a8070" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="449.7,397.7 1228.2,847.1 1378.6,760.4" fill="none" stroke="#b1a694" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7"/>
+<polygon points="600.0,300.0 1378.6,749.5 1228.2,836.3 449.7,386.8" fill="#eadfc8" stroke="#8a8070" stroke-width="1" stroke-linejoin="round"/>
+<line x1="449.7" y1="386.8" x2="1228.2" y2="836.3" stroke="#f4efe4" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1378.6" y1="749.5" x2="1228.2" y2="836.3" stroke="#f4efe4" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="667.1" y1="425.6" x2="742.3" y2="469.0" stroke="#a79c8b" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+<line x1="876.5" y1="546.5" x2="951.7" y2="589.8" stroke="#a79c8b" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+<line x1="1085.9" y1="667.4" x2="1161.1" y2="710.8" stroke="#a79c8b" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+<polygon points="600.0,318.6 718.1,386.8 746.5,416.6 628.4,484.8 510.2,416.6 481.9,386.8" fill="#2b2119" fill-opacity="0.15"/>
+<polygon points="718.1,386.8 600.0,455.0 600.0,447.6 718.1,379.4" fill="#c1b9a9" stroke="#8c8276" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="481.9,386.8 600.0,455.0 600.0,447.6 481.9,379.4" fill="#e0d8c6" stroke="#8c8276" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="600.0,311.2 718.1,379.4 600.0,447.6 481.9,379.4" fill="#ece4d2" stroke="#8c8276" stroke-width="1" stroke-linejoin="round"/>
+<line x1="481.9" y1="379.4" x2="600.0" y2="447.6" stroke="#f6f2e8" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="718.1" y1="379.4" x2="600.0" y2="447.6" stroke="#f6f2e8" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="600.0,317.3 707.4,379.3 600.0,441.3 492.6,379.3" fill="#ebe6da" stroke="#d6cfbf" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="718.1,379.4 712.8,382.5 712.8,311.2 718.1,308.1" fill="#cdc8c1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="594.6,314.3 712.8,382.5 712.8,311.2 594.6,243.0" fill="#eeeae3" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="600.0,239.9 718.1,308.1 712.8,311.2 594.6,243.0" fill="#fbf8f1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="600.0,317.4 487.2,382.5 487.2,311.2 600.0,246.1" fill="#cdc8c1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="481.9,379.4 487.2,382.5 487.2,311.2 481.9,308.1" fill="#eeeae3" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="594.6,243.0 600.0,246.1 487.2,311.2 481.9,308.1" fill="#fbf8f1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="707.4,379.4 600.0,441.4 600.0,379.4 707.4,317.4" fill="#6c8b96" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="492.6,379.4 600.0,441.4 600.0,379.4 492.6,317.4" fill="#7aa0b0" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="600.0,255.4 707.4,317.4 600.0,379.4 492.6,317.4" fill="#92b6c4" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="492.6" y1="317.4" x2="600.0" y2="379.4" stroke="#c8dae2" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="707.4" y1="317.4" x2="600.0" y2="379.4" stroke="#c8dae2" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="718.1,379.4 600.0,447.6 600.0,376.3 718.1,308.1" fill="#ffffff" stroke="#9d9790" stroke-width="1.2" stroke-linejoin="round" fill-opacity="0.18"/>
+<polygon points="481.9,379.4 600.0,447.6 600.0,376.3 481.9,308.1" fill="#ffffff" stroke="#9d9790" stroke-width="1.2" stroke-linejoin="round" fill-opacity="0.24"/>
+<polyline points="600.0,239.9 718.1,308.1 600.0,376.3 481.9,308.1 600.0,239.9" fill="none" stroke="#9d9790" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="724.1" y1="304.1" x2="764.1" y2="268.1" stroke="#1d1a17" stroke-width="1.6" stroke-linecap="round"/>
+<text x="770.1" y="236.1" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="50" font-weight="700" fill="#a3141c" text-anchor="start">1960</text>
+<text x="770.1" y="276.1" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="500" fill="#1d1a17" text-anchor="start" stroke="#f6f1e6" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">大规模引水种棉开始</text>
+<polygon points="809.4,439.5 927.5,507.7 955.9,537.5 837.8,605.7 719.6,537.5 691.3,507.7" fill="#2b2119" fill-opacity="0.15"/>
+<polygon points="927.5,507.7 809.4,575.9 809.4,568.5 927.5,500.3" fill="#c1b9a9" stroke="#8c8276" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="691.3,507.7 809.4,575.9 809.4,568.5 691.3,500.3" fill="#e0d8c6" stroke="#8c8276" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="809.4,432.1 927.5,500.3 809.4,568.5 691.3,500.3" fill="#ece4d2" stroke="#8c8276" stroke-width="1" stroke-linejoin="round"/>
+<line x1="691.3" y1="500.3" x2="809.4" y2="568.5" stroke="#f6f2e8" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="927.5" y1="500.3" x2="809.4" y2="568.5" stroke="#f6f2e8" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="809.4,438.2 916.8,500.2 809.4,562.2 702.0,500.2" fill="#ebe6da" stroke="#d6cfbf" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="927.5,500.3 922.2,503.4 922.2,432.1 927.5,429.0" fill="#cdc8c1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="804.0,435.2 922.2,503.4 922.2,432.1 804.0,363.9" fill="#eeeae3" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="809.4,360.8 927.5,429.0 922.2,432.1 804.0,363.9" fill="#fbf8f1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="809.4,438.3 696.6,503.4 696.6,432.1 809.4,367.0" fill="#cdc8c1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="691.3,500.3 696.6,503.4 696.6,432.1 691.3,429.0" fill="#eeeae3" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="804.0,363.9 809.4,367.0 696.6,432.1 691.3,429.0" fill="#fbf8f1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="849.7,461.5 742.3,523.5 742.3,495.6 849.7,433.6" fill="#6c8b96" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="702.0,500.3 742.3,523.5 742.3,495.6 702.0,472.4" fill="#7aa0b0" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="809.4,410.4 849.7,433.6 742.3,495.6 702.0,472.4" fill="#92b6c4" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="702.0" y1="472.4" x2="742.3" y2="495.6" stroke="#c8dae2" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="849.7" y1="433.6" x2="742.3" y2="495.6" stroke="#c8dae2" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="898.0,511.1 809.4,562.3 809.4,542.4 898.0,491.3" fill="#6c8b96" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="763.8,535.9 809.4,562.3 809.4,542.4 763.8,516.1" fill="#7aa0b0" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="852.4,464.9 898.0,491.3 809.4,542.4 763.8,516.1" fill="#92b6c4" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="763.8" y1="516.1" x2="809.4" y2="542.4" stroke="#c8dae2" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="898.0" y1="491.3" x2="809.4" y2="542.4" stroke="#c8dae2" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="927.5,500.3 809.4,568.5 809.4,497.2 927.5,429.0" fill="#ffffff" stroke="#9d9790" stroke-width="1.2" stroke-linejoin="round" fill-opacity="0.18"/>
+<polygon points="691.3,500.3 809.4,568.5 809.4,497.2 691.3,429.0" fill="#ffffff" stroke="#9d9790" stroke-width="1.2" stroke-linejoin="round" fill-opacity="0.24"/>
+<polyline points="809.4,360.8 927.5,429.0 809.4,497.2 691.3,429.0 809.4,360.8" fill="none" stroke="#9d9790" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="933.5" y1="425.0" x2="973.5" y2="389.0" stroke="#1d1a17" stroke-width="1.6" stroke-linecap="round"/>
+<text x="979.5" y="357.0" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="50" font-weight="700" fill="#a3141c" text-anchor="start">1987</text>
+<text x="979.5" y="397.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="500" fill="#1d1a17" text-anchor="start" stroke="#f6f1e6" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">湖面退缩，分成南北两片</text>
+<polygon points="1018.8,560.4 1136.9,628.6 1165.3,658.4 1047.2,726.6 929.0,658.4 900.7,628.6" fill="#2b2119" fill-opacity="0.15"/>
+<polygon points="1136.9,628.6 1018.8,696.8 1018.8,689.4 1136.9,621.2" fill="#c1b9a9" stroke="#8c8276" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="900.7,628.6 1018.8,696.8 1018.8,689.4 900.7,621.2" fill="#e0d8c6" stroke="#8c8276" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1018.8,553.0 1136.9,621.2 1018.8,689.4 900.7,621.2" fill="#ece4d2" stroke="#8c8276" stroke-width="1" stroke-linejoin="round"/>
+<line x1="900.7" y1="621.2" x2="1018.8" y2="689.4" stroke="#f6f2e8" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1136.9" y1="621.2" x2="1018.8" y2="689.4" stroke="#f6f2e8" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="1018.8,559.1 1126.2,621.1 1018.8,683.1 911.4,621.1" fill="#ebe6da" stroke="#d6cfbf" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1136.9,621.2 1131.6,624.3 1131.6,553.0 1136.9,549.9" fill="#cdc8c1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1013.4,556.1 1131.6,624.3 1131.6,553.0 1013.4,484.8" fill="#eeeae3" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1018.8,481.7 1136.9,549.9 1131.6,553.0 1013.4,484.8" fill="#fbf8f1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1018.8,559.2 906.1,624.3 906.1,553.0 1018.8,487.9" fill="#cdc8c1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="900.7,621.2 906.1,624.3 906.1,553.0 900.7,549.9" fill="#eeeae3" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1013.4,484.8 1018.8,487.9 906.1,553.0 900.7,549.9" fill="#fbf8f1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1059.1,582.4 951.7,644.4 951.7,606.0 1059.1,544.0" fill="#6c8b96" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="911.4,621.2 951.7,644.4 951.7,606.0 911.4,582.7" fill="#7aa0b0" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1018.8,520.7 1059.1,544.0 951.7,606.0 911.4,582.7" fill="#92b6c4" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="911.4" y1="582.7" x2="951.7" y2="606.0" stroke="#c8dae2" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1059.1" y1="544.0" x2="951.7" y2="606.0" stroke="#c8dae2" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="1071.4,589.5 964.0,651.5 964.0,608.1 1071.4,546.1" fill="#88171b" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="954.4,646.0 964.0,651.5 964.0,608.1 954.4,602.6" fill="#9b151c" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1061.8,540.6 1071.4,546.1 964.0,608.1 954.4,602.6" fill="#a3141c" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="954.4" y1="602.6" x2="964.0" y2="608.1" stroke="#d18a8e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1071.4" y1="546.1" x2="964.0" y2="608.1" stroke="#d18a8e" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="1094.0,639.8 1018.8,683.2 1018.8,670.8 1094.0,627.4" fill="#6c8b96" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="978.5,659.9 1018.8,683.2 1018.8,670.8 978.5,647.5" fill="#7aa0b0" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1053.7,604.1 1094.0,627.4 1018.8,670.8 978.5,647.5" fill="#92b6c4" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="978.5" y1="647.5" x2="1018.8" y2="670.8" stroke="#c8dae2" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1094.0" y1="627.4" x2="1018.8" y2="670.8" stroke="#c8dae2" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="1136.9,621.2 1018.8,689.4 1018.8,618.1 1136.9,549.9" fill="#ffffff" stroke="#9d9790" stroke-width="1.2" stroke-linejoin="round" fill-opacity="0.18"/>
+<polygon points="900.7,621.2 1018.8,689.4 1018.8,618.1 900.7,549.9" fill="#ffffff" stroke="#9d9790" stroke-width="1.2" stroke-linejoin="round" fill-opacity="0.24"/>
+<polyline points="1018.8,481.7 1136.9,549.9 1018.8,618.1 900.7,549.9 1018.8,481.7" fill="none" stroke="#9d9790" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1142.9" y1="545.9" x2="1182.9" y2="509.9" stroke="#1d1a17" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1188.9" y="477.9" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="50" font-weight="700" fill="#a3141c" text-anchor="start">2005</text>
+<text x="1188.9" y="517.9" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="500" fill="#1d1a17" text-anchor="start" stroke="#f6f1e6" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">北面筑坝，北咸海回升</text>
+<polygon points="1228.2,681.3 1346.3,749.5 1374.7,779.3 1256.6,847.5 1138.4,779.3 1110.1,749.5" fill="#2b2119" fill-opacity="0.15"/>
+<polygon points="1346.3,749.5 1228.2,817.7 1228.2,810.3 1346.3,742.1" fill="#c1b9a9" stroke="#8c8276" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1110.1,749.5 1228.2,817.7 1228.2,810.3 1110.1,742.1" fill="#e0d8c6" stroke="#8c8276" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1228.2,673.9 1346.3,742.1 1228.2,810.3 1110.1,742.1" fill="#ece4d2" stroke="#8c8276" stroke-width="1" stroke-linejoin="round"/>
+<line x1="1110.1" y1="742.1" x2="1228.2" y2="810.3" stroke="#f6f2e8" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1346.3" y1="742.1" x2="1228.2" y2="810.3" stroke="#f6f2e8" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="1228.2,680.0 1335.6,742.0 1228.2,804.0 1120.8,742.0" fill="#ebe6da" stroke="#d6cfbf" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1346.3,742.1 1341.0,745.2 1341.0,673.9 1346.3,670.8" fill="#cdc8c1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1222.8,677.0 1341.0,745.2 1341.0,673.9 1222.8,605.7" fill="#eeeae3" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1228.2,602.6 1346.3,670.8 1341.0,673.9 1222.8,605.7" fill="#fbf8f1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1228.2,680.1 1115.5,745.2 1115.5,673.9 1228.2,608.8" fill="#cdc8c1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1110.1,742.1 1115.5,745.2 1115.5,673.9 1110.1,670.8" fill="#eeeae3" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1222.8,605.7 1228.2,608.8 1115.5,673.9 1110.1,670.8" fill="#fbf8f1" stroke="#938c85" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1268.5,703.3 1161.1,765.3 1161.1,726.9 1268.5,664.9" fill="#6c8b96" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1120.8,742.1 1161.1,765.3 1161.1,726.9 1120.8,703.6" fill="#7aa0b0" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1228.2,641.6 1268.5,664.9 1161.1,726.9 1120.8,703.6" fill="#92b6c4" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="1120.8" y1="703.6" x2="1161.1" y2="726.9" stroke="#c8dae2" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1268.5" y1="664.9" x2="1161.1" y2="726.9" stroke="#c8dae2" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="1280.8,710.4 1173.4,772.4 1173.4,729.0 1280.8,667.0" fill="#88171b" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1163.8,766.9 1173.4,772.4 1173.4,729.0 1163.8,723.5" fill="#9b151c" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1271.2,661.5 1280.8,667.0 1173.4,729.0 1163.8,723.5" fill="#a3141c" stroke="#671a1a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="1163.8" y1="723.5" x2="1173.4" y2="729.0" stroke="#d18a8e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1280.8" y1="667.0" x2="1173.4" y2="729.0" stroke="#d18a8e" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="1263.1,783.9 1228.2,804.1 1228.2,797.9 1263.1,777.7" fill="#6c8b96" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1206.7,791.7 1228.2,804.1 1228.2,797.9 1206.7,785.5" fill="#7aa0b0" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1241.6,765.3 1263.1,777.7 1228.2,797.9 1206.7,785.5" fill="#92b6c4" stroke="#55656a" stroke-width="1" stroke-linejoin="round"/>
+<line x1="1206.7" y1="785.5" x2="1228.2" y2="797.9" stroke="#c8dae2" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="1263.1" y1="777.7" x2="1228.2" y2="797.9" stroke="#c8dae2" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="1346.3,742.1 1228.2,810.3 1228.2,739.0 1346.3,670.8" fill="#ffffff" stroke="#9d9790" stroke-width="1.2" stroke-linejoin="round" fill-opacity="0.18"/>
+<polygon points="1110.1,742.1 1228.2,810.3 1228.2,739.0 1110.1,670.8" fill="#ffffff" stroke="#9d9790" stroke-width="1.2" stroke-linejoin="round" fill-opacity="0.24"/>
+<polyline points="1228.2,602.6 1346.3,670.8 1228.2,739.0 1110.1,670.8 1228.2,602.6" fill="none" stroke="#9d9790" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1352.3" y1="666.8" x2="1392.3" y2="630.8" stroke="#1d1a17" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1398.3" y="598.8" font-family="Noto Serif, Source Han Serif SC, Source Han Serif CN, Noto Serif CJK SC, serif" font-size="50" font-weight="700" fill="#a3141c" text-anchor="start">2014</text>
+<text x="1398.3" y="638.8" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="500" fill="#1d1a17" text-anchor="start" stroke="#f6f1e6" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">南咸海东盆地第一次干涸</text>
+<text x="96.0" y="930.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#6b6359" text-anchor="start">示例：年份与事件按公开报道整理，样张未逐项核对</text>
+<rect x="428" y="968" width="1064" height="66" rx="6" fill="#1d1a17" fill-opacity="0.7"/>
+<text x="960.0" y="1014.0" font-family="Noto Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" font-size="40" font-weight="500" fill="#ffffff" text-anchor="middle">从开始大规模引水，到东盆地第一次见底，用了五十多年</text>
+</svg>
