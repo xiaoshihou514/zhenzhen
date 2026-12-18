@@ -1,7 +1,7 @@
 {
   "speech": {
-    "model": "Ming-3.0-tts-0.5B",
-    "worker": "$ZZ_ROOT/worker/ming/run.sh",
+    "model": "Ming-3.0-tts-0.5B-cuda",
+    "worker": "$ZZ_ROOT/native/ming/run.sh",
     "device": "cuda",
     "voices": {
       "anchor": "灵心恬_中性",

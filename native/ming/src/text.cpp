@@ -46,6 +46,38 @@ void replace_all(std::string& s, const std::string& a, const std::string& b) {
 
 size_t count_chars(const std::string& s) { return utf8_decode(s).size(); }
 
+int spoken_chars(const std::string& s) {
+  int n = 0;
+  for (auto [c, _] : utf8_decode(s))
+    if (is_han(c) || ascii_alnum(c)) n++;
+  return n;
+}
+
+std::vector<std::string> split_clauses(const std::string& s) {
+  auto cps = utf8_decode(s);
+  auto at = [&](size_t k) { return k < cps.size() ? cps[k].second : s.size(); };
+  auto punct = [](unsigned c) {
+    return c == 0xFF0C || c == 0x3002 || c == 0xFF01 || c == 0xFF1F || c == 0xFF1B || c == 0xFF1A || c == 0x3001 ||
+           c == ',' || c == ';' || c == ':' || c == '!' || c == '?';
+  };
+  std::vector<std::string> out;
+  size_t a = 0;
+  for (size_t k = 0; k < cps.size(); k++)
+    if (punct(cps[k].first)) {
+      std::string piece = s.substr(at(a), at(k + 1) - at(a));
+      if (spoken_chars(piece) > 0) out.push_back(piece);
+      else if (!out.empty()) out.back() += piece;
+      a = k + 1;
+    }
+  if (a < cps.size()) {
+    std::string piece = s.substr(at(a));
+    if (spoken_chars(piece) > 0) out.push_back(piece);
+    else if (!out.empty()) out.back() += piece;
+  }
+  if (out.empty()) out.push_back(s);
+  return out;
+}
+
 void Homophones::load(const std::string& path) {
   Json j = parse_json(read_file(path));
   for (auto& [k, v] : j.obj)

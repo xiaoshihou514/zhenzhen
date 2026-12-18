@@ -26,6 +26,10 @@ std::string clean_text(const std::string& text);
 std::vector<std::string> split_long(const std::string& text, size_t max_chars = 80, size_t seg_chars = 40);
 
 size_t count_chars(const std::string& s);  // 码位数
+// 读出来的字数：汉字、数字与字母各算一个（判断漏读用）。
+int spoken_chars(const std::string& s);
+// 在句内的标点（逗号、顿号、分号、冒号、句号等）处切成小句；只有一个小句时原样返回一项。
+std::vector<std::string> split_clauses(const std::string& s);
 
 // 内置音色（IP 任务）的完整提示词元：固定模板 + 正文 + 音色说明 + <audio>（规格 2.2）。
 class PromptBuilder {

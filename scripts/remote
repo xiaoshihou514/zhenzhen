@@ -47,7 +47,7 @@ rsh() {
   ssh $ZZ_SSH_OPTS "$ZZ_HOST" "$@" 2> >(banner_filter >&2)
 }
 
-remote_env='export ZZ_HOME='"$ZZ_DIR"'; export PATH="$ZZ_HOME/'"$REPO"'/zig-out/bin:$ZZ_HOME/tools/bin:$PATH"; export PLTUSERHOME="$ZZ_HOME/racket"; export ZIG_GLOBAL_CACHE_DIR=/tmp/zz-$(id -un)/zig-global; export ZIG_LOCAL_CACHE_DIR=/tmp/zz-$(id -un)/zig-local-'"$REPO"'; export XDG_CACHE_HOME="$ZZ_HOME/cache"; cd "$ZZ_HOME/'"$REPO"'"'
+remote_env='export ZZ_HOME='"$ZZ_DIR"'; export PATH="$ZZ_HOME/'"$REPO"'/zig-out/bin:$ZZ_HOME/tools/bin:$PATH"; export PLTUSERHOME="$ZZ_HOME/racket"; export ZIG_GLOBAL_CACHE_DIR=/tmp/zz-$(id -un)/zig-global; export ZIG_LOCAL_CACHE_DIR=/tmp/zz-$(id -un)/zig-local-'"$REPO"'; export XDG_CACHE_HOME="$ZZ_HOME/cache"; if [ -z "${ZZ_CONFIG:-}" ] && [ -f "$ZZ_HOME/config.json" ]; then export ZZ_CONFIG="$ZZ_HOME/config.json"; fi; cd "$ZZ_HOME/'"$REPO"'"'
 
 quote_args() {
   if [[ $# -gt 0 ]]; then printf '%q ' "$@"; fi
