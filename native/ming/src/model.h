@@ -13,6 +13,7 @@
 
 #include <cstdint>
 #include <map>
+#include <unordered_map>
 #include <string>
 #include <vector>
 
@@ -67,7 +68,10 @@ class Model {
   Model& operator=(const Model&) = delete;
 
   // 加载权重（model.safetensors），分配 max_slots 个槽位。graph=false 时逐个启动内核（调试、对齐用）。
-  void load(const std::string& weights, int max_slots, int device = 0, bool graph = true);
+  // dit_half：流匹配头与聚合器的矩阵乘用 fp16 输入、fp32 累加（张量核心，要 sm_70 以上）；残差、归一化与
+  // 主干、VAE 仍是 fp32。
+  void load(const std::string& weights, int max_slots, int device = 0, bool graph = true, bool dit_half = false);
+  bool dit_half() const { return dit_half_; }
   int max_slots() const { return max_b_; }
   std::string device_name() const { return dev_name_; }
   double load_seconds() const { return load_seconds_; }
@@ -138,6 +142,10 @@ class Model {
   cufftHandle fft_ = 0;
   int fft_rows_ = 0;
   float* ws_ = nullptr;  // cuBLAS 工作区
+  bool dit_half_ = false;
+  std::unordered_map<const float*, void*> half_;  // fp32 权重 → fp16 副本
+  void* x_half_ = nullptr;                         // 输入转 fp16 的工作区
+  size_t x_half_n_ = 0;
 
   cudaStream_t st_ = nullptr;
   cublasHandle_t blas_ = nullptr;

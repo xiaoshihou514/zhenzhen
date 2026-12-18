@@ -53,7 +53,7 @@ struct EngineStats {
 
 class Engine {
  public:
-  Engine(const std::string& weights, int slots, int chunk);
+  Engine(const std::string& weights, int slots, int chunk, bool dit_half = false);
   ~Engine();
   // 在引擎线程里加载模型；返回前加载完（失败时抛 Error）。
   void start();
@@ -72,6 +72,7 @@ class Engine {
   };
   std::string weights_;
   int slots_, chunk_;
+  bool dit_half_;
   Model model_;
   std::thread th_;
   std::mutex mu_;

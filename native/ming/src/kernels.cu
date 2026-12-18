@@ -2,6 +2,8 @@
 
 #include <cmath>
 
+#include <cuda_fp16.h>
+
 namespace ming {
 
 namespace {
@@ -396,6 +398,14 @@ __global__ void k_ola(const float* frames, const float* window, float* wave, int
   wave[o] = acc / env;
 }
 
+__global__ void k_to_half(const float* x, int rows, int cols, int ldx, __half* out) {
+  size_t n = (size_t)rows * cols;
+  for (size_t k = blockIdx.x * (size_t)blockDim.x + threadIdx.x; k < n; k += (size_t)gridDim.x * blockDim.x) {
+    size_t r = k / cols, c = k % cols;
+    out[k] = __float2half_rn(x[r * ldx + c]);
+  }
+}
+
 inline int blocks_for(size_t n, int th) {
   size_t b = (n + th - 1) / th;
   return (int)(b > 65535 ? 65535 : (b == 0 ? 1 : b));
@@ -433,6 +443,9 @@ void silu_mul(const float* gu, float* h, int rows, int inter, cudaStream_t s) {
   k_silu_mul<<<blocks_for((size_t)rows * inter, 256), 256, 0, s>>>(gu, h, rows, inter);
 }
 void gelu_tanh(float* x, size_t n, cudaStream_t s) { k_gelu<<<blocks_for(n, 256), 256, 0, s>>>(x, n); }
+void to_half(const float* x, int rows, int cols, int ldx, void* out, cudaStream_t s) {
+  k_to_half<<<blocks_for((size_t)rows * cols, 256), 256, 0, s>>>(x, rows, cols, ldx, (__half*)out);
+}
 void silu_inplace(float* x, size_t n, cudaStream_t s) { k_silu<<<blocks_for(n, 256), 256, 0, s>>>(x, n); }
 void attn_small(const float* qkv, float* out, int nseq, int seq, cudaStream_t s) {
   k_attn_small<<<dim3(nseq, 16), 64, 0, s>>>(qkv, out, seq);

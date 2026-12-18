@@ -27,6 +27,8 @@ void attn_decode(const float* qkv, float* K, float* V, const int* pos, float* ou
 void silu_mul(const float* gu, float* h, int rows, int inter, cudaStream_t s);
 void gelu_tanh(float* x, size_t n, cudaStream_t s);
 void silu_inplace(float* x, size_t n, cudaStream_t s);
+// fp32 → fp16（行距可以不同于列数）。
+void to_half(const float* x, int rows, int cols, int ldx, void* out, cudaStream_t s);
 // DiT、聚合器的注意力：每个序列 seq 个词元、16 头，无掩码。qkv [行][3072] → out [行][1024]。
 void attn_small(const float* qkv, float* out, int nseq, int seq, cudaStream_t s);
 

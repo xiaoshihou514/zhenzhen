@@ -5,7 +5,9 @@
 //   ming-server stdio [选项]                   不常驻：标准输入输出就是会话，标准输入关闭或超过 --max-minutes 退出
 //   ming-server connect --gpu N [选项]         连上第 N 块卡上的常驻服务（没有就拉起），把标准输入输出接过去
 // 选项：--weights 目录（model.safetensors 与分词器文件）、--voices 文件、--homophones 文件、--slots 32、--chunk 4、
-//       --idle-minutes 30、--max-minutes 0、--no-warmup
+//       --idle-minutes 30、--max-minutes 0、--no-warmup、--fp32
+// 精度：有张量核心的卡（sm_70 以上）上，流匹配头与聚合器的矩阵乘默认用 fp16 输入、fp32 累加，2080 Ti 上吞吐约翻倍，
+// 24 句新闻的识别字错率与全 fp32 相同；--fp32 关掉。主干、停止判断与 VAE 一律 fp32。
 //
 // 协议的扩展（与 Python 版相同）：就绪行有 window（可以同时在途的请求数）、speed: false（内置音色不能调语速，
 // 由调用方变速）、pinyin: false（拼音标注换成同音字，回复里有 said 与 substitutions）；不给逐字时间戳。
@@ -49,6 +51,7 @@ struct Options {
   int slots = 32, chunk = 4, gpu = -1;
   double idle_minutes = 30, max_minutes = 0;
   bool warmup = true;
+  bool dit_half = true;  // 有张量核心的卡（sm_70 以上）默认用；1080 这类卡自动退回 fp32
   std::vector<std::string> pass;  // connect 拉起服务时原样传下去的参数
 };
 
@@ -157,7 +160,7 @@ struct Service {
       if (!vf) throw Error(fmt("读不了音色表 %s", opt.voices.c_str()));
       for (std::string l; std::getline(vf, l);)
         if (!l.empty() && l[0] != '#') voices.insert(l);
-      engine = std::make_unique<Engine>(dir + "/model.safetensors", opt.slots, opt.chunk);
+      engine = std::make_unique<Engine>(dir + "/model.safetensors", opt.slots, opt.chunk, opt.dit_half);
       engine->start();
       if (opt.warmup) warm();
       log("就绪：%s，%s，槽位 %d，加载 %.1f 秒", kModelName, engine->model().device_name().c_str(), opt.slots,
@@ -214,6 +217,7 @@ struct Service {
     r.set("speed", Json::boolean(false));
     r.set("window", Json::integer(window()));
     r.set("slots", Json::integer(opt.slots));
+    r.set("precision", Json::string(engine->model().dit_half() ? "dit-fp16" : "fp32"));
     r.set("host", Json::string(short_host()));
     return r;
   }
@@ -582,7 +586,7 @@ void usage() {
   fprintf(stderr,
           "用法：ming-server serve --socket 路径 [选项] | stdio [选项] | connect --gpu N [选项]\n"
           "选项：--weights 目录 --voices 文件 --homophones 文件 --slots 32 --chunk 4 --idle-minutes 30 "
-          "--max-minutes 0 --no-warmup\n");
+          "--max-minutes 0 --no-warmup --fp32\n");
 }
 
 }  // namespace
@@ -619,6 +623,7 @@ int main(int argc, char** argv) {
     else if (a == "--idle-minutes") { o.idle_minutes = atof(val().c_str()); o.pass.insert(o.pass.end(), {a, argv[k]}); }
     else if (a == "--max-minutes") o.max_minutes = atof(val().c_str());
     else if (a == "--no-warmup") { o.warmup = false; o.pass.push_back(a); }
+    else if (a == "--fp32") { o.dit_half = false; o.pass.push_back(a); }
     else {
       fprintf(stderr, "不认识的参数：%s\n", a.c_str());
       usage();

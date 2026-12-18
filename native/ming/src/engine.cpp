@@ -7,7 +7,8 @@
 
 namespace ming {
 
-Engine::Engine(const std::string& weights, int slots, int chunk) : weights_(weights), slots_(slots), chunk_(chunk) {
+Engine::Engine(const std::string& weights, int slots, int chunk, bool dit_half)
+    : weights_(weights), slots_(slots), chunk_(chunk), dit_half_(dit_half) {
   running_.resize(slots);
   used_.assign(slots, false);
 }
@@ -95,7 +96,7 @@ void Engine::finish(Seg& s, std::vector<float>* wave, const std::string& err) {
 
 void Engine::loop() {
   try {
-    model_.load(weights_, slots_);
+    model_.load(weights_, slots_, 0, true, dit_half_);
   } catch (const std::exception& e) {
     std::lock_guard<std::mutex> g(mu_);
     load_error_ = e.what();

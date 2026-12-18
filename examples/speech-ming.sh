@@ -8,18 +8,18 @@
 #
 # 参数是候选主机（~/.ssh/config 里的别名或机房短名），依次用 nvidia-smi 查：
 #   1. 哪台机器上已经有本用户的 Ming 服务（/tmp/zz-$USER/ming-native-devN.sock），就连它：不用再加载模型；
-#   2. 否则选第一块空闲显存不少于 MIN_FREE_MIB（默认 6000）、利用率不高于 MAX_UTIL（默认 30%）的卡，
+#   2. 否则选第一块空闲显存不少于 MIN_FREE_MIB（默认 7000）、利用率不高于 MAX_UTIL（默认 30%）的卡，
 #      在上面拉起服务（冷读权重时十几秒到一分钟）。
 # 然后 exec ssh，远端是 native/ming/run.sh connect：标准输入输出接到服务的会话上。会话结束（标准输入关闭）
 # 服务继续常驻，空闲 IDLE_MINUTES（默认 30）分钟后自己退出，把卡让出来。
-# 拉起服务时的槽位数 SLOTS（默认 32；8 GB 的卡也够）。
+# 拉起服务时的槽位数 SLOTS（默认 64；8 GB 的卡也够）。
 #
 # zz 启动这条命令时给的环境变量：ZZ_WORKER（speech.worker，即 native/ming/run.sh）、ZZ_TTS_HOME、
 # ZZ_MAX_MINUTES。GPU 机与这里共用一个文件系统，所以路径原样可用。标准错误进出片目录的 work/speech.log。
 set -u
-min_free=${MIN_FREE_MIB:-6000}
+min_free=${MIN_FREE_MIB:-7000}
 max_util=${MAX_UTIL:-30}
-slots=${SLOTS:-32}
+slots=${SLOTS:-64}
 idle=${IDLE_MINUTES:-30}
 opts=(-o BatchMode=yes -o ConnectTimeout=15)
 mins=${ZZ_MAX_MINUTES:-30}

@@ -56,11 +56,18 @@ void Model::linear(const float* x, int m, int k, const float* w, int n, const fl
   if (ldx < 0) ldx = k;
   if (ldy < 0) ldy = n;
   const float alpha = 1.f;
-  BLAS_OK(cublasSgemm(blas_, CUBLAS_OP_T, CUBLAS_OP_N, n, m, k, &alpha, w, k, x, ldx, &beta, y, ldy));
+  auto h = half_.find(w);
+  if (h != half_.end() && (size_t)m * k <= x_half_n_) {
+    to_half(x, m, k, ldx, x_half_, st_);
+    BLAS_OK(cublasGemmEx(blas_, CUBLAS_OP_T, CUBLAS_OP_N, n, m, k, &alpha, h->second, CUDA_R_16F, k, x_half_, CUDA_R_16F, k,
+                         &beta, y, CUDA_R_32F, ldy, CUBLAS_COMPUTE_32F, CUBLAS_GEMM_DEFAULT_TENSOR_OP));
+  } else {
+    BLAS_OK(cublasSgemm(blas_, CUBLAS_OP_T, CUBLAS_OP_N, n, m, k, &alpha, w, k, x, ldx, &beta, y, ldy));
+  }
   if (b) add_bias(y, b, m, n, ldy, st_);
 }
 
-void Model::load(const std::string& path, int max_slots, int device, bool graph) {
+void Model::load(const std::string& path, int max_slots, int device, bool graph, bool dit_half) {
   double t0 = now_seconds();
   use_graph_ = graph;
   max_b_ = max_slots;
@@ -275,6 +282,30 @@ void Model::load(const std::string& path, int max_slots, int device, bool graph)
     silu_inplace(w_x_, (size_t)kOdeSteps * kDit, st_);
     linear(w_x_, kOdeSteps, kDit, w2, kDit, b2, t_emb_);
     CUDA_OK(cudaStreamSynchronize(st_));
+  }
+  // fp16 模式：DiT 与聚合器各块的四个矩阵做 fp16 副本（要张量核心：sm_70 以上）。
+  if (dit_half && prop.major >= 7) {
+    dit_half_ = true;
+    auto mk = [&](const float* w, size_t n) {
+      void* p;
+      CUDA_OK(cudaMalloc(&p, n * 2));
+      allocs_.push_back(p);
+      to_half(w, 1, (int)n, (int)n, p, st_);
+      half_[w] = p;
+    };
+    for (DitBlock* blk : {fblk_, ablk_})
+      for (int i = 0; i < kDitDepth; i++) {
+        mk(blk[i].wqkv, (size_t)3 * kDit * kDit);
+        mk(blk[i].wo, (size_t)kDit * kDit);
+        mk(blk[i].w1, (size_t)kDitFf * kDit);
+        mk(blk[i].w2, (size_t)kDit * kDitFf);
+      }
+    x_half_n_ = (size_t)max_rows_ * kDitFf;
+    CUDA_OK(cudaMalloc(&x_half_, x_half_n_ * 2));
+    allocs_.push_back(x_half_);
+    CUDA_OK(cudaStreamSynchronize(st_));
+  } else if (dit_half) {
+    log("这块卡（sm_%d%d）没有张量核心，流匹配头仍用 fp32", prop.major, prop.minor);
   }
   CUDA_OK(cudaGetLastError());
   load_seconds_ = now_seconds() - t0;

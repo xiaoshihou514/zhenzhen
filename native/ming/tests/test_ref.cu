@@ -139,14 +139,16 @@ int main(int argc, char** argv) {
   try {
     Tokenizer tok(argv[2]);
     PromptBuilder pb(tok);
+    bool half = getenv("MING_DIT_HALF") && *getenv("MING_DIT_HALF") == '1';
     bool is_bench = std::string(argv[3]) == "--bench";
     std::vector<int> sizes;
     for (int k = 4; is_bench && k < argc; k++) sizes.push_back(atoi(argv[k]));
     if (is_bench && sizes.empty()) sizes = {1, 4, 8, 16, 32};
     int slots = is_bench ? *std::max_element(sizes.begin(), sizes.end()) : 2;
     Model m;
-    m.load(argv[1], slots);
-    printf("加载 %.1f 秒，%s，权重 %.2f GB\n", m.load_seconds(), m.device_name().c_str(), m.weight_bytes() / 1e9);
+    m.load(argv[1], slots, 0, true, half);
+    printf("加载 %.1f 秒，%s，权重 %.2f GB%s\n", m.load_seconds(), m.device_name().c_str(), m.weight_bytes() / 1e9,
+           m.dit_half() ? "，流匹配头 fp16" : "");
     if (is_bench) {
       bench(m, pb, sizes);
       return 0;
