@@ -18,6 +18,7 @@ const Sub = struct {
 /// 每个子命令一行，按名字排，例如：
 /// .{ .name = "make-music", .run = @import("dev/music.zig").run, .help = "合成示例曲库" },
 const subs = [_]Sub{
+    .{ .name = "diorama-samples", .run = @import("dev/diorama.zig").run, .help = "生成纸模沙盘风格的样张（docs/三维风格/ 的 SVG 与 index.html）" },
     .{ .name = "e2e-check", .run = @import("dev/e2e.zig").run, .help = "核对端到端测试的结果（scripts/e2e.sh 用）" },
     .{ .name = "homophones", .run = @import("dev/homophones.zig").run, .help = "生成同音字表 native/ming/homophones.json（拼音标注 → 读音唯一的常用字）" },
     .{ .name = "json", .run = @import("dev/json.zig").run, .help = "拼、比、查 JSON（给 shell 脚本用）" },
@@ -62,4 +63,5 @@ test {
     _ = @import("dev/music.zig");
     _ = @import("dev/homophones.zig");
     _ = @import("dev/selftest.zig");
+    _ = @import("dev/diorama.zig");
 }
