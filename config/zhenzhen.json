@@ -1,20 +1,43 @@
 {
   "speech": {
-    "model": "Kokoro-82M-v1.1-zh",
+    "model": "Ming-3.0-tts-0.5B",
+    "worker": "$ZZ_ROOT/worker/ming/run.sh",
+    "device": "cuda",
     "voices": {
-      "anchor": "zf_001",
-      "narrator": "zm_010",
-      "quote": "zm_033"
+      "anchor": "灵心恬_中性",
+      "narrator": "灵心恬_中性",
+      "quote": "灵嘉肴_中性"
     },
     "speeds": {
-      "anchor": 1.1,
+      "anchor": 1.0,
       "narrator": 1.0,
-      "quote": 1.1
+      "quote": 1.0
     },
     "chars_per_second": {
-      "anchor": 4.29,
-      "narrator": 4.02,
-      "quote": 3.79
+      "anchor": 4.46,
+      "narrator": 4.46,
+      "quote": 4.9
+    },
+    "fallback": {
+      "backend": "local",
+      "worker": "$ZZ_ROOT/worker/run.sh",
+      "device": "cpu",
+      "model": "Kokoro-82M-v1.1-zh",
+      "voices": {
+        "anchor": "zf_001",
+        "narrator": "zm_010",
+        "quote": "zm_033"
+      },
+      "speeds": {
+        "anchor": 1.1,
+        "narrator": 1.0,
+        "quote": 1.1
+      },
+      "chars_per_second": {
+        "anchor": 4.29,
+        "narrator": 4.02,
+        "quote": 3.79
+      }
     }
   },
   "lexicon": [

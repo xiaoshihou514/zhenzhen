@@ -58,7 +58,7 @@ sync() {
   # shellcheck disable=SC2086
   rsync -az --delete \
     --exclude '.git/' --exclude '.zig-cache/' --exclude 'zig-out/' --exclude 'out/' \
-    --exclude 'compiled/' --exclude '__pycache__/' --exclude '.venv/' \
+    --exclude 'compiled/' --exclude '__pycache__/' --exclude '.venv/' --exclude '.claude/' \
     -e "ssh $ZZ_SSH_OPTS" "$ROOT/" "$ZZ_HOST:$ZZ_DIR/$REPO/" 2> >(banner_filter >&2)
 }
 

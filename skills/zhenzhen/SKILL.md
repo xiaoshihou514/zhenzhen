@@ -90,9 +90,11 @@ scripts/remote sh 'racket -l zhenzhen/catalog'     # 模板目录：每个模板
 (module+ main (storyboard-main sb))
 ```
 
-**分镜** `(storyboard #:id #:title #:date [#:program #:target 秒 #:tolerance 比例 #:max-scene-seconds 秒
+**分镜** `(storyboard #:id #:title #:date [#:program #:look #:target 秒 #:tolerance 比例 #:max-scene-seconds 秒
 #:voices 散列表 #:width #:height #:fps #:root] 内容 …)`。内容是素材、章节标记、画面，或它们的列表。
-结果是分镜的 jsexpr（键为符号的 hasheq），可以直接 `hash-ref` 查看。
+结果是分镜的 jsexpr（键为符号的 hasheq），可以直接 `hash-ref` 查看。`#:look` 是画面风格：`'flat`（平面）或
+`'diorama`（纸模沙盘：桌面上的纸板、立柱、厚卡片，入场是长出与落下）；不写时用配置的默认风格。一期节目用一种
+风格，不要逐个画面换；模板与字段两种风格完全相同，只是画法不同。
 
 **画面** `(scene '模板名 关键字 … 句子与步 …)`，或用与模板同名的快捷写法：
 `opening` `front-page` `teasers` `anchor` `segment` `story` `figures` `chart` `timeline` `voices` `brief-list`

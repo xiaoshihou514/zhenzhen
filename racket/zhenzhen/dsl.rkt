@@ -242,6 +242,7 @@
 
 (define (storyboard* #:source-file [src #f]
                      #:id [id #f] #:title [title #f] #:date [date #f] #:program [program #f]
+                     #:look [look #f]
                      #:target [target #f] #:tolerance [tolerance #f]
                      #:max-scene-seconds [max-scene #f]
                      #:voices [voices #f]
@@ -276,6 +277,7 @@
     (->jsexpr
      (put (hasheq 'version 1 'scenes (reverse scenes))
           'id id 'title title 'date date 'program program
+          'look (and look (if (symbol? look) (symbol->string look) look))
           'format (and (or width height fps) (put (hasheq) 'width width 'height height 'fps fps))
           'voices voices
           'target (and (or target tolerance) (put (hasheq) 'seconds target 'tolerance tolerance))
@@ -351,7 +353,10 @@
     (check-equal? (hash-ref sb 'pacing) (hasheq 'max_scene_seconds 15))
     (check-equal? (hash-ref sb 'voices) (hasheq 'anchor "zf_001"))
     (check-false (hash-has-key? sb 'program))
-    (check-false (hash-has-key? sb 'root)))
+    (check-false (hash-has-key? sb 'look))
+    (check-false (hash-has-key? sb 'root))
+    (check-equal? (hash-ref (storyboard #:id "x" #:look 'diorama (outro #:text "完" (say "完。"))) 'look)
+                  "diorama"))
 
   (test-case "编号、章节与素材"
     (check-equal? (map (λ (s) (hash-ref s 'id)) scenes) '("s01" "lead" "s03" "s04"))

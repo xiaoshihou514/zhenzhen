@@ -85,6 +85,8 @@ pub const Storyboard = struct {
     width: u32,
     height: u32,
     fps: u32,
+    /// 画面风格；null 时用配置里的 video.look。
+    look: ?config.Look = null,
     /// 角色 → 音色。分镜没写的角色用配置里的。
     voices: std.StringArrayHashMapUnmanaged([]const u8),
     chapters: []Chapter,
@@ -99,6 +101,10 @@ pub const Storyboard = struct {
     pub fn sceneIndex(sb: Storyboard, id: []const u8) ?usize {
         for (sb.scenes, 0..) |s, i| if (std.mem.eql(u8, s.id, id)) return i;
         return null;
+    }
+
+    pub fn lookOf(sb: Storyboard, cfg: config.Config) config.Look {
+        return sb.look orelse cfg.video.look;
     }
 
     pub fn voiceId(sb: Storyboard, cfg: config.Config, role: []const u8) ?[]const u8 {
@@ -141,7 +147,7 @@ pub const Options = struct {
     map_review: bool = false,
 };
 
-const top_fields = [_][]const u8{ "version", "id", "title", "date", "program", "format", "voices", "chapters", "assets", "scenes", "target", "pacing", "root" };
+const top_fields = [_][]const u8{ "version", "id", "title", "date", "program", "format", "look", "voices", "chapters", "assets", "scenes", "target", "pacing", "root" };
 const scene_fields = [_][]const u8{ "id", "template", "data", "steps", "motion", "transition", "lines", "min_seconds", "priority", "item", "reserve" };
 const line_fields = [_][]const u8{ "voice", "text", "speech", "step", "refs", "pause" };
 
@@ -399,6 +405,10 @@ pub fn load(arena: Allocator, raw: json.Value, opts: Options, problems: *Problem
     if (sb.id.len > 0 and !validId(sb.id)) problems.add("id：只能用字母、数字与 - _ .（会用作文件名）", .{});
     if (sb.date.len > 0 and !validDate(sb.date)) problems.add("date：应写成 2026-12-16 这样", .{});
     if (optString(obj, "root", "", arena, problems)) |r| sb.root = resolvePath(arena, opts.root, r);
+    if (optString(obj, "look", "", arena, problems)) |lk| {
+        sb.look = std.meta.stringToEnum(config.Look, lk);
+        if (sb.look == null) problems.add("look：画面风格只能是 flat（平面）或 diorama（纸模沙盘）", .{});
+    }
 
     if (common.field(obj, "format")) |fv| {
         if (common.getObject(fv)) |fo| {
@@ -724,6 +734,27 @@ test "问题写明位置" {
     for (problems.slice()) |p| {
         if (std.mem.startsWith(u8, p, "scenes[1].lines[1].step")) found = true;
     }
+    try std.testing.expect(found);
+}
+
+test "画面风格 look：不写时用配置，写错了报错" {
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    var problems = Problems.init(arena);
+    const opts = testOptions();
+    const plain = load(arena, try common.parse(arena, good), opts, &problems).?;
+    try std.testing.expectEqual(config.Look.flat, plain.lookOf(opts.cfg));
+    var cfg2 = opts.cfg;
+    cfg2.video.look = .diorama;
+    try std.testing.expectEqual(config.Look.diorama, plain.lookOf(cfg2));
+    const with = try std.mem.replaceOwned(u8, arena, good, "\"date\":\"2026-12-16\",", "\"date\":\"2026-12-16\",\"look\":\"diorama\",");
+    const sb = load(arena, try common.parse(arena, with), opts, &problems).?;
+    try std.testing.expectEqual(config.Look.diorama, sb.lookOf(opts.cfg));
+    const bad = try std.mem.replaceOwned(u8, arena, good, "\"date\":\"2026-12-16\",", "\"date\":\"2026-12-16\",\"look\":\"3d\",");
+    try std.testing.expect(load(arena, try common.parse(arena, bad), opts, &problems) == null);
+    var found = false;
+    for (problems.slice()) |p| found = found or std.mem.startsWith(u8, p, "look：");
     try std.testing.expect(found);
 }
 

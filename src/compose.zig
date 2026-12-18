@@ -126,6 +126,14 @@ fn easeOut(u: f64) f64 {
     return 1 - v * v * v;
 }
 
+/// 冲过头一点再回来（落下的元素轻轻一弹）：0 → 约 1.1 → 1。
+fn easeOutBack(u: f64) f64 {
+    const c1 = 1.70158;
+    const c3 = c1 + 1;
+    const v = std.math.clamp(u, 0, 1) - 1;
+    return 1 + c3 * v * v * v + c1 * v * v;
+}
+
 /// 起止镜头。focus 是主体位置（0～1）；推拉朝主体收拢一半，横移的终点靠近主体。
 pub fn camFor(s: Shot, focus: [2]f64) [2]Cam {
     const z0 = @max(1.0, s.zoom);
@@ -198,7 +206,9 @@ pub fn focusOf(img: Image) [2]f64 {
 
 // ───────────────────────────── 画面描述 ─────────────────────────────
 
-pub const Anim = enum { up, fade, wipe, scale, none };
+/// 入场动画。rise、drop 是纸模沙盘风格（docs/三维风格/）用的：rise 自下而上露出（柱子长出来），
+/// drop 从上方落下、轻轻一弹（卡片、图钉）。
+pub const Anim = enum { up, fade, wipe, scale, rise, drop, none };
 pub const Exit = enum { fade, none };
 
 /// 单独入场的元素（Y2，见 templates/video/lib/elements.typ）。
@@ -273,6 +283,8 @@ fn animSeconds(a: Anim) f64 {
         .fade => 0.4,
         .wipe => 0.5,
         .scale => 0.45,
+        .rise => 0.6,
+        .drop => 0.55,
         .none => 0,
     };
 }
@@ -355,18 +367,21 @@ inline fn div255(x: u32) u32 {
 }
 
 /// 怎么画一个图层：不透明度、位移（像素）、以外接框中心为准的缩放、从左往右露出的比例。
-const Draw = struct { alpha: f32 = 1, dx: f32 = 0, dy: f32 = 0, scale: f32 = 1, reveal: f32 = 1 };
+/// reveal：从左往右露出的比例；reveal_up：从下往上露出的比例。
+const Draw = struct { alpha: f32 = 1, dx: f32 = 0, dy: f32 = 0, scale: f32 = 1, reveal: f32 = 1, reveal_up: f32 = 1 };
 
 /// 把预乘图层叠到 RGB 上。
 fn drawLayer(dst: []u8, W: u32, H: u32, l: Layer, d: Draw) void {
-    if (l.empty() or d.alpha <= 0.002 or d.reveal <= 0) return;
+    if (l.empty() or d.alpha <= 0.002 or d.reveal <= 0 or d.reveal_up <= 0) return;
     const k: u32 = @intFromFloat(@round(std.math.clamp(d.alpha, 0, 1) * 255));
     const simple = @abs(d.scale - 1) < 1e-4 and @abs(d.dx - @round(d.dx)) < 1e-3 and @abs(d.dy - @round(d.dy)) < 1e-3;
     const reveal_w: u32 = @intFromFloat(@ceil(@as(f32, @floatFromInt(l.w)) * std.math.clamp(d.reveal, 0, 1)));
+    // 从下往上露出：只画第 top_row 行及以下。
+    const top_row: u32 = l.h - @as(u32, @intFromFloat(@ceil(@as(f32, @floatFromInt(l.h)) * std.math.clamp(d.reveal_up, 0, 1))));
     if (simple) {
         const ox: i64 = @as(i64, l.x0) + @as(i64, @intFromFloat(@round(d.dx)));
         const oy: i64 = @as(i64, l.y0) + @as(i64, @intFromFloat(@round(d.dy)));
-        var y: u32 = 0;
+        var y: u32 = top_row;
         while (y < l.h) : (y += 1) {
             const ty = oy + y;
             if (ty < 0 or ty >= H) continue;
@@ -396,6 +411,7 @@ fn drawLayer(dst: []u8, W: u32, H: u32, l: Layer, d: Draw) void {
     while (ty < @min(@as(i64, H), ty1 + 1)) : (ty += 1) {
         const sy = (@as(f32, @floatFromInt(ty)) + 0.5 - d.dy - cy) / d.scale + cy - @as(f32, @floatFromInt(l.y0)) - 0.5;
         if (sy <= -1 or sy >= @as(f32, @floatFromInt(l.h))) continue;
+        if (top_row > 0 and sy < @as(f32, @floatFromInt(top_row))) continue;
         const iy: i64 = @intFromFloat(@floor(sy));
         const wy = sy - @as(f32, @floatFromInt(iy));
         var tx: i64 = @max(0, tx0);
@@ -601,7 +617,8 @@ const Loaded = struct {
         };
         const dur = animSeconds(e.anim);
         if (dur <= 0 or t >= appear + dur) return .{ .draw = .{ .alpha = alpha }, .settled = settled };
-        const p: f32 = @floatCast(easeOut((t - appear) / dur));
+        const raw = (t - appear) / dur;
+        const p: f32 = @floatCast(easeOut(raw));
         var d: Draw = .{ .alpha = alpha };
         switch (e.anim) {
             .up => {
@@ -613,6 +630,12 @@ const Loaded = struct {
             .scale => {
                 d.alpha *= p;
                 d.scale = 0.94 + 0.06 * p;
+            },
+            .rise => d.reveal_up = p,
+            .drop => {
+                // 从 56px 高处落下，前四分之一的时间里淡入。
+                d.alpha *= @as(f32, @floatCast(@min(1.0, raw * 4)));
+                d.dy = -56 * sc_w / 1920 * @as(f32, @floatCast(1 - easeOutBack(raw)));
             },
             .none => {},
         }
@@ -893,6 +916,11 @@ test "元素图层：减去固定层、外接框、叠加" {
     drawLayer(&dst, 4, 2, l, .{ .reveal = 0.5 });
     try std.testing.expectEqual(@as(u8, 255), dst[(1 * 4 + 2) * 3]);
     try std.testing.expectEqual(@as(u8, 0), dst[(1 * 4 + 3) * 3]);
+    // 从下往上露出一半：只画下面一行。
+    @memset(&dst, 0);
+    drawLayer(&dst, 4, 2, l, .{ .reveal_up = 0.5 });
+    try std.testing.expectEqual(@as(u8, 255), dst[(1 * 4 + 2) * 3]);
+    try std.testing.expectEqual(@as(u8, 0), dst[(0 * 4 + 2) * 3]);
     // 小数位移走双线性：上移半个像素时，第 0 行得到一半。
     @memset(&dst, 0);
     drawLayer(&dst, 4, 2, l, .{ .dy = -0.5 });
@@ -948,4 +976,27 @@ test "元素的入场时刻：按步、错开、按时间、退场" {
     try std.testing.expect(l.element(3, 0.5, 0).draw.?.reveal < 1);
     try std.testing.expect(l.element(3, 6.1, 1).draw.?.alpha < 1);
     try std.testing.expect(l.element(3, 6.5, 1).draw == null);
+}
+
+test "纸模沙盘的入场：长出与落下" {
+    const els = [_]Element{
+        .{ .key = "bar-0", .page = "", .page_step = 0, .present = &.{true}, .anim = .rise },
+        .{ .key = "card-0", .page = "", .page_step = 0, .present = &.{true}, .anim = .drop, .delay = 1 },
+    };
+    const sc: Scene = .{ .bases = &.{}, .base_width = 1, .base_height = 1, .fixed = &.{""}, .elements = &els, .step_starts = &.{0}, .frames = 100 };
+    var r0 = [_]u32{0};
+    var r1 = [_]u32{0};
+    var rank = [_][]u32{ &r0, &r1 };
+    const l: Loaded = .{ .sc = sc, .w = 1920, .h = 1080, .fps = 25, .bases = &.{}, .fixed = &.{}, .fixed_same = &.{}, .els = &.{}, .rank = &rank, .cams = .{ .{}, .{} }, .cues = &.{}, .cue_times = &.{}, .lead = 0, .look = .{} };
+    // 长出：露出的比例逐渐变大，不淡入、不位移。
+    const a = l.element(0, 0.1, 0).draw.?;
+    const b = l.element(0, 0.4, 0).draw.?;
+    try std.testing.expect(a.reveal_up > 0 and a.reveal_up < b.reveal_up and b.reveal_up < 1);
+    try std.testing.expectEqual(@as(f32, 1), a.alpha);
+    try std.testing.expect(l.element(0, 0.7, 0).settled);
+    // 落下：开始时在上方，后段冲过头一点（在原位之下），最后回到原位。
+    try std.testing.expect(l.element(1, 1.05, 0).draw.?.dy < -30);
+    try std.testing.expect(l.element(1, 1.4, 0).draw.?.dy > 0);
+    try std.testing.expectEqual(@as(f32, 0), l.element(1, 1.6, 0).draw.?.dy);
+    try std.testing.expectApproxEqAbs(@as(f64, 1), easeOutBack(1), 1e-9);
 }

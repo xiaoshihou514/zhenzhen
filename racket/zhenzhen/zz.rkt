@@ -272,7 +272,8 @@
 ;; #:full #t 出 1920×1080（默认 960×540）。
 (define (preview x #:storyboard [sb #f] #:assets [extra '()] #:out [out #f] #:root [root #f]
                  #:steps [steps #f] #:full [full #f]
-                 #:date [date #f] #:title [title #f] #:program [program #f] #:raise? [raise? #t])
+                 #:date [date #f] #:title [title #f] #:program [program #f] #:look [look #f]
+                 #:raise? [raise? #t])
   (define j (and sb (storyboard->jsexpr sb)))
   (define-values (template data own scene-steps*)
     (cond
@@ -295,6 +296,7 @@
            'date (or date (and j (hash-ref j 'date #f)))
            'title (or title (and j (hash-ref j 'title #f)))
            'program (or program (and j (hash-ref j 'program #f)))
+           'look (let ([l (or look (and j (hash-ref j 'look #f)))]) (if (symbol? l) (symbol->string l) l))
            'steps (or steps scene-steps*) 'full full 'out out)
       #:raise? raise?))
 
@@ -428,6 +430,10 @@ EOF
     (check-equal? (hash-ref req 'assets) (hash-ref sb 'assets))
     (check-equal? (hash-ref req 'date) "2026-12-16")
     (check-equal? (hash-ref req 'steps) 1)
+    (check-false (hash-has-key? req 'look))
+    (check-equal? (hash-ref (hash-ref (quiet (λ () (preview 's02 #:storyboard sb #:look 'diorama))) 'request)
+                            'look)
+                  "diorama")
     (check-equal? (hash-ref (hash-ref (quiet (λ () (preview 's02 #:storyboard sb #:steps 3))) 'request)
                             'steps)
                   3)
@@ -468,11 +474,11 @@ EOF
 
   (test-case "命令后端：命令写进配置覆盖，与 current-zz-config 合并"
     (define r (quiet (λ () (parameterize ([current-zz-config (hash 'speech (hash 'seed 7))])
-                             (speak "你好" #:backend (list "/x/speech-ssh.sh" "gpu1"))))))
+                             (speak "你好" #:backend (list "/x/speech-ssh.sh" "host-a"))))))
     (define req (hash-ref r 'request))
     (check-equal? (hash-ref req 'backend) "command")
     (check-equal? (hash-ref req 'config)
-                  (hasheq 'speech (hasheq 'seed 7 'command '("/x/speech-ssh.sh" "gpu1")))))
+                  (hasheq 'speech (hasheq 'seed 7 'command '("/x/speech-ssh.sh" "host-a")))))
 
   (test-case "出片停在配音：报出停在哪一步"
     (check-exn #rx"停在：speech" (λ () (quiet (λ () (render sb #:out "out/t"))))))

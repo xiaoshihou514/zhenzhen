@@ -330,6 +330,7 @@ pub fn sceneJson(ctx: *const Context, scene: storyboard.Scene, problems: *common
         .ai_label = ctx.cfg.video.ai_label,
         .icon = config.expand(ctx.arena, ctx.env, ctx.cfg.paths.icon),
         .subtitles = ctx.subtitles,
+        .look = @tagName(sb.lookOf(ctx.cfg.*)),
         .credits = if (std.mem.eql(u8, scene.template.name, "outro")) ctx.credits else &[_][]const u8{},
         .chapter = chapterOf(sb, scene.id),
     };
@@ -557,6 +558,7 @@ pub fn renderCover(ctx: *const Context, image: json.Value, out_png: []const u8) 
         .date_label = dateLabel(arena, sb.date),
         .icon = config.expand(arena, ctx.env, ctx.cfg.paths.icon),
         .ai_label = ctx.cfg.video.ai_label,
+        .look = @tagName(sb.lookOf(ctx.cfg.*)),
         .image = image,
     });
     const dir = try std.fmt.allocPrint(arena, "{s}/cover", .{ctx.work});

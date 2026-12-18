@@ -7,7 +7,7 @@
 
 | 写法 | 说明 |
 | --- | --- |
-| `(storyboard #:id #:title #:date [#:program #:target #:tolerance #:max-scene-seconds #:voices #:width #:height #:fps #:root] 内容 …)` | 拼出分镜 jsexpr（`version` 固定为 1）。`#:target` 是目标秒数，`#:tolerance` 是允许偏差的比例（默认 0.1）；`#:voices` 是“角色 → 音色编号”的散列表；`#:root` 写进分镜的 `root` 字段（相对素材路径的根）。内容是素材、`chapter`、画面或它们的列表 |
+| `(storyboard #:id #:title #:date [#:program #:look #:target #:tolerance #:max-scene-seconds #:voices #:width #:height #:fps #:root] 内容 …)` | 拼出分镜 jsexpr（`version` 固定为 1）。`#:look` 是画面风格 `'flat` 或 `'diorama`（纸模沙盘），写进分镜的 `look` 字段。`#:target` 是目标秒数，`#:tolerance` 是允许偏差的比例（默认 0.1）；`#:voices` 是“角色 → 音色编号”的散列表；`#:root` 写进分镜的 `root` 字段（相对素材路径的根）。内容是素材、`chapter`、画面或它们的列表 |
 | `(storyboard->jsexpr 分镜或文件路径)` | 分镜值原样返回；路径则读入 JSON |
 | `(storyboard-root 分镜)` | 写这个分镜的 .rkt 所在目录（素材相对路径的默认根）；不知道时为 `#f` |
 | `(write-storyboard 分镜 [目的地 (current-output-port)] [#:root #f])` | 写出 JSON（缩进 2）。目的地是文件路径或输出端口。`#:root #t` 把素材根目录的绝对路径写进文件，文件不放在 .rkt 旁边时用 |
@@ -62,7 +62,7 @@
 | `(locate 地名)` | `locate` | `id`、`name`、`country`；查不到时报错并列出相近的 |
 | `(find-images 网址 [#:dir #:media #:date "2026-12-16" #:max])` | `find-images` | `images: [{file, url, page, width, height, source_width, source_height, caption, caption_from, small, warnings, merged, credit, …}]`：大图在前；`caption` 是说明文字（看不到图时按它挑图，没有时不出现）；`small` 为真的原图宽不到 800 像素，画面上发虚，能换就换；同一张图的不同尺寸与别的原文里转载的同一张已合并（`merged`），不要当两张用。另有 `deduplicated`、`notes`（没用上的图与原因）；`#:date` 是文章日期，正文里没有说明的图只取日期相差三天以内的 |
 | `(make-chart #:type #:title #:source #:points [#:unit #:sources #:sources-dir])` | `make-chart` | `id`、`asset`、`checks` |
-| `(preview 画面值或编号 [#:storyboard #:assets #:out #:steps #:full #:root #:date #:title #:program])` | `preview` | `images`（每步一张 PNG）、`overflow`、`overflowed` |
+| `(preview 画面值或编号 [#:storyboard #:assets #:out #:steps #:full #:root #:date #:title #:program #:look])` | `preview` | `images`（每步一张 PNG）、`overflow`、`overflowed` |
 | `(speak 文字 [#:voice 'anchor #:speech #:speed #:backend])` | `speak` | `file`、`duration`、`speech`、`host`、`cached` |
 | `(health [#:backend #:voice #:text])` | `health` | `backend`、`host`、`model`、`device`、`seconds` |
 | `(import-speech 各项)` | `import-speech` | `imported`、`warnings`（函数后端会自动调用，一般用不着） |
@@ -81,7 +81,7 @@
   - `'local`（默认）：在运行 zz 的机器上起配音工作进程（远程机器上是处理器，一分钟的片子配音约一两分钟）；
   - `'draft`：草稿配音；`render #:draft #t` 时默认就是它；
   - 命令（字符串列表）：zz 起这条命令，它要讲配音工作进程的协议。到实验室 GPU 配音就用现成的例子：
-    `#:backend (list "$ZZ_ROOT/examples/speech-ssh.sh" "gpu23" "gpu25")`（`$ZZ_ROOT` 由 zz 展开为仓库根）（按先后试这些主机，选空闲的卡）；
+    `#:backend (list "$ZZ_ROOT/examples/speech-ssh.sh" "主机甲" "主机乙")`（`$ZZ_ROOT` 由 zz 展开为仓库根）（按先后试这些主机，选空闲的卡）；
   - 函数 `(λ (请求) …)`：自己合成。请求是散列表：`'id`、`'text`（配音文字，可能带拼音标注 `[行](hang2)`）、
     `'plain`（去掉标注）、`'voice`（音色）、`'role`（角色）、`'speed`、`'seed`。返回音频文件路径、WAV 字节，
     或 `(hasheq 'file 路径 'chars 逐字时间戳)`。zz 列出缺的句子 → 绑定逐句调函数 → 交回 zz 校验、进缓存 →

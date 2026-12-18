@@ -8,6 +8,10 @@
 //!   交回，再原样重跑；
 //! - `draft`：espeak-ng 或静音。
 //! 所有音频校验时长与采样率后按“模型、音色、语速、种子、配音文字”的散列缓存（S10）。
+//!
+//! 工作进程在就绪行里报 `window`（可以同时在途的请求数，缺省 1）时，一次发这么多条，回复按 id 对上
+//! （同批生成的服务回复的先后与请求不同）；报 `"speed": false`（模型不能调语速）时，语速由 zz 对录音做
+//! 保持音高的变速（ffmpeg atempo）。
 
 const std = @import("std");
 const json = std.json;
@@ -93,6 +97,8 @@ const CacheMeta = struct {
     model: []const u8,
     host: ?[]const u8 = null,
     chars: []const subtitle.CharTime = &.{},
+    /// 实际送去合成的文字（工作进程改写过时，例如拼音标注换成同音字）。
+    said: ?[]const u8 = null,
 };
 
 pub const Engine = struct {
@@ -225,41 +231,64 @@ pub const Engine = struct {
         return n;
     }
 
-    /// 在一个会话里逐句合成；返回处理完的个数（遇到会话错误就停）。
+    /// 在一个会话里合成；返回处理完的个数（遇到会话错误就停）。工作进程报了 window 时一次发这么多条，
+    /// 回复按 id 对上。
     fn runSession(self: *Engine, s: *Session, reqs: []const Request, todo: []const usize, out: []?Clip, problems: *common.Problems) usize {
         self.stats.host = s.host;
         self.stats.model = s.model;
         self.stats.device = s.device;
         self.stats.load_seconds = s.load_seconds;
+        const a = self.arena;
+        const window = @max(1, s.window);
+        var wire = std.StringHashMap(usize).init(a);
+        var next: usize = 0;
+        var finished: usize = 0;
         var last_report = sys.now();
-        for (todo, 0..) |i, n| {
-            const req = reqs[i];
-            const clip = s.synth(req) catch |e| switch (e) {
-                error.Rejected => {
-                    // 这一句本身合成不了（工作进程回了 ok=false）：记下问题，接着做别的。
-                    problems.add("配音“{s}”合成失败：{s}", .{ req.id, s.last_error });
-                    continue;
-                },
-                else => {
+        while (finished < todo.len) {
+            while (next < todo.len and next - finished < window) : (next += 1) {
+                const i = todo[next];
+                // 线上的 id 要唯一（同一句话可能出现两次）：重了就加上序号。
+                var id = reqs[i].id;
+                if (id.len == 0 or wire.contains(id)) id = std.fmt.allocPrint(a, "{s}#{d}", .{ reqs[i].id, i }) catch return finished;
+                wire.put(id, i) catch return finished;
+                s.send(id, reqs[i]) catch |e| {
                     problems.add("{s}：会话中断（{s}）", .{ s.host, @errorName(e) });
-                    return n;
+                    return finished;
+                };
+            }
+            const r = s.receive() catch |e| {
+                problems.add("{s}：会话中断（{s}）", .{ s.host, @errorName(e) });
+                return finished;
+            };
+            const i = wire.get(r.id) orelse {
+                problems.add("{s}：回复的 id“{s}”不是发出去的请求", .{ s.host, r.id });
+                return finished;
+            };
+            _ = wire.remove(r.id);
+            finished += 1;
+            const req = reqs[i];
+            switch (r.result) {
+                // 这一句本身合成不了（工作进程回了 ok=false）：记下问题，接着做别的。
+                .rejected => |why| problems.add("配音“{s}”合成失败：{s}", .{ req.id, why }),
+                .ok => |got| {
+                    out[i] = self.store(req, got, s.host, if (s.speed_ok) null else req.speed) catch |e| {
+                        problems.add("配音“{s}”的音频不合格：{s}", .{ req.id, @errorName(e) });
+                        continue;
+                    };
+                    self.stats.synthesized += 1;
                 },
-            };
-            out[i] = self.store(req, clip, s.host) catch |e| {
-                problems.add("配音“{s}”的音频不合格：{s}", .{ req.id, @errorName(e) });
-                continue;
-            };
-            self.stats.synthesized += 1;
+            }
             if (sys.now() - last_report >= 60) {
                 last_report = sys.now();
-                sys.log("配音", "已合成 {d}/{d} 句（{s}）", .{ n + 1, todo.len, s.host });
+                sys.log("配音", "已合成 {d}/{d} 句（{s}）", .{ finished, todo.len, s.host });
             }
         }
-        return todo.len;
+        return finished;
     }
 
-    /// 校验并写进缓存（S4：取回本机、校验时长与采样率）。
-    fn store(self: *Engine, req: Request, got: Got, host: []const u8) !Clip {
+    /// 校验并写进缓存（S4：取回本机、校验时长与采样率）。`tempo` 不为空时（模型不能调语速）在这里
+    /// 做保持音高的变速。
+    fn store(self: *Engine, req: Request, got: Got, host: []const u8, tempo: ?f64) !Clip {
         const info = try wav.parse(got.audio);
         if (info.sample_rate != got.sample_rate) return error.SampleRateMismatch;
         if (@abs(info.duration() - got.duration) > 0.05) return error.DurationMismatch;
@@ -267,25 +296,42 @@ pub const Engine = struct {
         const p = self.paths(req);
         if (std.fs.path.dirname(p.wav)) |d| try sys.mkdirp(self.io, d);
         var duration = info.duration();
-        if (info.sample_rate != track_rate or info.channels != 1) {
+        const stretch: ?f64 = if (tempo) |t| (if (@abs(t - 1.0) > 0.0005) t else null) else null;
+        var chars = got.chars;
+        if (stretch) |t| {
+            const cs = try self.arena.alloc(subtitle.CharTime, chars.len);
+            for (chars, cs) |c, *d| d.* = .{ .start = c.start / t, .end = c.end / t };
+            chars = cs;
+        }
+        if (info.sample_rate != track_rate or info.channels != 1 or stretch != null) {
             const tmp = try std.fmt.allocPrint(self.arena, "{s}.src.wav", .{p.wav});
             try sys.writeAtomic(self.io, self.arena, tmp, got.audio);
             defer sys.deleteFile(self.io, tmp);
-            try self.convert(tmp, p.wav);
+            try self.convertTempo(tmp, p.wav, stretch);
             const conv = try sys.readFile(self.io, self.arena, p.wav, 512 << 20);
             duration = (try wav.parse(conv)).duration();
         } else {
             try sys.writeAtomic(self.io, self.arena, p.wav, got.audio);
         }
-        const meta: CacheMeta = .{ .duration = duration, .sample_rate = track_rate, .voice = req.voice, .speed = req.speed, .text = req.text, .model = self.namespace(), .host = host, .chars = got.chars };
+        const meta: CacheMeta = .{ .duration = duration, .sample_rate = track_rate, .voice = req.voice, .speed = req.speed, .text = req.text, .model = self.namespace(), .host = host, .chars = chars, .said = got.said };
         try sys.writeAtomic(self.io, self.arena, p.meta, try common.stringify(self.arena, meta));
-        return .{ .path = p.wav, .duration = duration, .chars = got.chars };
+        return .{ .path = p.wav, .duration = duration, .chars = chars };
     }
 
     fn convert(self: *Engine, src: []const u8, dst: []const u8) !void {
-        const tmp = try std.fmt.allocPrint(self.arena, "{s}.conv.wav", .{dst});
-        const rate = try std.fmt.allocPrint(self.arena, "{d}", .{track_rate});
-        const r = sys.run(self.arena, self.io, &.{ self.cfg.paths.ffmpeg, "-nostdin", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-ar", rate, "-c:a", "pcm_s16le", tmp }, .{ .timeout_s = 120 });
+        return self.convertTempo(src, dst, null);
+    }
+
+    /// 转成整条声音的格式（24 kHz 单声道 16 位）；`tempo` 不为空时同时做保持音高的变速（atempo）。
+    fn convertTempo(self: *Engine, src: []const u8, dst: []const u8, tempo: ?f64) !void {
+        const a = self.arena;
+        const tmp = try std.fmt.allocPrint(a, "{s}.conv.wav", .{dst});
+        const rate = try std.fmt.allocPrint(a, "{d}", .{track_rate});
+        var argv: std.ArrayList([]const u8) = .empty;
+        try argv.appendSlice(a, &.{ self.cfg.paths.ffmpeg, "-nostdin", "-loglevel", "error", "-y", "-i", src });
+        if (tempo) |t| try argv.appendSlice(a, &.{ "-af", try std.fmt.allocPrint(a, "atempo={d:.4}", .{std.math.clamp(t, 0.5, 2.0)}) });
+        try argv.appendSlice(a, &.{ "-ac", "1", "-ar", rate, "-c:a", "pcm_s16le", tmp });
+        const r = sys.run(a, self.io, argv.items, .{ .timeout_s = 120 });
         if (!r.ok) return error.ConvertFailed;
         try sys.rename(self.io, tmp, dst);
     }
@@ -330,7 +376,7 @@ pub const Engine = struct {
                 warnings.append(a, std.fmt.allocPrint(a, "“{s}”：逐字时间戳有 {d} 个，与配音文字的字数对不上（或时间不递增、超出音频），没有用", .{ name, cs.len }) catch "逐字时间戳对不上") catch {};
             }
         }
-        return self.store(req, .{ .audio = audio, .sample_rate = info.sample_rate, .duration = info.duration(), .chars = chars }, "外部") catch |e| {
+        return self.store(req, .{ .audio = audio, .sample_rate = info.sample_rate, .duration = info.duration(), .chars = chars }, "外部", null) catch |e| {
             problems.add("“{s}”：音频不合格（{s}）", .{ name, @errorName(e) });
             return null;
         };
@@ -422,7 +468,13 @@ fn alignChars(arena: Allocator, text: []const u8, cs: []const subtitle.CharTime,
 }
 
 /// 取回（或交回）的一句音频。
-const Got = struct { audio: []const u8, sample_rate: u32, duration: f64, chars: []const subtitle.CharTime };
+const Got = struct { audio: []const u8, sample_rate: u32, duration: f64, chars: []const subtitle.CharTime, said: ?[]const u8 = null };
+
+/// 工作进程的一条回复。
+const Reply = struct {
+    id: []const u8,
+    result: union(enum) { ok: Got, rejected: []const u8 },
+};
 
 /// 与一个工作进程的会话。
 const Session = struct {
@@ -433,8 +485,11 @@ const Session = struct {
     device: []const u8 = "",
     sample_rate: u32 = 0,
     load_seconds: ?f64 = null,
+    /// 可以同时在途的请求数（就绪行的 window）。
+    window: usize = 1,
+    /// 模型能不能按请求调语速（就绪行的 speed，缺省能）。
+    speed_ok: bool = true,
     buf: std.ArrayList(u8) = .empty,
-    last_error: []const u8 = "",
     log_file: ?Io.File = null,
 
     fn openLog(engine: *Engine) ?Io.File {
@@ -520,7 +575,9 @@ const Session = struct {
         s.device = common.str(o, "device") orelse "";
         s.sample_rate = @intCast(common.int(o, "sample_rate") orelse 24000);
         s.load_seconds = common.num(o, "load_seconds");
-        sys.log("配音", "工作进程就绪：{s}，模型 {s}，设备 {s}，加载 {d:.1} 秒", .{ s.host, s.model, s.device, s.load_seconds orelse 0 });
+        if (common.int(o, "window")) |w| s.window = @intCast(std.math.clamp(w, 1, 1024));
+        s.speed_ok = common.boolean(o, "speed") orelse true;
+        sys.log("配音", "工作进程就绪：{s}，模型 {s}，设备 {s}，加载 {d:.1} 秒，同时在途 {d} 句{s}", .{ s.host, s.model, s.device, s.load_seconds orelse 0, s.window, if (s.speed_ok) "" else "，语速由 zz 变速" });
         return s;
     }
 
@@ -560,18 +617,20 @@ const Session = struct {
         }
     }
 
-    fn synth(s: *Session, req: Request) !Got {
-        const arena = s.engine.arena;
-        const msg = try common.stringify(arena, .{ .id = req.id, .op = "synth", .text = req.text, .voice = req.voice, .speed = req.speed, .seed = s.engine.cfg.speech.seed });
+    fn send(s: *Session, id: []const u8, req: Request) !void {
+        const msg = try common.stringify(s.engine.arena, .{ .id = id, .op = "synth", .text = req.text, .voice = req.voice, .speed = req.speed, .seed = s.engine.cfg.speech.seed });
         try s.writeAll(msg);
         try s.writeAll("\n");
+    }
+
+    fn receive(s: *Session) !Reply {
+        const arena = s.engine.arena;
         const line = try s.readLine(s.engine.cfg.speech.request_timeout * 1000);
         const v = common.parse(arena, line) catch return error.BadReply;
         const o = common.getObject(v) orelse return error.BadReply;
-        if (common.str(o, "id")) |id| if (!std.mem.eql(u8, id, req.id)) return error.ReplyOutOfOrder;
+        const id = common.str(o, "id") orelse return error.BadReply;
         if (!(common.boolean(o, "ok") orelse false)) {
-            s.last_error = common.str(o, "error") orelse "（没有说明）";
-            return error.Rejected;
+            return .{ .id = id, .result = .{ .rejected = common.str(o, "error") orelse "（没有说明）" } };
         }
         const b64 = common.str(o, "audio") orelse return error.BadReply;
         const dec = std.base64.standard.Decoder;
@@ -583,12 +642,13 @@ const Session = struct {
             const co = common.getObject(cv) orelse continue;
             try chars.append(arena, .{ .start = common.num(co, "start") orelse continue, .end = common.num(co, "end") orelse continue });
         };
-        return .{
+        return .{ .id = id, .result = .{ .ok = .{
             .audio = audio,
             .sample_rate = @intCast(common.int(o, "sample_rate") orelse s.sample_rate),
             .duration = common.num(o, "duration") orelse 0,
             .chars = chars.items,
-        };
+            .said = common.str(o, "said"),
+        } } };
     }
 
     /// 发结束请求、关标准输入，等进程退出；几秒内不退就强行结束（S6）。

@@ -312,9 +312,9 @@ pub fn renderCmd(app: *App) !Reply {
 
     // 读法处理（S14）。
     st.mark(a, "配音与画面");
-    const plans = try planLines(app, sb);
-    const reqs = try requests(app, sb, plans, 1.0, null);
-    const clips = try a.alloc(?speech.Clip, reqs.len);
+    var plans = try planLines(app, sb);
+    var reqs = try requests(app, sb, plans, 1.0, null);
+    var clips = try a.alloc(?speech.Clip, reqs.len);
     @memset(clips, null);
 
     var engine = speech.Engine.init(a, io, &app.cfg, app.env, backend, join(a, &.{ work, "speech.log" }));
@@ -335,7 +335,7 @@ pub fn renderCmd(app: *App) !Reply {
 
     const size: frames.Size = if (draft) .{ .width = 640, .height = 360 } else .{ .width = sb.width, .height = sb.height };
     const tdir = app.expand(app.cfg.paths.templates);
-    const ctx: frames.Context = .{
+    var ctx: frames.Context = .{
         .arena = a,
         .io = io,
         .cfg = &app.cfg,
@@ -356,6 +356,31 @@ pub fn renderCmd(app: *App) !Reply {
         };
     }
     if (thread) |t| t.join();
+    // 主配音起不来或有句子合成不了：整部节目改用后备配音重配（H7，不混用两种声音）。片尾说明里写着配音模型，
+    // 所以画面再过一遍（只有片尾说明那一张会重画，其余命中缓存）。
+    if (do_speech and job.failed and (backend == .local or backend == .command)) if (config.withFallback(app.cfg.speech)) |fb| {
+        const probs = job.problems.slice();
+        const why = if (probs.len > 0) probs[0] else "没有说明";
+        const primary = app.cfg.speech.model;
+        sys.warn("配音", "主配音 {s} 没有完成（{s}），整部节目改用后备配音 {s} 重配", .{ primary, why, fb.model });
+        try st.warnings.append(a, try std.fmt.allocPrint(a, "主配音 {s} 没有完成（{s}；共 {d} 条问题），整部节目改用后备配音 {s}（不混用两种声音）；主配音恢复后原样重跑即换回", .{ primary, why, probs.len, fb.model }));
+        app.cfg.speech = fb;
+        plans = try planLines(app, sb);
+        reqs = try requests(app, sb, plans, 1.0, null);
+        clips = try a.alloc(?speech.Clip, reqs.len);
+        @memset(clips, null);
+        engine = speech.Engine.init(a, io, &app.cfg, app.env, fb.backend, join(a, &.{ work, "speech.log" }));
+        engine.environ = app.environ;
+        job = .{ .engine = &engine, .reqs = reqs, .clips = clips, .problems = common.Problems.init(a) };
+        job.run();
+        if (fs != null) {
+            ctx.credits = try creditsOf(app, &sb, music.credits);
+            fs = renderFrames(app, &ctx, sb) catch |e| blk: {
+                if (e != error.Failed) app.problems.add("画面准备失败：{s}", .{@errorName(e)});
+                break :blk null;
+            };
+        }
+    };
     if (fs) |f| {
         for (f.errors, 0..) |e, i| if (e) |name| app.problems.add("画面 {s}（{s}）渲染失败：{s}（日志见标准错误）", .{ sb.scenes[i].id, sb.scenes[i].template.name, name });
         for (f.overflow) |o| try st.warnings.append(a, try std.fmt.allocPrint(a, "文字溢出，已截断：{s}", .{o}));
@@ -882,6 +907,7 @@ pub fn previewCmd(app: *App) !Reply {
     try top.put(a, "title", .{ .string = app.str("title") orelse "预览" });
     try top.put(a, "date", .{ .string = app.str("date") orelse sys.today(a) });
     if (app.str("program")) |p| try top.put(a, "program", .{ .string = p });
+    if (app.str("look")) |lk| try top.put(a, "look", .{ .string = lk });
     try top.put(a, "assets", assets);
     try top.put(a, "scenes", .{ .array = scenes });
     var opts = app.options(root);

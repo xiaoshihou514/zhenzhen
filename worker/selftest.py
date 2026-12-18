@@ -5,7 +5,7 @@
 
 用法：
   worker/selftest.py [--device cpu|cuda]          在本机启动 worker/run.sh 自检
-  worker/selftest.py --host gpu15 [--gpu auto]     经 ssh 在实验室 GPU 上启动，启动命令与 examples/speech-ssh.sh 相同
+  worker/selftest.py --host 主机甲 [--gpu auto]     经 ssh 在实验室 GPU 上启动，启动命令与 examples/speech-ssh.sh 相同
   worker/selftest.py … --calibrate 句子.json [--voices zf_001,zm_010,zm_033] [--speed 1.0,1.1] [--out 目录]
                                                    标定各音色语速（字/秒，按 zz 的 spokenLen 计字）并测实时倍数，
                                                    可存下音频

@@ -12,7 +12,7 @@
 #
 # 例：
 #   ZZ_TTS_HOME=$ZZ_HOME/tts worker/run.sh --device cpu       （zz 的 local 后端就是这样起的）
-#   ssh -T -o BatchMode=yes gpu15 "CUDA_VISIBLE_DEVICES=0 exec \$ZZ_HOME/repo/worker/run.sh --device cuda"
+#   ssh -T -o BatchMode=yes 主机甲 "CUDA_VISIBLE_DEVICES=0 exec \$ZZ_HOME/repo/worker/run.sh --device cuda"
 set -u
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)

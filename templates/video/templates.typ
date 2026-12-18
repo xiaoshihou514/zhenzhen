@@ -18,8 +18,13 @@
 //   元数据（R1）每个经 fit、fit-line 排的文字框记一条 meta("text", …)，见 lib/elements.typ。
 //   字号（B7）  画面文字不小于 28pt，署名与来源说明不小于 22pt；照片上的文字一律有底色或渐暗。
 //   字幕（Z1）  ctx.subtitles 为真时，底边往上 150pt 以内不放文字（floor-y）。
+//
+// 风格（ctx.look）：flat 是报纸式的平面画法；diorama 是“纸模沙盘”（docs/三维风格/）：底图换成桌面，卡片、
+// 数字、柱、节点等做成有厚度的纸板模型（lib/iso.typ）。文字仍排在屏幕平面上，排版、字号与版式检查都不变；
+// 跟文字对齐的立体物件画在文字层（固定层或元素），不画在会运镜的底图层上。
 
 #import "lib/elements.typ": el, meta, zz-layer, zz-parts
+#import "lib/iso.typ"
 
 #let serif = ((name: "Noto Serif", covers: "latin-in-cjk"), "Source Han Serif")
 #let sans = ((name: "Noto Sans", covers: "latin-in-cjk"), "Microsoft YaHei", "Source Han Serif")
@@ -39,6 +44,9 @@
 #let SY = 54pt
 
 #let opt(d, key, default: none) = if type(d) == dictionary { d.at(key, default: default) } else { default }
+
+// 纸模沙盘风格（diorama）。
+#let is3d(ctx) = opt(ctx, "look", default: "flat") == "diorama"
 
 // 打开烧进画面的字幕时，文字不得低于这条线（Z1）。
 #let floor-y(ctx) = if opt(ctx, "subtitles", default: false) == true { H - 150pt } else { H - SY }
@@ -311,9 +319,9 @@
 #let credit-box(s) = box(fill: black.transparentize(35%), inset: (x: 14pt, y: 7pt), radius: 3pt,
   text(font: sans, size: 24pt, fill: white, top-edge: "ascender", bottom-edge: "descender", "图片：" + s))
 
-// 浅底的底图。
-#let paper-base(accent: true, mark: none) = {
-  place(rect(width: W, height: H, fill: paper))
+// 浅底的底图；纸模沙盘风格是桌面（中间亮、四周暗）。
+#let paper-base(accent: true, mark: none, ctx: none) = {
+  place(rect(width: W, height: H, fill: if is3d(ctx) { iso.table-fill } else { paper }))
   if mark != none { mark }
   if accent { place(bottom + left, rect(width: W, height: 10pt, fill: red)) }
 }
@@ -341,18 +349,33 @@
 // 没包进 el 的是固定层，每步必须相同。元素之间不要互相嵌套。
 
 // ── 片头（Z2）：图标、品牌、节目名、日期、人工智能提示依次入场，约 3 秒做完，停到 5～8 秒。
+// 纸模沙盘风格：图标印在右边纸板展台的顶层上，顶层带着图标落下来；左边不再放图标。
+#let stage-proj(ctx) = iso.proj(1390pt, (SY + floor-y(ctx)) / 2 - 250pt, 56pt)
+#let stage(ctx) = iso.pedestal-base(stage-proj(ctx))
+#let stage-cap(ctx) = {
+  let pr = stage-proj(ctx)
+  let (cx, cy, w) = iso.pedestal-top(pr)
+  iso.pedestal-cap(pr)
+  iso.on-top(cx, cy, w * 0.86, image(ctx.icon, width: w * 0.86, height: w * 0.86, fit: "contain"))
+}
+
 #let t-opening = (
   base: (ctx, d, k) => {
-    paper-base(accent: false)
-    watermark(ctx, size: 1100pt, dx: 560pt, dy: 120pt, alpha: 90%)
+    paper-base(accent: false, ctx: ctx)
+    if not is3d(ctx) { watermark(ctx, size: 1100pt, dx: 560pt, dy: 120pt, alpha: 90%) }
     place(top + left, rect(width: W, height: 14pt, fill: red))
     place(bottom + left, rect(width: W, height: 14pt, fill: red))
   },
   overlay: (ctx, d, k, steps) => {
     let mid = (SY + floor-y(ctx)) / 2 - H / 2
+    let d3 = is3d(ctx)
+    if d3 {
+      stage(ctx)
+      el("icon", anim: "drop", delay: 0.2, stage-cap(ctx))
+    }
     place(left + horizon, dx: SX + 40pt, dy: mid - 20pt, stack(dir: ttb,
-      el("icon", anim: "scale", delay: 0.2, image(ctx.icon, height: 260pt)),
-      18pt,
+      if not d3 { el("icon", anim: "scale", delay: 0.2, image(ctx.icon, height: 260pt)) },
+      if not d3 { 18pt },
       el("brand", anim: "wipe", delay: 0.5, text(font: serif, weight: "black", size: 120pt, fill: red, ctx.brand)),
       14pt,
       el("rule", anim: "wipe", delay: 0.7, rect(width: 560pt, height: 8pt, fill: red)),
@@ -374,13 +397,18 @@
 
 #let t-front-page = (
   base: (ctx, d, k) => {
-    place(rect(width: W, height: H, fill: paper-deep))
+    place(rect(width: W, height: H, fill: if is3d(ctx) { iso.table-fill } else { paper-deep }))
     let img = d.page
     let h = H - 2 * SY - 40pt
     let iw = opt(img, "width", default: 1000)
     let ih = opt(img, "height", default: 1400)
     let w = h * iw / ih
-    place(center + horizon, dx: 6pt, dy: 8pt, rect(width: w, height: h, fill: black.transparentize(80%)))
+    if is3d(ctx) {
+      place(center + horizon, iso.float-shadow(w, h, rise: 30pt))
+      place(center + horizon, iso.slab(w, h, depth: 12pt, fill: white, none))
+    } else {
+      place(center + horizon, dx: 6pt, dy: 8pt, rect(width: w, height: h, fill: black.transparentize(80%)))
+    }
     place(center + horizon, block(width: w, height: h, clip: true, image(img.file, width: w, height: h, fit: "cover")))
   },
   overlay: (ctx, d, k, steps) => {
@@ -391,7 +419,7 @@
 )
 
 #let t-teasers = (
-  base: (ctx, d, k) => paper-base(mark: watermark(ctx, size: 900pt, dx: 640pt, dy: 160pt, alpha: 93%)),
+  base: (ctx, d, k) => paper-base(ctx: ctx, mark: watermark(ctx, size: 900pt, dx: 640pt, dy: 160pt, alpha: 93%, cover: if is3d(ctx) { rgb("#f4eee2") } else { paper })),
   overlay: (ctx, d, k, steps) => {
     header(ctx)
     place(top + left, dx: SX, dy: SY + 120pt, tag("本期提要", size: 34pt))
@@ -406,7 +434,14 @@
       let text-w = if has-img { 1290pt } else { 1610pt }
       place(top + left, dx: SX, dy: y-top + i * pitch, el("item-" + str(i), anim: "up",
         grid(columns: (90pt, text-w, auto), column-gutter: 24pt, align: (center + horizon, left + horizon, right + horizon),
-          box(circle(radius: 36pt, fill: red, align(center + horizon, text(font: sans, weight: "bold", size: 40pt, fill: white, str(i + 1))))),
+          if is3d(ctx) {
+            box(width: 72pt, height: 72pt, {
+              iso.extrude(c => circle(radius: 36pt, fill: c), red, iso.dark(red, 0.45), depth: 9pt)
+              place(center + horizon, text(font: sans, weight: "bold", size: 40pt, fill: white, str(i + 1)))
+            })
+          } else {
+            box(circle(radius: 36pt, fill: red, align(center + horizon, text(font: sans, weight: "bold", size: 40pt, fill: white, str(i + 1)))))
+          },
           box(height: row-h, align(left + horizon, fit(it.text, text-w, row-h, max: 56pt, min: 36pt, field: "items[" + str(i) + "].text",
             style: (s, t) => text(font: serif, weight: "bold", size: s, fill: ink, t)))),
           if has-img { box(width: 330pt, height: row-h - 10pt, clip: true, radius: 4pt, image(it.image.file, width: 330pt, height: row-h - 10pt, fit: "cover")) },
@@ -451,7 +486,7 @@
 #let anchor-bare(d) = (opt(d, "text") == none or opt(d, "text") == "") and opt(d, "follow") == none
 #let t-anchor = (
   base: (ctx, d, k) => if anchor-bare(d) { segment-base(ctx) } else {
-    paper-base(mark: watermark(ctx, size: 900pt, dx: 640pt, dy: 200pt, alpha: 94%))
+    paper-base(ctx: ctx, mark: watermark(ctx, size: 900pt, dx: 640pt, dy: 200pt, alpha: 94%, cover: if is3d(ctx) { rgb("#f4eee2") } else { paper }))
   },
   overlay: (ctx, d, k, steps) => if anchor-bare(d) { segment-overlay(ctx, d.section, ()) } else {
     header(ctx)
@@ -574,7 +609,7 @@
   } else { ("", str(it.value), "") }
 }
 #let value-small(z) = calc.max(28pt, z * 0.5)
-#let value-line(pre, number, unit, z) = text(font: serif, fill: red, cjk-latin-spacing: none, top-edge: "cap-height", bottom-edge: "baseline", {
+#let value-line(pre, number, unit, z, fill: red) = text(font: serif, fill: fill, cjk-latin-spacing: none, top-edge: "cap-height", bottom-edge: "baseline", {
   if pre != "" { text(weight: "bold", size: value-small(z), pre); h(z * 0.05) }
   // 范围里的连接字（至、到）与单位同字号，数字本身最大；连字符本来就窄，保持原样（缩小了像小数点）。
   text(weight: "black", size: z, {
@@ -600,7 +635,11 @@
   if z2 == none and not has-parts(it) { return (z: inline-min, two: true) }
   (z: if z2 == none { min } else { z2 }, two: unit != "")
 }
-#let value-block(it, z, w, field) = context {
+// 纸模沙盘风格（d3）里数字是立体字：厚度约为字号的 6%，往右上退，落在卡片的内边距里。
+#let value-solid(pre, number, unit, z, d3) = if d3 {
+  iso.extrude(c => value-line(pre, number, unit, z, fill: c), red, iso.dark(red, 0.45), depth: z * 0.06)
+} else { box(value-line(pre, number, unit, z)) }
+#let value-block(it, z, w, field, d3: false) = context {
   let (pre, number, unit) = value-parts(it)
   let inline = measure(box(value-line(pre, number, unit, z))).width <= w or unit == ""
   let all = pre + number + unit
@@ -611,17 +650,17 @@
   if inline {
     meta("text", field: field, lines: 1, last: count(all), broken: false, truncated: false,
       fill: calc.round(measure(box(value-line(pre, number, unit, z))).width / w, digits: 3), size: z / 1pt)
-    box(value-line(pre, number, unit, z))
+    value-solid(pre, number, unit, z, d3)
   } else {
     meta("text", field: field, lines: 2, last: count(unit), broken: false, truncated: false,
       fill: calc.round(measure(box(value-line(pre, number, "", z))).width / w, digits: 3), size: z / 1pt)
-    stack(dir: ttb, spacing: z * 0.3, box(value-line(pre, number, "", z)),
+    stack(dir: ttb, spacing: z * 0.3, value-solid(pre, number, "", z, d3),
       text(font: serif, weight: "bold", size: value-small(z), fill: red, top-edge: "cap-height", bottom-edge: "baseline", unit))
   }
 }
 
 #let t-figures = (
-  base: (ctx, d, k) => paper-base(),
+  base: (ctx, d, k) => paper-base(ctx: ctx),
   overlay: (ctx, d, k, steps) => context {
     header(ctx)
     title-el(d)
@@ -634,8 +673,9 @@
     let inner = cw - 2 * pad
     // 所有卡片的数字用同一个字号：各自放得下的最大字号里最小的那个。
     let z = calc.min(..items.map(it => value-fit(it, inner, 168pt, 88pt, 64pt).z))
+    let d3 = is3d(ctx)
     let body(i, it) = {
-      value-block(it, z, inner, "items[" + str(i) + "].value")
+      value-block(it, z, inner, "items[" + str(i) + "].value", d3: d3)
       v(34pt)
       fit(it.label, inner, 150pt, max: 52pt, min: 34pt, field: "items[" + str(i) + "].label", balance: true,
         style: (s, t) => text(font: serif, weight: "bold", size: s, fill: ink, t))
@@ -654,11 +694,21 @@
     // 卡片一直不动；还没出现的位置先放一张淡色的空卡（元素 slot-i），卡片出现时空卡淡出、卡片上移入场，
     // 第一步也不会一边重一边空。
     let x0 = (W - cols * cw - (cols - 1) * gap) / 2
+    // 纸模沙盘风格：卡片是悬在桌面上方的厚卡片，带着软影子落下；影子是单独的元素，在卡片之下淡入，
+    // 比卡片晚 0.2 秒开始（卡片快落定时影子才浓），免得卡片还没出现就先有一块灰影。
+    // 空位是桌面上的一圈虚线。
     for (i, it) in items.enumerate() {
       let x = x0 + i * (cw + gap)
       if i >= n {
-        place(top + left, dx: x, dy: y, el("slot-" + str(i), anim: "fade",
-          block(width: cw, height: ch, fill: paper-deep.transparentize(40%), stroke: (top: 8pt + faint.transparentize(30%)))))
+        place(top + left, dx: x, dy: y, el("slot-" + str(i), anim: "fade", if d3 {
+          rect(width: cw, height: ch, radius: 4pt, stroke: (paint: faint, thickness: 2pt, dash: "dashed"))
+        } else {
+          block(width: cw, height: ch, fill: paper-deep.transparentize(40%), stroke: (top: 8pt + faint.transparentize(30%)))
+        }))
+      } else if d3 {
+        place(top + left, dx: x, dy: y, el("shadow-" + str(i), anim: "fade", delay: 0.2, iso.float-shadow(cw, ch, rise: 36pt)))
+        place(top + left, dx: x, dy: y, el("card-" + str(i), anim: "drop",
+          iso.slab(cw, ch, depth: 16pt, band: red, inset: pad, body(i, it))))
       } else {
         place(top + left, dx: x, dy: y, el("card-" + str(i), anim: "up",
           block(width: cw, height: ch, fill: rgb("#fdfbf6"), stroke: (top: 8pt + red), inset: pad, body(i, it))))
@@ -669,11 +719,13 @@
 )
 
 #let t-quote = (
-  base: (ctx, d, k) => paper-base(),
+  base: (ctx, d, k) => paper-base(ctx: ctx),
   overlay: (ctx, d, k, steps) => {
     header(ctx)
     let mid = (SY + 100pt + floor-y(ctx)) / 2 - H / 2
-    place(left + horizon, dx: SX + 20pt, dy: mid - 170pt, el("mark", anim: "fade", text(font: serif, weight: "black", size: 300pt, fill: red.transparentize(20%), "“")))
+    place(left + horizon, dx: SX + 20pt, dy: mid - 170pt, el("mark", anim: if is3d(ctx) { "drop" } else { "fade" }, if is3d(ctx) {
+      iso.extrude(c => text(font: serif, weight: "black", size: 300pt, fill: c, "“"), iso.lift(red, 0.1), iso.dark(red, 0.45), depth: 18pt)
+    } else { text(font: serif, weight: "black", size: 300pt, fill: red.transparentize(20%), "“") }))
     place(left + horizon, dx: SX + 220pt, dy: mid + 20pt, stack(dir: ttb,
       el("text", anim: "up", fit(d.text, 1400pt, 430pt, max: 68pt, min: 40pt, field: "text", balance: true, style: (s, t) => {
         set par(leading: 0.36em)
@@ -695,7 +747,84 @@
   if r == calc.round(r) { str(int(r)) } else { str(r) }
 }
 
-#let draw-chart(c, n, cw, ch) = {
+// 坐标轴的刻度间隔：1、2、2.5、5 乘 10 的幂，约 4 格。
+#let nice-step(v) = {
+  if v <= 0 { return 1 }
+  let e = calc.pow(10.0, calc.floor(calc.log(v)))
+  let f = v / e
+  (if f <= 1 { 1 } else if f <= 2 { 2 } else if f <= 2.5 { 2.5 } else if f <= 5 { 5 } else { 10 }) * e
+}
+
+// 纸模沙盘风格的柱图：等轴测的墙角里立一排柱，从后往前（左上往右下）排。数值写在柱顶上方，名字写在柱脚
+// 的左下方，都是平的字。墙、地板与刻度是固定层；每根柱连同它的影子、数值与名字是一个元素，从下往上长出来。
+#let iso-label-size = 28pt
+// 带纸色描边的字：压在柱子或墙上也看得清。先画粗描边的一份，再在上面画正常的一份。
+#let halo(style, body) = box({
+  place(style(fill: iso.card, stroke: 7pt + iso.card, body))
+  style(fill: ink, body)
+})
+#let iso-bars-fit(c) = {
+  let pts = c.points
+  pts.len() >= 1 and pts.len() <= 6 and pts.all(p => p.value >= 0) and calc.max(..pts.map(p => p.value)) > 0 and pts.all(p => measure(text(font: sans, size: iso-label-size, p.label)).width <= 330pt)
+}
+#let draw-bars-iso(c, n, cw, ch) = {
+  let pts = c.points
+  let m = pts.len()
+  let vmax = calc.max(..pts.map(p => p.value))
+  let step = nice-step(vmax / 4)
+  let vtop = calc.ceil(vmax / step - 1e-9) * step
+  // 柱少时柱子粗一些、间距大一些，免得一两根细柱孤零零地立在大墙角里。
+  let pitch = 1.8 + (6 - m) * 0.15
+  let bw = 1.1 + (6 - m) * 0.12
+  let Hz = 4.2
+  // 影子朝右下（+x、+y）投出 (0.62, 0.18)·高，地板要接得住最后一根柱的影子。
+  let D = bw + 1.1
+  let x-last = 0.35 + pitch * (m - 1) + (pitch - 1.8) / 2
+  let L = calc.max(pitch * m + 0.3, x-last + bw + 0.62 * pts.at(m - 1).value / vtop * Hz + 0.1)
+  let Hw = Hz + 0.4
+  let lw = calc.max(..pts.map(p => measure(text(font: sans, size: iso-label-size, p.label)).width))
+  let tick-w = calc.max(..range(1, int(calc.round(vtop / step)) + 1).map(j => measure(text(font: sans, size: 24pt, fmt-num(j * step))).width))
+  // 每单位的长度：横向放得下墙角加两边的字，纵向放得下墙高、地板对角与底下的名字。
+  let left-extra = calc.max(lw + 20pt, tick-w + 24pt)
+  let u = calc.min((cw - left-extra - 80pt) / ((L + D) * iso.c30), (ch - 70pt) / (0.5 * (L + D) + Hw + 0.4), 90pt)
+  let wide = (L + D) * iso.c30 * u + left-extra + 80pt
+  let tall = (0.5 * (L + D) + Hw + 0.4) * u + 70pt
+  let ox = (cw - wide) / 2 + left-extra + D * iso.c30 * u
+  let oy = (ch - tall) / 2 + Hw * u
+  let pr = iso.proj(ox, oy, u)
+  let P(x, y, z) = iso.pt(pr, x, y, z)
+  // 固定层：地板、后墙、左墙、刻度线与刻度值。
+  iso.box3(pr, -0.25, -0.25, -0.35, L + 0.25, D + 0.25, 0.35, iso.board, layers: 1)
+  iso.box3(pr, -0.25, -0.25, 0, L + 0.25, 0.25, Hw, paper, hl: false)
+  iso.box3(pr, -0.25, 0, 0, 0.25, D, Hw, paper, hl: false)
+  for j in range(1, int(calc.round(vtop / step)) + 1) {
+    let z = j * step / vtop * Hz
+    iso.path((P(0, D, z), P(0, 0, z), P(L, 0, z)), (paint: faint, thickness: 1.4pt, dash: "dashed"))
+    let (tx, ty) = P(-0.25, D, z)
+    place(top + left, dx: tx - 212pt, dy: ty - 14pt, box(width: 200pt, align(right, text(font: sans, size: 24pt, fill: muted, fmt-num(j * step)))))
+  }
+  for (i, p) in pts.enumerate() {
+    if i >= n { continue }
+    let x = 0.35 + pitch * i + (pitch - 1.8) / 2
+    let y = (D - bw) / 2
+    let h = calc.max(p.value / vtop * Hz, 0.02)
+    el("bar-" + str(i), anim: "rise", {
+      iso.box-shadow(pr, x, y, 0, bw, bw, h, alpha: 13%)
+      iso.box3(pr, x, y, 0, bw, bw, h, red)
+      // 数值写在柱顶后角之上，不压柱顶。
+      let (vx, vy) = P(x + bw / 2, y + bw / 2, h)
+      let (_, back-y) = P(x, y, h)
+      place(top + left, dx: vx - 120pt, dy: back-y - 58pt, box(width: 240pt, align(center,
+        halo(text.with(font: serif, weight: "bold", size: 40pt), fmt-num(p.value)))))
+      let (nx, ny) = P(x, D + 0.12, 0)
+      place(top + left, dx: nx - lw - 8pt, dy: ny + 6pt, box(width: lw, align(right,
+        halo(text.with(font: sans, size: iso-label-size), p.label))))
+    })
+  }
+}
+
+#let draw-chart(c, n, cw, ch, d3: false) = {
+  if d3 and (c.type == "bar" or c.type == "compare") and iso-bars-fit(c) { return draw-bars-iso(c, n, cw, ch) }
   let pts = c.points
   let vmax = calc.max(..pts.map(p => p.value), 0)
   let vmin = calc.min(..pts.map(p => p.value), 0)
@@ -712,8 +841,8 @@
         grid(columns: (label-w, bar-w + 200pt), align: (right + horizon, left + horizon), column-gutter: 24pt,
           text(font: sans, size: calc.max(28pt, calc.min(40pt, row * 0.42)), fill: ink, p.label),
           // 数值与条的中线对齐。
-          grid(columns: (auto, auto), align: horizon, column-gutter: 16pt,
-            box(width: calc.max(len, 4pt), height: row * 0.62, fill: red),
+          grid(columns: (auto, auto), align: horizon, column-gutter: if d3 { 30pt } else { 16pt },
+            if d3 { iso.bar3(calc.max(len, 4pt), row * 0.62, red, depth: calc.min(16pt, row * 0.2)) } else { box(width: calc.max(len, 4pt), height: row * 0.62, fill: red) },
             text(font: serif, weight: "bold", size: calc.max(28pt, calc.min(44pt, row * 0.45)), fill: ink, top-edge: "cap-height", bottom-edge: "baseline", fmt-num(p.value)),
           ),
         ))))
@@ -730,11 +859,16 @@
     for (i, p) in pts.enumerate() {
       if i >= n { continue }
       if i > 0 {
-        el("segment-" + str(i), anim: "wipe", place(top + left, curve(stroke: 6pt + red,
-          curve.move((x(i - 1), y(pts.at(i - 1).value))), curve.line((x(i), y(p.value))))))
+        el("segment-" + str(i), anim: "wipe", if d3 {
+          iso.ribbon((x(i - 1), y(pts.at(i - 1).value)), (x(i), y(p.value)), red)
+        } else {
+          place(top + left, curve(stroke: 6pt + red, curve.move((x(i - 1), y(pts.at(i - 1).value))), curve.line((x(i), y(p.value)))))
+        })
       }
-      el("point-" + str(i), anim: "scale", {
-        place(top + left, dx: x(i) - 12pt, dy: y(p.value) - 12pt, circle(radius: 12pt, fill: red))
+      el("point-" + str(i), anim: if d3 { "drop" } else { "scale" }, {
+        if d3 { iso.cube(x(i), y(p.value), 30pt, red) } else {
+          place(top + left, dx: x(i) - 12pt, dy: y(p.value) - 12pt, circle(radius: 12pt, fill: red))
+        }
         place(top + left, dx: x(i) - 100pt, dy: y(p.value) - 66pt, box(width: 200pt, align(center, text(font: serif, weight: "bold", size: 34pt, fill: ink, fmt-num(p.value)))))
       })
     }
@@ -742,7 +876,7 @@
 }
 
 #let t-chart = (
-  base: (ctx, d, k) => paper-base(),
+  base: (ctx, d, k) => paper-base(ctx: ctx),
   overlay: (ctx, d, k, steps) => {
     header(ctx)
     let c = d.chart
@@ -752,14 +886,14 @@
     }))
     let n = shown(k, steps, c.points.len())
     let y-top = title-y + 110pt
-    place(top + left, dx: SX, dy: y-top, draw-chart(c, n, W - 2 * SX, floor-y(ctx) - 60pt - y-top))
+    place(top + left, dx: SX, dy: y-top, context draw-chart(c, n, W - 2 * SX, floor-y(ctx) - 60pt - y-top, d3: is3d(ctx)))
     source-note(ctx, opt(c, "source"))
   },
 )
 
 // ── 大事记（B3）：行距按条数定，整组在内容区里居中；日期栏按最长的日期定宽、不折行；轴线随条目画出。
 #let t-timeline = (
-  base: (ctx, d, k) => paper-base(),
+  base: (ctx, d, k) => paper-base(ctx: ctx),
   overlay: (ctx, d, k, steps) => context {
     header(ctx)
     title-el(d)
@@ -795,7 +929,9 @@
         if r > 0 {
           place(top + left, dx: x + axis-x - 1.5pt, dy: y - pitch + dot-dy + 13pt, rect(width: 3pt, height: pitch - 26pt, fill: faint))
         }
-        place(top + left, dx: x + axis-x - 13pt, dy: y + dot-dy - 13pt, circle(radius: 13pt, fill: red, stroke: 3pt + paper))
+        if is3d(ctx) { iso.cube(x + axis-x, y + dot-dy, 30pt, red) } else {
+          place(top + left, dx: x + axis-x - 13pt, dy: y + dot-dy - 13pt, circle(radius: 13pt, fill: red, stroke: 3pt + paper))
+        }
         place(top + left, dx: x + 52pt, dy: y + (size - date-size) * 0.4, date-style(e.date))
         place(top + left, dx: x + text-x, dy: y, entry-text(i, e))
       })
@@ -805,7 +941,7 @@
 
 // ── 各方说法（B3）：卡片高度随内容（各栏同高），整组在内容区里居中。
 #let t-voices = (
-  base: (ctx, d, k) => paper-base(),
+  base: (ctx, d, k) => paper-base(ctx: ctx),
   overlay: (ctx, d, k, steps) => context {
     header(ctx)
     title-el(d)
@@ -837,15 +973,21 @@
     let x0 = (W - m * cw - (m - 1) * gap) / 2
     for (i, c) in cs.enumerate() {
       if i >= n { continue }
-      place(top + left, dx: x0 + i * (cw + gap), dy: y, el("column-" + str(i), anim: "up",
-        block(width: cw, height: ch, fill: white.transparentize(15%), inset: pad, stroke: (top: 8pt + red), body(i, c))))
+      if is3d(ctx) {
+        place(top + left, dx: x0 + i * (cw + gap), dy: y, el("shadow-" + str(i), anim: "fade", delay: 0.2, iso.float-shadow(cw, ch, rise: 30pt)))
+        place(top + left, dx: x0 + i * (cw + gap), dy: y, el("column-" + str(i), anim: "drop",
+          iso.slab(cw, ch, depth: 14pt, band: red, inset: pad, body(i, c))))
+      } else {
+        place(top + left, dx: x0 + i * (cw + gap), dy: y, el("column-" + str(i), anim: "up",
+          block(width: cw, height: ch, fill: white.transparentize(15%), inset: pad, stroke: (top: 8pt + red), body(i, c))))
+      }
     }
   },
 )
 
 // ── 快讯列表：所有条目第一步依次入场；当前一条是红底白字的另一个元素（换步时旧的高亮淡出、这一条变灰）。
 #let t-brief-list = (
-  base: (ctx, d, k) => paper-base(),
+  base: (ctx, d, k) => paper-base(ctx: ctx),
   overlay: (ctx, d, k, steps) => {
     header(ctx)
     let items = d.items
@@ -859,8 +1001,13 @@
       let key = (on: "highlight-", done: "done-", todo: "item-").at(state) + str(i)
       let on = state == "on"
       let fg = if on { white } else if state == "done" { muted } else { ink }
+      let frame(body) = if on and is3d(ctx) {
+        iso.slab(W - 2 * SX, row - 10pt, depth: 10pt, fill: red, inset: (x: 24pt), body)
+      } else {
+        block(width: W - 2 * SX, height: row - 10pt, fill: if on { red } else { none }, inset: (x: 24pt), radius: 3pt, body)
+      }
       place(top + left, dx: SX, dy: y-top + i * row, el(key, anim: (on: "wipe", done: "fade", todo: "up").at(state),
-        block(width: W - 2 * SX, height: row - 10pt, fill: if on { red } else { none }, inset: (x: 24pt), radius: 3pt,
+        frame(
           align(left + horizon, {
             if opt(it, "place") != none {
               text(font: sans, weight: "bold", size: size * 0.75, fill: if on { white } else { red }, it.place)
@@ -888,7 +1035,8 @@
         style: (s, t) => text(font: kai, weight: "medium", size: s, fill: ink, t))),
       40pt,
       ..d.points.slice(0, n).enumerate().map(((i, p)) => {
-        el("point-" + str(i), anim: "up", grid(columns: (50pt, 1550pt), text(font: kai, size: 48pt, fill: red, "◆"),
+        el("point-" + str(i), anim: "up", grid(columns: (50pt, 1550pt),
+          if is3d(ctx) { box(width: 40pt, height: 48pt, iso.cube(16pt, 30pt, 30pt, red)) } else { text(font: kai, size: 48pt, fill: red, "◆") },
           fit(p, 1550pt, 150pt, max: 56pt, min: 34pt, field: "points[" + str(i) + "]",
             style: (s, t) => text(font: kai, size: s, fill: ink, t))))
         v(24pt)
@@ -925,10 +1073,19 @@
       if total != none {
         v(56pt)
         box(width: total * (seg + gap), height: 12pt, {
-          el("progress", anim: "fade", delay: 0.6, for i in range(total) {
-            place(dx: i * (seg + gap), rect(width: seg, height: 12pt, fill: if i < number - 1 { white } else { white.transparentize(65%) }))
-          })
-          el("progress-now", anim: "wipe", delay: 0.9, place(dx: (number - 1) * (seg + gap), rect(width: seg, height: 12pt, fill: white)))
+          if is3d(ctx) {
+            el("progress", anim: "fade", delay: 0.6, for i in range(total) {
+              if i < number - 1 { place(dx: i * (seg + gap), iso.bar3(seg, 12pt, white, depth: 12pt)) } else {
+                place(dx: i * (seg + gap), rect(width: seg, height: 12pt, fill: white.transparentize(65%)))
+              }
+            })
+            el("progress-now", anim: "rise", delay: 0.9, place(dx: (number - 1) * (seg + gap), dy: -16pt, iso.bar3(seg, 28pt, white, depth: 12pt)))
+          } else {
+            el("progress", anim: "fade", delay: 0.6, for i in range(total) {
+              place(dx: i * (seg + gap), rect(width: seg, height: 12pt, fill: if i < number - 1 { white } else { white.transparentize(65%) }))
+            })
+            el("progress-now", anim: "wipe", delay: 0.9, place(dx: (number - 1) * (seg + gap), rect(width: seg, height: 12pt, fill: white)))
+          }
         })
       },
     ))
@@ -956,7 +1113,7 @@
   rows
 }
 #let t-sources = (
-  base: (ctx, d, k) => paper-base(),
+  base: (ctx, d, k) => paper-base(ctx: ctx),
   overlay: (ctx, d, k, steps) => context {
     header(ctx)
     place(top + left, dx: SX, dy: SY + 120pt, tag("参考来源", size: 36pt))
@@ -1003,8 +1160,8 @@
 // 最后是人工智能提示。
 #let t-outro = (
   base: (ctx, d, k) => {
-    paper-base(accent: false)
-    watermark(ctx, size: 1000pt, dx: -620pt, dy: 260pt, alpha: 94%)
+    paper-base(accent: false, ctx: ctx)
+    if not is3d(ctx) { watermark(ctx, size: 1000pt, dx: -620pt, dy: 260pt, alpha: 94%) }
     place(top + left, rect(width: W, height: 14pt, fill: red))
     place(bottom + left, rect(width: W, height: 14pt, fill: red))
   },
@@ -1042,11 +1199,24 @@
   },
 )
 
+// 纸模沙盘风格的地图：整幅地图按原样缩到 90%，裱在一块有厚度的板上，放在桌面上。画法（界线、注记）一点不改，
+// 只是整体等比缩放；标注点按同样的比例换算位置，画成图钉。
+#let map-board = 0.9
+#let map-origin = ((W - W * map-board) / 2, (H - H * map-board) / 2 - 6pt)
 #let t-map = (
   base: (ctx, d, k) => {
     import "lib/mapdraw.typ": draw-map
     let m = d.map
-    draw-map(json(m.view_file), highlight: opt(m, "highlight", default: ()), pins: (), width: W, height: H)
+    if is3d(ctx) {
+      let (ox, oy) = map-origin
+      let (w, h) = (W * map-board, H * map-board)
+      place(rect(width: W, height: H, fill: iso.table-fill))
+      place(top + left, dx: ox, dy: oy, iso.float-shadow(w, h, rise: 26pt, radius: 2pt))
+      place(top + left, dx: ox, dy: oy, iso.slab(w, h, depth: 14pt, fill: paper, block(width: w, height: h, clip: true,
+        draw-map(json(m.view_file), highlight: opt(m, "highlight", default: ()), pins: (), width: w, height: h))))
+    } else {
+      draw-map(json(m.view_file), highlight: opt(m, "highlight", default: ()), pins: (), width: W, height: H)
+    }
   },
   overlay: (ctx, d, k, steps) => {
     header(ctx)
@@ -1054,10 +1224,22 @@
     let pins = opt(m, "pins", default: ())
     let n = shown(k, steps, pins.len())
     for (i, p) in pins.slice(0, n).enumerate() {
-      el("pin-" + str(i), anim: "scale", {
-        place(top + left, dx: p.x * 1pt - 14pt, dy: p.y * 1pt - 14pt, circle(radius: 14pt, fill: red, stroke: 4pt + white))
-        place(top + left, dx: p.x * 1pt + 22pt, dy: p.y * 1pt - 26pt, box(fill: white.transparentize(10%), inset: (x: 10pt, y: 4pt), radius: 3pt, text(font: sans, weight: "bold", size: 34pt, fill: ink, p.label)))
-      })
+      if is3d(ctx) {
+        let x = map-origin.at(0) + p.x * 1pt * map-board
+        let y = map-origin.at(1) + p.y * 1pt * map-board
+        el("pin-" + str(i), anim: "drop", {
+          place(top + left, dx: x - 4pt, dy: y - 5pt, ellipse(width: 22pt, height: 10pt, fill: iso.shade.transparentize(70%)))
+          place(top + left, curve(stroke: 3.5pt + rgb("#5a5050"), curve.move((x, y)), curve.line((x, y - 34pt))))
+          place(top + left, dx: x - 15pt, dy: y - 49pt, circle(radius: 15pt, fill: red, stroke: 2pt + iso.dark(red, 0.4)))
+          place(top + left, dx: x - 8pt, dy: y - 43pt, circle(radius: 4.5pt, fill: white.transparentize(45%)))
+          place(top + left, dx: x + 24pt, dy: y - 62pt, box(fill: white.transparentize(10%), inset: (x: 10pt, y: 4pt), radius: 3pt, text(font: sans, weight: "bold", size: 34pt, fill: ink, p.label)))
+        })
+      } else {
+        el("pin-" + str(i), anim: "scale", {
+          place(top + left, dx: p.x * 1pt - 14pt, dy: p.y * 1pt - 14pt, circle(radius: 14pt, fill: red, stroke: 4pt + white))
+          place(top + left, dx: p.x * 1pt + 22pt, dy: p.y * 1pt - 26pt, box(fill: white.transparentize(10%), inset: (x: 10pt, y: 4pt), radius: 3pt, text(font: sans, weight: "bold", size: 34pt, fill: ink, p.label)))
+        })
+      }
     }
     if opt(d, "title") != none {
       place(bottom + left, dx: SX, dy: -(H - floor-y(ctx)) - 20pt, el("title", anim: "wipe", block(fill: paper.transparentize(5%), inset: (x: 30pt, y: 18pt), stroke: (left: 12pt + red), text(font: serif, weight: "bold", size: 54pt, fill: ink, d.title))))
@@ -1138,6 +1320,14 @@
     place(photo(img, W, H))
     place(bottom + left, rect(width: W, height: H * 0.6, fill: gradient.linear(black.transparentize(100%), black.transparentize(25%), angle: 90deg)))
   } else {
+    if is3d(s) {
+      place(rect(width: W, height: H, fill: iso.table-fill))
+      let pr = iso.proj(1520pt, 150pt, 40pt)
+      let (cx, cy, w) = iso.pedestal-top(pr)
+      iso.pedestal-base(pr)
+      iso.pedestal-cap(pr)
+      iso.on-top(cx, cy, w * 0.86, image(s.icon, width: w * 0.86, height: w * 0.86, fit: "contain"))
+    }
     place(bottom + left, rect(width: W, height: 14pt, fill: red))
   }
   let fg = if on-image { white } else { ink }

@@ -40,7 +40,7 @@ build *args:
 test:
     {{remote}} test
 
-# 端到端测试：草稿出片两次、成片检查、Racket 测试、函数后端出片
+# 端到端测试：草稿出片两次、成片检查、Racket 测试、函数后端出片、纸模沙盘风格出片
 e2e:
     {{remote}} e2e
 
@@ -78,7 +78,7 @@ render storyboard="examples/minute.json" out="out/render" sources="examples/sour
 health: build
     {{just_executable()}} _zz health '{"backend":"local"}'
 
-# 配音健康检查，经 examples/speech-ssh.sh 到实验室 GPU：just health-gpu gpu23 gpu25
+# 配音健康检查，经 examples/speech-ssh.sh 到实验室 GPU：just health-gpu 主机甲 主机乙
 health-gpu +hosts: build
     {{just_executable()}} _zz health "$(python3 -c 'import json, sys; print(json.dumps({"backend": "command", "config": {"speech": {"command": ["$ZZ_ROOT/examples/speech-ssh.sh", *sys.argv[1:]]}}}))' "$@")"
 
@@ -88,7 +88,7 @@ fetch path dest=".":
 
 # ───────────────────────────── 维护 ─────────────────────────────
 
-# 部署或检查配音工作进程（装环境与权重并自检；已就绪时约 5 秒）：just deploy-worker [--gpu-host gpu23]
+# 部署或检查配音工作进程（装环境与权重并自检；已就绪时约 5 秒）：just deploy-worker [--gpu-host 主机甲]
 deploy-worker *args: sync
     {{remote}} sh worker/deploy.sh "$@"
 

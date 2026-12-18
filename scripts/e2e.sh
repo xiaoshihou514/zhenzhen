@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 端到端测试（N6）：手写的一分钟分镜用草稿模式出片两次（第二次应当全部命中缓存），核对产物与声音
-# （片头曲、停顿处的底噪、底噪算静音）；再跑 Racket 绑定的测试，最后用函数后端（调用方自己合成配音）
-# 出片一次。在远程运行：scripts/remote e2e
+# （片头曲、停顿处的底噪、底噪算静音）；再跑 Racket 绑定的测试，用函数后端（调用方自己合成配音）
+# 出片一次；最后用纸模沙盘风格再出一次草稿。在远程运行：scripts/remote e2e
 set -euo pipefail
 out="${1:-out/e2e}"
 rm -rf "$out"
@@ -79,3 +79,12 @@ python3 -c "import json,sys; a=json.load(open('examples/minute.json')); b=json.l
 raco test racket/zhenzhen 2>&1 | tail -1
 echo "== 函数后端（external）出片" >&2
 racket scripts/e2e-external.rkt "$out/external"
+echo "== 纸模沙盘风格（look: diorama）草稿出片：各模板的立体画法都能排出来，成片检查（含版式）通过" >&2
+python3 - "$out" "$music" <<'PY' | zz render > "$out/diorama.json"
+import json, os, sys
+sb = json.load(open("examples/minute.json"))
+sb["look"] = "diorama"
+print(json.dumps({"storyboard": sb, "root": os.path.abspath("examples"), "out": sys.argv[1] + "/diorama", "draft": True,
+                  "config": {"audio": {"music_dir": sys.argv[2]}}}, ensure_ascii=False))
+PY
+python3 -c "import json,sys; r=json.load(open(sys.argv[1])); ok=r['ok'] and r['check']['passed']; print('纸模沙盘：' + ('通过' if ok else '失败')); sys.exit(0 if ok else 1)" "$out/diorama.json"

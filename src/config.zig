@@ -61,7 +61,42 @@ pub const Speech = struct {
     request_timeout: u32 = 120,
     /// 等待工作进程就绪的超时（秒），含连接与加载模型。
     ready_timeout: u32 = 600,
+    /// 后备配音（H7）：主配音（local 或 command 后端）起不来或有句子合成不了时，整部节目改用它重配，
+    /// 不混用两种声音，并记一条警告。只写要换的项；没写的（例如 seed、超时）沿用上面的。
+    fallback: ?Fallback = null,
 };
+
+/// 后备配音：换掉主配音的这些项。
+pub const Fallback = struct {
+    backend: Backend = .local,
+    command: []const []const u8 = &.{},
+    device: []const u8 = "cpu",
+    worker: []const u8 = "$ZZ_ROOT/worker/run.sh",
+    model: []const u8 = "",
+    voices: Voices = .{},
+    speeds: Speeds = .{},
+    chars_per_second: Rates = .{},
+    extra_voices: []const Pair = &.{},
+    line_overhead: ?f64 = null,
+};
+
+/// 换成后备配音之后的配音设置；没有后备时返回 null。
+pub fn withFallback(sp: Speech) ?Speech {
+    const f = sp.fallback orelse return null;
+    var out = sp;
+    out.backend = f.backend;
+    out.command = f.command;
+    out.device = f.device;
+    out.worker = f.worker;
+    out.model = f.model;
+    out.voices = f.voices;
+    out.speeds = f.speeds;
+    out.chars_per_second = f.chars_per_second;
+    out.extra_voices = f.extra_voices;
+    if (f.line_overhead) |x| out.line_overhead = x;
+    out.fallback = null;
+    return out;
+}
 
 pub const Pair = struct { role: []const u8, voice: []const u8, chars_per_second: f64 = 4.0, speed: f64 = 1.0 };
 
@@ -92,7 +127,12 @@ pub const Pauses = struct {
     tail: f64 = 2.0,
 };
 
+/// 画面风格：flat 是报纸式的平面画法；diorama 是“纸模沙盘”（docs/三维风格/）。
+pub const Look = enum { flat, diorama };
+
 pub const Video = struct {
+    /// 默认的画面风格；分镜的 look 优先。
+    look: Look = .flat,
     /// auto：依次试 h264_nvenc、h264_vaapi、libx264。
     encoder: []const u8 = "auto",
     concurrency: u32 = 4,

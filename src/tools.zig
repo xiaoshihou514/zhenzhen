@@ -131,6 +131,15 @@ fn previewSchema(arena: Allocator, av: catalog.Availability) ![]const u8 {
     try s.objectField("description");
     try s.write("步数；不写时取模板允许的最多步数，每一步出一张图");
     try s.endObject();
+    try s.objectField("look");
+    try s.beginObject();
+    try s.objectField("type");
+    try s.write("string");
+    try s.objectField("enum");
+    try s.write(&[_][]const u8{ "flat", "diorama" });
+    try s.objectField("description");
+    try s.write("画面风格（与分镜的 look 相同）：flat 平面，diorama 纸模沙盘；不写时用配置的默认风格");
+    try s.endObject();
     try s.endObject();
     try s.endObject();
     return aw.written();

@@ -1,6 +1,6 @@
 # 配音工作进程的直接依赖。实际安装用同目录的 requirements.txt（由本文件生成，全部版本固定）。
 #
-# 重新生成（在远程 maple01 的仓库目录里）：
+# 重新生成（在远程编译机的仓库目录里）：
 #   uv pip compile worker/requirements.in -c <已验证环境的 pip freeze> --python-version 3.12 \
 #     --python-platform x86_64-manylinux_2_28 --annotation-style line --no-header
 # 输出去掉“-c”来源注记后，加上 requirements.txt 开头的说明行。

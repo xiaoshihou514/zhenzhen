@@ -3,8 +3,8 @@
 # zz 本身不碰 ssh、不选机器；这些都写在这样一条命令里，由调用方决定。
 #
 # 配置（请求里的 config，或 ~/.config/zhenzhen/config.json）：
-#   "speech": {"backend": "command", "command": ["$ZZ_ROOT/examples/speech-ssh.sh", "gpu14", "gpu15"]}
-# Racket：(render 分镜 #:out 目录 #:backend (list "…/examples/speech-ssh.sh" "gpu14" "gpu15"))
+#   "speech": {"backend": "command", "command": ["$ZZ_ROOT/examples/speech-ssh.sh", "主机甲", "主机乙"]}
+# Racket：(render 分镜 #:out 目录 #:backend (list "…/examples/speech-ssh.sh" "主机甲" "主机乙"))
 #
 # 参数是候选主机（~/.ssh/config 里的别名或机房短名），按先后试：用 nvidia-smi 查每块卡，选第一块
 # 空闲显存不少于 MIN_FREE_MIB（默认 3000）、利用率不高于 MAX_UTIL（默认 50%）的，然后 exec ssh。
