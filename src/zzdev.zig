@@ -19,9 +19,11 @@ const Sub = struct {
 /// .{ .name = "make-music", .run = @import("dev/music.zig").run, .help = "合成示例曲库" },
 const subs = [_]Sub{
     .{ .name = "e2e-check", .run = @import("dev/e2e.zig").run, .help = "核对端到端测试的结果（scripts/e2e.sh 用）" },
+    .{ .name = "homophones", .run = @import("dev/homophones.zig").run, .help = "生成同音字表 native/ming/homophones.json（拼音标注 → 读音唯一的常用字）" },
     .{ .name = "json", .run = @import("dev/json.zig").run, .help = "拼、比、查 JSON（给 shell 脚本用）" },
     .{ .name = "map-places", .run = @import("dev/map/places.zig").run, .help = "生成地名库 data/places.json（Natural Earth 居民点与人工核对的中文名）" },
     .{ .name = "make-music", .run = @import("dev/music.zig").run, .help = "合成示例曲库（片头曲、转场音效、铺底、片尾曲）" },
+    .{ .name = "speech-selftest", .run = @import("dev/selftest.zig").run, .help = "配音工作进程与 Ming 服务的自检、测速与语速标定" },
 };
 
 fn usage() void {
@@ -58,4 +60,6 @@ test {
     _ = @import("dev/e2e.zig");
     _ = @import("dev/json.zig");
     _ = @import("dev/music.zig");
+    _ = @import("dev/homophones.zig");
+    _ = @import("dev/selftest.zig");
 }

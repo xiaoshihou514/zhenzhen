@@ -16,7 +16,7 @@
 | `tests/test_ref.cu` | 与官方参考数据逐段对齐（`ref/dump.py` 导出）、测每步耗时 |
 | `tests/test_text.cpp` | 分词与提示的测试向量（不要显卡） |
 | `deploy.sh`、`run.sh`、`cuda-overlay.sh` | 部署、启动、CUDA 12 与新 glibc 的头文件修补 |
-| `voices.txt`、`homophones.json` | 中文内置音色表；拼音 → 读音唯一的同音字 |
+| `voices.txt`、`homophones.json` | 中文内置音色表；拼音 → 读音唯一的同音字（`zzdev homophones` 生成：数据取自 Unicode 的 Unihan 数据库，Unicode License V3，© Unicode, Inc.；字频取自 jieba 的词典，MIT 许可） |
 
 ## 部署与运行
 

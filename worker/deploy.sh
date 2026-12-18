@@ -190,7 +190,7 @@ fi
 if [[ $selftest == auto ]]; then
   if [[ $variant == cuda ]] && nvidia-smi -L >/dev/null 2>&1; then selftest=cuda; else selftest=cpu; fi
 fi
-finger=$(cat "$req" "$here/worker.py" "$here/run.sh" "$here/selftest.py" <(echo "$rev $variant") | sha256sum | cut -c1-16)
+finger=$(cat "$req" "$here/worker.py" "$here/run.sh" "$here/../src/dev/selftest.zig" <(echo "$rev $variant") | sha256sum | cut -c1-16)
 stamp() { echo "$finger $1"; }
 passed() { [[ $force == 0 && -f "$home/deployed" ]] && grep -qxF "$(stamp "$1")" "$home/deployed"; }
 record() {
@@ -198,19 +198,23 @@ record() {
   mv "$home/deployed.tmp" "$home/deployed"
 }
 
-run_selftest() { # 标签 selftest.py 参数…
+# 自检用维护工具 zzdev（src/dev/selftest.zig）：要先编译（scripts/remote build 或 zig build）。
+zzdev=$here/../zig-out/bin/zzdev
+run_selftest() { # 标签 zzdev speech-selftest 的参数…
   local tag=$1 out
   shift
   if passed "$tag"; then
     say "自检（$tag）：上次已通过，之后没有改动，跳过（--force 重做）"
     return 0
   fi
+  [[ -x "$zzdev" ]] || die "找不到 $zzdev：自检要用维护工具 zzdev，先在仓库根编译（scripts/remote build 或 zig build）"
   say "自检（$tag）：启动工作进程，走一遍协议 …"
-  out=$("$py" "$here/selftest.py" --tts-home "$home" "$@") || {
+  out=$("$zzdev" speech-selftest --tts-home "$home" "$@") || {
     echo "$out"
     die "自检（$tag）没通过，详情见上"
   }
-  "$py" -c 'import json, sys; r = json.loads(sys.stdin.read()); print("[部署] 自检（%s）通过：%s，加载 %s 秒，就绪共 %s 秒，实时倍数 %s" % (sys.argv[1], r.get("device"), r.get("load_seconds"), r.get("ready_seconds"), r.get("rtf")), file=sys.stderr)' "$tag" <<<"$out"
+  field() { grep -o "\"$1\": *[^,}]*" <<<"$out" | head -1 | sed 's/^[^:]*: *//; s/"//g'; }
+  say "自检（$tag）通过：$(field device)，加载 $(field load_seconds) 秒，就绪共 $(field ready_seconds) 秒，实时倍数 $(field rtf)"
   record "$tag"
 }
 
